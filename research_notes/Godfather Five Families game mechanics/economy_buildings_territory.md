@@ -36,9 +36,9 @@ The premium currency was **Diamonds**. Later, a set of item "currencies" appeare
 - Cement's "main use is to build or upgrade your Estate and Neighborhood's buildings". Towards the end game, once most buildings are upgraded, "the use of Steel and Cement becomes less important" — [godfather5f: Resources](https://godfather5f.fandom.com/wiki/Resources)
 - "Cash is earned automatically at an hourly rate in each hood from Hideouts and Apartments". Hideouts, Apartments and Cityscapes all raise hourly cash production in their own neighborhood ("hood") — [godfather5f: Cash](https://godfather5f.fandom.com/wiki/Cash); [godfather5f: Apartments](https://godfather5f.fandom.com/wiki/Apartments)
 - Resources are produced per neighborhood. The Kabam Greenwich Village update (Jan 2012) let players move resources between neighborhoods, e.g. sending "cement delivery trucks" from Greenwich Village to a main neighborhood that is low on cement **[2011–12]** — [Joystiq/AOL, 13 Jan 2012](https://www.aol.com/2012-01-13-the-godfather-five-families-greenwich-village.html); [MMOHuts](https://mmohuts.com/news/godfather-five-famliies-releases-new-neighborhood)
-- Money, food, steel and cement are needed to recruit members, build or upgrade buildings, and research technologies. Resources also come from attacking rivals and from quest rewards — search extract of a fan new-player guide (attribution uncertain) [GuideScroll New Player's Guide, Feb 2012](http://guidescroll.com/2012/02/the-godfather-five-families-new-players-guide/) **[2011–12]**
+- Money, food, steel and cement are needed to recruit members, build or upgrade buildings, and research technologies. Resources also come from attacking rivals and from quest rewards. This is a search-engine summary; it is unclear which of these pages it came from: [godfather.fandom.com](https://godfather.fandom.com/wiki/The_Godfather:_Five_Families) / [WWGDB](https://www.wwgdb.com/games/the_godfather_five_families) / [GuideScroll New Player's Guide, Feb 2012](http://guidescroll.com/2012/02/the-godfather-five-families-new-players-guide/)
 - "Food and Cash are the key resources for mass-producing troops" — [BBGsite: Best Troops Power](http://www.bbgsite.com/socialgames/content/the-godfather-five-families/guide/best-troops-power.shtml) **[2011–12]**
-- Kabam-era advice was to keep the four resources "to a 1:1 ratio" and not overbuild Restaurants — [GuideScroll Gameplay Guide, Feb 2012](http://guidescroll.com/2012/02/the-godfather-five-families-gameplay-guide/) **[2011–12]**
+- Kabam-era advice was to keep the four resources "to a 1:1 ratio" and not overbuild Restaurants. This comes from one of the Feb 2012 GuideScroll guides; which one is uncertain — [GuideScroll Gameplay Guide, Feb 2012](http://guidescroll.com/2012/02/the-godfather-five-families-gameplay-guide/); [GuideScroll Newbie Guide](http://guidescroll.com/2012/02/the-godfather-five-families-newbie-guide/) **[2011–12]**
 
 **Production numbers (examples)**
 - **Restaurant**, food per hour by level:
@@ -78,7 +78,7 @@ The premium currency was **Diamonds**. Later, a set of item "currencies" appeare
 - Raw storage capacity also comes from production buildings: Restaurant L5 adds 150,000 capacity — [godfather5f: Restaurant](https://godfather5f.fandom.com/wiki/Restaurant)
 - The **Capacity** research adds +5% warehouse storage per level, up to max level 40 — [godfather5f: Warehouse/Capacity search extract](https://godfather5f.fandom.com/wiki/Capacity)
 - Looting rule as players described it in 2012: if an attacker breaks your walls, they "will only be able to take any cash or resources your warehouse is not able to hold to protect". New players were told to upgrade the Warehouse early **[2011–12]** — [godfatherff blog](http://godfatherff.blogspot.com/); also [GuideScroll Gameplay Guide](http://guidescroll.com/2012/02/the-godfather-five-families-gameplay-guide/) ("The Warehouse is where you can protect your hard earned Resources so they cannot be looted")
-- The Mule-type "load" stat matters for raiding. Kabam-era unit stats list "Load" (e.g. Tommy Gunner Load 1). The research "Mechanics" raises unit carrying capacity by 5% per level — [GuideScroll Quick Guides, Sep 2011](https://guidescroll.com/2011/09/the-godfather-five-families-quick-guides/); [godfather5f: Mechanics](https://godfather5f.fandom.com/wiki/Mechanics)
+- A unit "Load" (carry) stat limits how much a raid can haul. Kabam-era unit stats list "Load" (e.g. Tommy Gunner "Health: 2300, Attack: 1200, Load: 1, Speed: 1000"). The research "Mechanics" raises unit carrying capacity by 5% per level — [GuideScroll Quick Guides, Sep 2011](https://guidescroll.com/2011/09/the-godfather-five-families-quick-guides/); [godfather5f: Mechanics](https://godfather5f.fandom.com/wiki/Mechanics)
 
 **Upkeep (troop wages)**
 - Kabam era **[2011–12]**:
@@ -312,7 +312,8 @@ Kabam-era reviews described the Library as researching "rackets" (trafficking, m
 - The research category also lists "Maneuver, Mechanics, Spying, and Steelwork", plus a "Research Jobs" category (research-related quests) — [godfather5f: Category:Research](https://godfather5f.fandom.com/wiki/Category:Research); [Category:Research Jobs](https://godfather5f.fandom.com/wiki/Category:Research_Jobs)
 - Researching gives Respect "depending on what level the research is" — [godfather5f: Respect](https://godfather5f.fandom.com/wiki/Respect)
 - Research is counted as "permanent" respect, which cannot be lost **[2012]** — [GuideScroll Respect System Guide](https://guidescroll.com/2012/02/the-godfather-five-families-respect-system-guide/)
-- "the higher the research level is, the longer it will take to complete" — (search extract, attribution uncertain) [godfather5f: Research](https://godfather5f.fandom.com/wiki/Research)
+- Research "can be found in the Library and the higher the research level is, the longer it will take to complete". This is a search-engine summary; it is unclear which of these pages it came from: [WWGDB](https://www.wwgdb.com/games/the_godfather_five_families) / [GF5FCalc](https://www.gf5fcalc.com/) / [godfather.fandom.com](https://godfather.fandom.com/wiki/The_Godfather:_Five_Families)
+- A guide in the same search says "you also need to have a stable flow of resources such as money, food, steel and cement as these are crucial for researching new technologies". Its attribution is just as unclear.
 - Library/research display bug: "one upgrade of the library is equal to 2 research upgrades". For example, Library L7 shows Logistics L7 unlocked but actually allows L13 — [godfather5f: Current bugs](https://godfather5f.fandom.com/wiki/Current_bugs)
 - Unit classes referenced by research — "Damage Units" (vehicles, which the Garage speeds), "Balanced Units", "Shock Troops" and defensive units — [godfather5f: Garage](https://godfather5f.fandom.com/wiki/Garage); [Proficiency](https://godfather5f.fandom.com/wiki/Proficiency)
 
@@ -354,13 +355,13 @@ Each neighborhood also had about four fixed **Rackets**: timed cash businesses u
   - It was a "Second Neighborhood" with new estate views, racket buildings and a Consigliere.
   - "Players who build in this neighborhood effectively double the amount of land and resources they have to work with."
   - Attacks can draw units from both neighborhoods, and resources can be moved between them (delivery trucks).
-  - Per MMOHuts, a residence there lets players move units and resources between neighborhoods.
+  - The Kabam announcement adds that a residence there lets players move units and resources between neighborhoods (attribution between MMOHuts and Joystiq/AOL uncertain).
 - **Greenwich Village deed (later rules)**: buy it in the store for up to 10 Diamonds, win it from Lucky Chances, or collect 100 Greenwich Village Bonds. Bonds can drop when you attack a level-6+ gang. A Murder Inc. page notes that "Village Expansion bonds no longer drop", which conflicts with the other pages — [godfather5f: Greenwich Village](https://godfather5f.fandom.com/wiki/Greenwich_Village); [Bonds](https://godfather5f.fandom.com/wiki/Bonds); [Murder Inc](https://godfather5f.fandom.com/wiki/Murder_Inc)
 - **Brooklyn**: store (up to 10 Diamonds), Lucky Chances, 100 Brooklyn Bonds from gangs or Murder Inc, or 1 Daily Login Token — [godfather5f: Brooklyn](https://godfather5f.fandom.com/wiki/Brooklyn)
 - **Park Avenue**: store (up to 10 Diamonds), daily Lucky Chance, or 100 Park Avenue bonds — [godfather5f: Park Avenue](https://godfather5f.fandom.com/wiki/Park_Avenue)
 - **Chinatown**: store (up to 25 Diamonds), 4 Daily Tokens, Lucky Chances, or 100 Chinatown Bonds. "Players must obtain the deed and build it on an empty slum to unlock Chinatown" — [godfather5f: Chinatown](https://godfather5f.fandom.com/wiki/Chinatown)
 - **Harlem**: Lucky Chance, 100 bonds from level-8+ gangs and Murder Inc, or the store (usually 15 Diamonds). The Harlem bonds page is internally inconsistent: one entry says the deed comes only from Murder Inc level 2 — [godfather5f: Harlem](https://godfather5f.fandom.com/wiki/Harlem); [Bonds](https://godfather5f.fandom.com/wiki/Bonds)
-- **Atlantic City** and **Doria Airport** deeds appear as Lucky Chance prizes. **Queens** has a wiki page; its contents were not retrieved — [godfather5f: Lucky Chance](https://godfather5f.fandom.com/wiki/Lucky_Chance); [Atlantic City](https://godfather5f.fandom.com/wiki/Atlantic_City); [Queens](https://godfather5f.fandom.com/wiki/Queens)
+- The **Atlantic City** deed (with the Harlem and Park Avenue deeds) appears as a Lucky Chance prize. **Doria Airport** and **Queens** have wiki pages, but how to unlock them was not retrieved — [godfather5f: Lucky Chance](https://godfather5f.fandom.com/wiki/Lucky_Chance); [Atlantic City](https://godfather5f.fandom.com/wiki/Atlantic_City); [Queens](https://godfather5f.fandom.com/wiki/Queens)
 - Bonds are stored in the Vault. "Once you reach 100 bonds of one type… they can be exchanged for their respective neighborhood or expansion permit" — [godfather5f: Vault](https://godfather5f.fandom.com/wiki/Vault)
 
 **Expansions inside a neighborhood**
@@ -395,7 +396,7 @@ Each neighborhood also had about four fixed **Rackets**: timed cash businesses u
   | Atlantic City | Denmark Pier (4th and last) | 65,000 / 18 h | [Denmark Pier](https://godfather5f.fandom.com/wiki/Denmark_Pier) |
   | Doria Airport | General Aviation Terminal (its only racket) [sky lounge upgrade] | no cash; a boarding pass, exchanged for Kickbacks at the flight school | [Doria Airport](https://godfather5f.fandom.com/wiki/Doria_Airport) |
 
-- The First Neighborhood and Greenwich Village rackets "do not have the slot machine interface, thus will not grant you any cash bonuses nor items" — [Rackets](https://godfather5f.fandom.com/wiki/Rackets); [Greenwich Village](https://godfather5f.fandom.com/wiki/Greenwich_Village)
+- The First Neighborhood and Greenwich Village rackets "do not have the slot machine interface, thus will not grant you any cash bonuses nor items" — [Rackets](https://godfather5f.fandom.com/wiki/Rackets); [First Neighborhood](https://godfather5f.fandom.com/wiki/First_Neighborhood); [Greenwich Village](https://godfather5f.fandom.com/wiki/Greenwich_Village)
 - Later neighborhoods' rackets (e.g. Brooklyn) have a slot-machine collect with "a chance to get bonus cash or items" — [Rackets](https://godfather5f.fandom.com/wiki/Rackets); [Brooklyn](https://godfather5f.fandom.com/wiki/Brooklyn)
 
 **Holding and losing**
@@ -448,7 +449,7 @@ Each neighborhood also had about four fixed **Rackets**: timed cash businesses u
 - The FAQ also mentions speedups for attacks (marches) (search extract) — [godfather5f: FAQs](https://godfather5f.fandom.com/wiki/FAQs)
 - Example build times: Restaurant L5 4m46s, L6 10m, L7 25m, L8 ~1h; Cement Factory L10 7h — [Restaurant](https://godfather5f.fandom.com/wiki/Restaurant); [Cement Factory](https://godfather5f.fandom.com/wiki/Cement_Factory)
 - Kabam-era reception **[2011–12]**:
-  - The game is free-to-play and "you can move things on quicker by choosing to pay" — [DevilsMMO review](https://www.devilsmmo.com/review/godfather-five-families-review)
+  - The game is free-to-play and "you can move things on quicker by choosing to pay" (attribution among the review sites uncertain) — [DevilsMMO review](https://www.devilsmmo.com/review/godfather-five-families-review)
   - One reviewer called the waiting "endless" and the opening "slow-paced and tedious" (attribution between reviews uncertain) — [Gamezebo review](https://www.gamezebo.com/reviews/the-godfather-five-families-review/); [Techulator review](https://www.techulator.com/resources/12091-Facebook-game-The-Godfather-Five-Families-review.aspx)
 - Crew interactions found **[wiki, undated]**, per [godfather5f: FAQs](https://godfather5f.fandom.com/wiki/FAQs) and [Crew FAQ](https://godfather5f.fandom.com/wiki/Crew_FAQ):
   - Crews hold 1–50 members.
