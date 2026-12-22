@@ -1,0 +1,57 @@
+[
+ {
+  "case": "As written (Act I)",
+  "power": 132.0,
+  "difficulty": 108.0,
+  "odds": 83.2,
+  "draft": {
+   "power": 132,
+   "odds": 83
+  },
+  "ok": true
+ },
+ {
+  "case": "A Muscle (muscle 50, Tony's grade) in Joey's slot",
+  "power": 173.0,
+  "difficulty": 108.0,
+  "odds": 95.0,
+  "draft": {
+   "power": 173,
+   "odds": 95
+  },
+  "ok": true
+ },
+ {
+  "case": "Unscouted, under a soldier",
+  "power": 111.0,
+  "difficulty": 108.0,
+  "odds": 55.0,
+  "draft": {
+   "power": 111,
+   "odds": 55
+  },
+  "ok": true
+ },
+ {
+  "case": "The same job in Act VI",
+  "power": 144.0,
+  "difficulty": 124.2,
+  "odds": 78.9,
+  "draft": {
+   "power": 144,
+   "odds": 79
+  },
+  "ok": true
+ },
+ {
+  "case": "Act VI, Sal IX, Tony VII, Joey IV under a capo V",
+  "power": 160.5,
+  "difficulty": 124.2,
+  "odds": 91.8,
+  "draft": {
+   "power": 160.5,
+   "odds": 92
+  },
+  "ok": true
+ }
+]

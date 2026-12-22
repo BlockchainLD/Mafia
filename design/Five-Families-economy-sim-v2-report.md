@@ -1,0 +1,724 @@
+# Five Families of New York: economy simulation report
+
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, and on 22 December 2026 for draft 1.3 and simulation v4.** It records the second economy simulation (v2) and what the design took from it:
+- tests each fix the economy review proposed;
+- describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
+- recommends Manhattan's arc from the design and the gameplay it serves;
+- records the recommended run, whose numbers the design quotes (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, built for draft 1.3's rules and checked but not yet run (§15).
+
+Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix yet are marked **design value** or **design curve**. §3–§5 describe v2 as first run, before the recommended changes, as means over 8 seeds unless stated; a seed changes the demand shocks and the AI's dice. §6, §7, §9 and §10 use 16 seeds. Whole section numbers (§3) are this report's; numbers with a dot (§8.1) are the design's.
+
+## The short version
+
+| Question | Answer | Where |
+|---|---|---|
+| Do the review's fixes hold up? | Yes. Seven are confirmed as needed, two are handled by v2's new rules (going legal is now a real choice, and housing's payback follows the land), and the last, Manhattan's arc, holds with two recommended changes. Draft 1.1 adopts all of it | §1, §11 |
+| What does heat cost? | In the recommended run, a point of standing heat costs $23–76 over its life in Act I and $169–782 in Act VI, and a job's heat point $0.40–1.51 in Act I and $2.69–16.23 in Act VI. Bribes stay under 3% of gross: heat bites through police raids and worse job odds above 30 | §3, §10 |
+| Fronts or legal? | Fronts are the fast money when you build or reopen. On an ordinary site in 1932 a front brings in $124 a week against $33 legal and pays back in 15 weeks against 53. Legal wins on busy sites and with staples: a staple earns more as a legal shop than as a front, and needs an eighth of a front's men | §4 |
+| Does laundering bind? | Only in Act I and on Staten Island, which stays short until 1958. From Act II, cheap capacity covers 1.8–10 times what the other families need washed in the recommended run, and fees take 2.8–5.5% of dirty income. As first run it still covered 2.0 times in Act VI with all three capacity levers, because clean income grows with the white market | §5, §10 |
+| Is there a reason to expand early? | Yes, and it is land. Entering a rival's neighborhood in 1932 is worth 1.2–1.5 times entering at the 1946 plot release and 1.5–2.5 times entering in 1958, compared at a common date. But 22 of the 25 first plots sell in Act I, and with only the city's releases the map then freezes until 1946. Citizens selling plots keep it open | §6 |
+| Manhattan's arc | High in Act I, lowest in II, still down in III, then rising to a peak in VI. Slot machines, Dewey and the 1936–38 leadership gap, and the war's steel make the shape. Daytime trade and Wall Street set the level. Two changes make all of Manhattan's checks clear 1.5 points in all 16 seeds. First, the war takes four fifths of its steel rather than three fifths. Second, citizens sell plots, and in Manhattan those plots carry towers from 1946, so its late golden age is built | §7 |
+| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash | §8, §10 |
+| Draft 1.2's rules | Run in v3. Protection falls late against the ruling (Act VI's take 0.38 of v2's), the tighter hoard line never binds, family respect doesn't separate the families, and weapons, armor and cars take 0.25% of net | §14 |
+| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape | §14 |
+| Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost | §14 |
+| Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
+| Draft 1.3's rules | Built into v4 and checked, not yet run. With its rules off v4 repeats v3 week for week; with them on it is deterministic across processes and replays its commands exactly. One number needs a design call before the war runs: morale's point for every ten jobs | §15 |
+| What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
+
+**Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
+1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14).
+2. **The overthrow never opens,** so no neighborhood changes hands (§13). Earnings alone don't open it; sabotage opens it too freely (§14).
+3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools, so the safeguards stay untested (§14).
+4. **Draft 1.2's rulings,** run in v3 (§14). Three need a design call: protection's step by act, the hoard line that never binds, and family respect as a sum.
+5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
+6. **Draft 1.3's rules,** prepared in v4 and not yet run (§15). Morale's point for every ten jobs needs setting first: at a family's pace of work it outweighs a war's losses.
+
+## 1. The review's fixes, one by one
+
+The first checks ran on the first simulation (v1); the rest on v2. The seven statements in draft 1.0 that the review flagged were rechecked against the runs, and the corrected readings stand.
+
+| # | The review's fix | How it was tested | Result | Verdict |
+|---|---|---|---|---|
+| 1 | Give heat a price in money and time (the design's §8) | v1: bribes alone. v2: heat per neighborhood from fronts, crews, rackets, drugs and the city, priced through bribes, raids and job odds | v1: a point costs about $13 in bribes at 3% decay a week, $10 at 4%. v2: a standing point costs $23–797 over its life and a job's point $0.40–16 by act and neighborhood. Decay is the strongest lever | **Confirmed.** Numbers for the design's §8 in §3 |
+| 2 | Design sinks at family scale; drop the spending drain | v1 without the drain; v2 has none | v1: treasuries reach 472 weeks of net. v2: each family ends 1999 with $20–46M, having invested $2.6–6.0M over the game | **Confirmed, and bigger than estimated** |
+| 3 | Test the runaway safeguards | v2 | No family passes 29.7% of the city's power, so the coalition never forms. No family tries to run away | **Holds only against families that don't try** |
+| 4 | Deepen Manhattan's arc with its own history; judge every check by a 1.5-point margin | v1 with Manhattan's net −10% in Acts II–III and +5% in IV–VI; v2 with 13 history mechanisms and their ablation | v1: margins 2.2–3.5 points with expansion off, 1 of 8 seeds failing with it on. v2 over 16 seeds: Manhattan's weakest margins are 2.29, 1.07, 1.02, 0.69 and 1.70 points as run (v1 had 0.36, 0.73, 0.01, 0.00 and 0.54), and 3.58, 2.69, 2.06, 2.73 and 3.74 with the two recommended changes | **Solved with two changes** (§7) |
+| 5 | Decide the AI's aggression | v2: expansion from 1931, aimed at falling families; hideouts found and raided; idle shops sold | No takeovers in any run; 147 hideout raids a run (721 with citizens' plots). 22 of the 25 first plots sell in Act I, and with only the city's releases the map freezes until 1946 | **Confirmed.** Citizens' plots are recommended (§6) |
+| 6 | Make laundering bind: the nominal $10,000 line from 1970, capacity that follows trade volume, audits | v1: capacity by channel. v2: laundering on demand, with each lever | The nominal line is $3,867 in 1931 dollars in October 1970, $1,372 in October 1986 and $922 in 1999, within 3% of the review's figures. Alone it changes almost nothing; audits and volume bite. v2: cheap capacity covers 0.64 of demand in Act I and 1.9–5.1 times after; 2.0 in Act VI with all three levers. Only Staten Island binds (Acts I–IV) | **Confirmed.** Capacity levers alone aren't enough (§5) |
+| 7 | Give legal mode reasons money can be weighed against | v2: each shop's mode is chosen on its full value: heat, raids, men, laundering, goodwill, staples | Fronts are 82% of shops in Act I and 45% in Act VI. Busy sites and staples go legal first | **Solved by v2's rules.** Write them into §7.4 (§4) |
+| 8 | Re-band the outliers: casino, slums, housing | v2: plot price and rent follow the land | A plot with rowhouses bought in 1932–40 pays back in 205–295 weeks (281–376 in Tottenville); with the building its zoning allows from 1946, in 94–211 weeks outside Tottenville. The real return is 18–82% a year, held in check by the number of plots, not by money. The casino (8.6 weeks) and slums are not in v2 | **Housing recalibrated; casino still open** |
+| 9 | Make the resource market less predictable | Arithmetic on v1's prices | With storage at 2% a week (design value), steel bought at cost and held about 21 weeks into the 1942 spike returns about 38% instead of 110% | **Storage cost tames the sure trade.** The spikes are still fixed |
+| 10 | Bigger late rackets; federal heat from racketeering after 1970 | v2's switch for the concrete club and a bigger carting cartel | City contracts rise by under a point of gross, to 0.7–4.3%. Federal cases rise from 5.8 to 7.2 a run for Manhattan and from 5.0 to 6.8 for Queens; Brooklyn stays under 1 | **Confirmed small.** Needs a design decision |
+
+## 2. What v2 simulates
+
+v2 keeps v1's city: five AI families, 25 neighborhoods, a week at a time from mid-1931 to 1999, every historical date in place. It adds the systems the review found missing.
+
+| System | How v2 runs it | Design values |
+|---|---|---|
+| **Precinct heat** (§8.1) | Each neighborhood's heat rises with its fronts, crews, rackets, drugs, uncovered streets and the city's campaigns, and decays every week. A job's heat is mostly an incident that fades within days; a small residue lingers | Decay 4% a week; a job leaves 0.4% of its catalog heat as standing heat; an incident fades about 30% a day |
+| **Bribes** (§8.2) | Each held neighborhood costs base × (1 + heat ÷ 100) × the era × prosperity^0.8 a week; half that where a family has only a hideout | Base $40; the era 0.7 under Tammany, 1.5 under La Guardia, 0.9 under O'Dwyer, 1.6 during the Knapp Commission, 1.3 after it (design curve) |
+| **Police raids** | A front's weekly raid odds rise with the cube of heat over 30, capped at 6%. A raid closes it for 4 weeks, fines it and adds heat. A legal shop isn't raided | 0.3% × (heat ÷ 30)³ × the era; $250 fine; +2 heat (design curve) |
+| **The price of heat** | Each family values one more point of standing heat as what it will cost over its life: bribes, raid odds on its fronts, and its crews' odds | Derived |
+| **Storefront modes** (§7.4) | Each quarter the AI weighs every shop both ways: legal profit; the front's take from the local rackets; the front's lost trade; heat's price; raid losses; men; laundering capacity. It switches when the other mode pays 15% more | Switch at +15% |
+| **Legal advantages** | Goodwill: a legal shop's trade grows as it ages. Staples draw more trade and are never raided while legal. Busy sites draw more trade. A legal shop needs fewer men | Goodwill +25% over two years; a staple draws 1.6 times the trade, costs 1.5 times the price and, bought to run legal, comes with its goodwill. Men-units: a front 1.2, a legal shop 0.3, a staple 0.15 (an associate is 1.2, a soldier 3). Each shop adds 1 unit of control |
+| **Laundering on demand** (§7.8) | The men want 30% of their take clean. The treasury buys buildings with clean money and sends 10% of its dirty hoard to be washed each quarter. Dirty cash held draws federal heat. Channels fill in order of fee: bank, singletons, fronts, real estate, casino, then the money man | Fees as in §7.14 |
+| **Land** (§10.4, §10.5) | Four plots per neighborhood, released in mid-1931, 1946, 1958 and 1971: the draft's housing-block steps. The holder hears of each release first, for six months. Price and rent follow the land. Towers in Manhattan from 1946, elsewhere from 1958 | Plot price $10,000 × land index^1.5; rent × land index^0.5 (design curves) |
+| **Expansion** (§10.4, §11.6) | From 1931 a family buys plots in rivals' neighborhoods where housing pays back within five years. It buys more readily where the holder is falling. With housing there it can open a hideout, and with a hideout it can run shops there. A holder finds a hideout with 30% odds a quarter and raids it, seizing its fronts. Shops left without a hideout go idle and are sold after a year | Find odds 30% a quarter; a two-year wait to reopen |
+| **Citizens' plots** (tested; in the recommended run) | Each quarter a neighborhood may have a citizen's plot for sale, more often where its holder is falling or its precinct is hot. One door per rival; a falling holder can't outbid (§6) | 2% a quarter; small lots at three tenths of a plot's price, outside Manhattan (design values) |
+| **Manhattan's history** | 13 mechanisms that can be switched off one at a time (§7) | Slot machines $3,000 a week to May 1934 (design value) |
+| **Demand shocks** | Each borough's demand drifts week to week, so seeds differ | Design value |
+
+**What v2 still leaves out:**
+- your own family;
+- wars beyond their historical dates;
+- takeovers, because the squeeze never triggers;
+- the career above capo;
+- building levels and upgrades.
+
+## 3. Heat: its price, bribes and raids
+
+**Heat by act**, as the range across the five families:
+
+| Act | Precinct heat | A standing point costs | A job's heat point costs | Bribes, share of gross | Police raids on a family's fronts a year |
+|---|---|---|---|---|---|
+| I (1931–33) | 11–20 | $23–76 | $0.40–1.50 | 0.4–0.8% | 0–2 |
+| II (1934–38) | 15–42 | $36–388 | $0.50–7.90 | 1.1–2.5% | 4–22 |
+| III (1939–45) | 13–29 | $46–252 | $0.60–4.70 | 1.0–2.4% | 2–13 |
+| IV (1946–57) | 16–29 | $50–293 | $0.70–5.50 | 0.6–1.3% | 2–8 |
+| V (1958–70) | 20–46 | $80–716 | $1.20–14.30 | 0.6–1.1% | 5–21 |
+| VI (1971–99) | 23–35 | $133–797 | $2.00–15.80 | 0.8–1.5% | 5–11 |
+
+Staten Island is the low end throughout. The high ends are Manhattan in Act II, under Dewey, and Queens in Act V, at the heroin peak.
+
+**Where heat comes from** (the share of heat added each week, all families, one seed):
+
+| Source | Act I | Act II | Act IV | Act VI |
+|---|---|---|---|---|
+| Fronts | 37% | 38% | 42% | 29% |
+| Crews' jobs | 26% | 19% | 24% | 26% |
+| Rackets | 15% | 11% | 12% | 8% |
+| Drugs | 13% | 9% | 16% | 30% |
+| The city's campaigns | 6% | 23% | 5% | 5% |
+
+In Act II, Dewey's prosecutions make city heat a quarter of all heat, and 36% of Manhattan's.
+
+**What it means:**
+- **Heat bites through raids and job odds, not bribes.** Bribes never pass 2.5% of gross. What makes a point dear is the raid curve and the crews' odds above 30. So a point's price climbs steeply once a neighborhood passes heat 30, and it grows with prosperity, which scales every bribe, fine and loss.
+- **The catalog's $3 a point fits most neighborhoods in Acts I–IV. Its $15 fits hot neighborhoods in Acts V–VI.** Staten Island stays under $2 all game. The job table should be valued at the neighborhood's own price, not one price for all.
+- **Decay is the lever that matters most.** It sets the whole price:
+
+  | Heat decay a week | Mean heat, Act VI | A standing point, Act VI | Shops run as fronts, Act VI |
+  |---|---|---|---|
+  | 3% | 35.6 | $938 | 33% |
+  | **4% (as run)** | 29.4 | $516 | 45% |
+  | 5% | 25.5 | $304 | 55% |
+
+  Doubling the heat a front makes has about the same effect as 3% decay: fronts fall to 32% of shops in Act VI.
+
+**For the design's §8:** write in the decay rate, each source's heat, the raid curve and the bribe formula, as design values. Then state that heat's price is a result, not a constant: under $2 a catalog point in a cool neighborhood and $10–16 in a hot one late in the game. The recommended run's heat, raids and prices are in §10.
+
+## 4. Fronts against legal shops: staples and busy sites
+
+**The baseline holds: fronts are the fast money when you build or reopen.** Each shop a family holds, legal and as a front (one seed; medians; cash is before heat, raids and men):
+
+| Year | Site | Shops | Run as fronts | Cash a week, legal | Cash a week, as a front | Payback, legal | Payback, front |
+|---|---|---|---|---|---|---|---|
+| 1932 | Ordinary | 93 | 91% | $33 | $124 | 53 weeks | 15 weeks |
+| 1932 | Busy (prime) | 34 | 71% | $68 | $112 | 35 | 17 |
+| 1937 | Ordinary | 265 | 57% | $45 | $70 | 40 | 26 |
+| 1937 | Busy | 71 | 41% | $89 | $109 | 24 | 19 |
+| 1950 | Ordinary | 271 | 59% | $77 | $111 | 31 | 23 |
+| 1950 | Busy | 72 | 49% | $151 | $193 | 20 | 17 |
+| 1965 | Ordinary | 276 | 46% | $108 | $168 | 29 | 20 |
+| 1965 | Busy | 73 | 48% | $212 | $269 | 17 | 15 |
+| 1965 | Staple | 4 | 0% | $467 | $408 | 21 | 23 |
+| 1985 | Ordinary | 278 | 45% | $138 | $185 | 29 | 21 |
+| 1985 | Busy | 74 | 38% | $268 | $320 | 18 | 16 |
+| 1985 | Staple | 9 | 11% | $334 | $312 | 25 | 25 |
+
+"Busy" means a neighborhood that draws at least 1.3 times its borough's average trade.
+
+**What decides it:**
+- **On an ordinary site in 1932 a front brings in almost four times a legal shop's money.** Its take from the local rackets dwarfs a new shop's legal profit. A Lower East Side bar earns $43 a week legal and $178 as a numbers spot.
+- **On a busy site legal profit is big enough to compete.** A Midtown restaurant earns $81 legal and $86 as a front in 1932. Manhattan runs it legal, because its men are scarce: a men-unit is worth $18–32 a week to Manhattan and nothing to most families, whose men don't bind.
+- **A staple earns more as a legal shop than as a front.** A front loses the staple's pull, its goodwill and part of its trade to heat. A staple also needs 0.15 men-units against a front's 1.2, and is never raided while legal. This is the clean money you asked for: faster, and with fewer men.
+- **After the first act, heat decides.** In 1937 the median front still brings in more cash ($70 against $45). After heat's price and raid losses, legal is worth more, so 43% of ordinary shops go legal. This is §11.2's "move bars to legal mode" happening by itself under La Guardia and Dewey.
+
+**Shops run as fronts, by family and act:**
+
+| Family | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| Manhattan | 75% | 37% | 42% | 38% | 31% | 21% |
+| Bronx | 89% | 73% | 68% | 72% | 68% | 54% |
+| Queens | 92% | 65% | 55% | 60% | 41% | 41% |
+| Brooklyn | 59% | 45% | 43% | 44% | 40% | 36% |
+| Staten Island | 98% | 90% | 91% | 90% | 87% | 74% |
+
+- **Why the late acts drift legal:**
+  - legal trade grows with prosperity, while a front's take grows with its square root;
+  - heat's price rises with heat, prosperity and the federal era.
+
+  The drift is gradual and differs by family: Manhattan goes furthest (busy sites, scarce men, the no-nightwork value), and Staten Island least (cheap heat, nightlife).
+- **Staples come late.** Each changes hands only on its real date (§7.4). The earliest is 1945, Tottenville's bar, and no family held one before 1946 in any seed. By Act VI, Manhattan holds 3.7 on average, Queens 2.7, Brooklyn 2.5, Staten Island 1.2 and the Bronx 0.6, about 17 bought a run (about 30 with citizens' plots, resales after a lost hideout included; §10).
+
+**For §7.4:**
+- Write in the legal edges as rules:
+  - goodwill;
+  - a staple's pull and its immunity from raids;
+  - the busy site;
+  - the men each mode needs: a front takes about one associate to run and cover, a legal shop a quarter of that, a staple an eighth.
+- Keep the front's take as is: it is what makes fronts the fast money when building or reopening.
+- If you want staples in play before Act IV, give each a small yearly chance to come up for sale (a death, an heir who sells) besides its recorded date. The draft's rule, real dates only, keeps them a late prize.
+
+## 5. Laundering: what it costs, and when it binds
+
+**Cheap capacity against what families need washed** (every channel but the money man), averaged over the families:
+
+| Run | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| As run | 0.64 | 1.93 | 2.17 | 2.78 | 4.29 | 5.08 |
+| Audits (capacity 70% from 1970, 50% from 1986) | 0.64 | 1.93 | 2.17 | 2.78 | 4.27 | 3.12 |
+| Fronts' capacity follows customers, not prosperity | 0.68 | 1.96 | 1.86 | 2.09 | 3.08 | 3.39 |
+| The nominal $10,000 line from 1970 | 0.64 | 1.93 | 2.17 | 2.78 | 4.29 | 5.01 |
+| All three | 0.68 | 1.96 | 1.86 | 2.09 | 3.06 | 2.04 |
+
+- **Fees take 3.6–4.9% of dirty income** in every act and under every lever. The money man carries 27% of what is washed in Act I, 5–6% in Acts II–IV and none after.
+- **Staten Island binds until Act V.** Its cheap capacity covers 0.34 of its need in Act I, 0.68–0.78 in Acts II–IV, 1.24 in V and 2.53 in VI. It sends 23–51% through the money man until 1958.
+- **Clean income is why it stops binding.** Legal profit and rent are 23–31% of income in Act I and 48–65% in Act VI. The white market shrinks the need to launder faster than any law shrinks the capacity.
+
+**For §7.8, three choices:**
+1. **Let laundering be an early-game and Staten Island constraint, and a late-game cost.** This is what the numbers do now. Say so in §7.14.
+2. **Make dirty money dangerous to hold, not hard to wash.** Federal heat already rises with unexplained wealth. Make it steep after 1970 (the Bank Secrecy Act) and after 1986, so that laundering buys safety rather than capacity.
+3. **Raise the late demand for clean money.** Require clean money for what a Don buys in Acts V–VI: legal holdings, political campaigns, the Commission's business. Make the late narcotics money bigger (§10.3's Act VI).
+
+The second and third keep laundering a decision all game; capacity cuts alone don't.
+
+**A bug, fixed.** When a family held no dirty hoard, money its treasury sent to the money man for building was partly lost. With the fix, no family's share moves by more than 0.1 point over 8 seeds, and cash and investment change by about 1%. Every result in this report stands; the 16-seed runs in §6 and §7 have the fix.
+
+## 6. Expanding early: land
+
+**Land is the reason to expand early.** A plot's price follows the land index (design curve). It bottoms out in 1933 and climbs for most of the century, dipping only in the 1970s and early 1990s. Rent follows only the square root of land, so whoever buys cheap keeps the yield, and every later buyer pays more for less.
+
+**The plot price** (1931 dollars):
+
+| Neighborhood | 1932 | 1935 | 1946 | 1958 | 1971 | 1980 |
+|---|---|---|---|---|---|---|
+| Midtown | $30,800 | $23,500 | $38,400 | $99,300 | $158,500 | $161,600 |
+| Lower East Side | $10,900 | $8,300 | $13,600 | $35,100 | $56,000 | $57,100 |
+| Fordham | $9,500 | $7,100 | $11,200 | $27,600 | $32,100 | $29,000 |
+| Bensonhurst | $7,500 | $5,600 | $8,700 | $21,100 | $31,600 | $30,900 |
+| Corona | $4,600 | $3,600 | $6,200 | $16,900 | $26,700 | $26,800 |
+| Tottenville | $1,900 | $1,500 | $2,400 | $6,200 | $17,400 | $18,100 |
+
+**What a plot is worth, by the year you buy it.** These are values at a common date: 1935, at 5% real. Each plot is built up as zoning allows and held to 1999.
+
+| Neighborhood | Bought 1932 | 1935 | 1946 | 1958 | 1971 |
+|---|---|---|---|---|---|
+| Midtown | $751k | $746k | $702k | $414k | $201k |
+| Lower East Side | $454k | $447k | $423k | $256k | $125k |
+| Fordham | $264k | $258k | $237k | $192k | $86k |
+| Bensonhurst | $246k | $240k | $223k | $185k | $88k |
+| Corona | $217k | $213k | $200k | $169k | $82k |
+| Tottenville | $131k | $120k | $120k | $117k | $63k |
+
+- **Every year of waiting costs.** This holds although a 1932 plot can carry only rowhouses.
+  - Rowhouses bought in 1932–40 pay back in 205–295 weeks (281–376 in Tottenville).
+  - Midtown and Financial District towers pay back in 94–148 weeks from 1946.
+  - Towers elsewhere pay back in 111–158 weeks from 1958 (149–208 in Tottenville).
+
+  This is the incentive you asked for: an early plot is worth having for what it will become, not for what it pays now.
+- **Build at once; don't hold land empty.** Take a Midtown plot bought in 1935:
+  - built at once, it returns 30.3% a year;
+  - held empty until towers are allowed in 1946, it returns 22.5%;
+  - held empty until 1958, it returns 14.1%.
+
+  The rowhouse rent carries the wait.
+- **Returns are high, and the limit is land.** A plot with its building returns 18–40% a year when bought in 1932–40, and 25–82% after. Every family has the cash, so the number of plots is what stops it.
+
+**The rush and the freeze, with only the city's releases.** The AI sees the same numbers. In every seed:
+- 22 of the 25 first plots are bought during Act I, 8 of them by rival families.
+- No plot changes hands in Acts II and III. The map freezes until the 1946 release.
+- Each later release goes the same way, and nearly all 100 plots are held by 1999.
+
+With only the city's releases the land runs identically in every seed, because the dice don't touch it. With citizens' plots (below), 22–23 of the 25 first plots still sell in Act I, 6–8 of them to rivals, and all 100 city plots are held by 1999 (3 seeds checked).
+
+**An entry is worth most when a plot comes with it.** Here an entry means four things in a rival's neighborhood: a plot (if one is free), its housing, a hideout and the two best storefronts. Its value, net of cost, in 1932 dollars:
+
+| Entry | 1932 | 1946 | 1958 | 1971 |
+|---|---|---|---|---|
+| Queens into Bensonhurst | $1.12M | $755k | $584k | $283k |
+| Brooklyn into Fordham | $853k | $656k | $341k | $207k |
+| Manhattan into Corona | $575k | $465k | $375k | $161k |
+
+- Entering in 1932 is worth 1.2–1.5 times entering at the 1946 release, and 1.5–2.5 times entering at the 1958 release.
+- Between releases no plot is free, and an entry is worth only $15–163k. The holder usually finds the hideout within a year or two, and nothing is left. With a plot, the housing keeps paying rent after the hideout falls.
+
+**Why the freeze matters for play.** Buying plots in other boroughs is a Don's right (§10.4), and the calendar opens it in Act IV unless you take a seat earlier by coup (§3.10). By then the rivals have bought the 1946 release. Without another source of land, a new Don waits until 1958 to buy into another borough. The draft already names that source: citizens own plots and sell them, and the city sells the slums it seizes (§2.4, §10.4). v2 as first run had only the city's releases.
+
+**The test: citizens' plots.** v2 adds a market:
+- Each quarter, each neighborhood has a small chance that a citizen offers a plot.
+- The chance doubles where the holding family is falling, and again where precinct heat is 35 or more. People sell out of trouble.
+- The offer stands for six months, and the holder gets no first word.
+- **One door per rival.** A family can buy a citizen's plot only in a neighborhood where it has no plot yet.
+- **A falling holder can't outbid.** The holder can buy one in its own neighborhood only to keep a rival out, and only while it isn't falling.
+
+Two sizes were tried:
+- **A full plot** (full zoning, full price) is too much. At 2% a quarter, housing rent reaches 35–42% of gross in Act VI, and each family invests $10–13M.
+- **A small lot** (rowhouses only, at three tenths of a plot's price) keeps rent near today's levels.
+
+The table compares small lots at three rates over 16 seeds. In the last row, Manhattan's citizens' plots keep their zoning, so towers can rise on them from 1946 (§7). Every row includes the war taking four fifths of Manhattan's steel (§7):
+
+| Citizens' plots | Offered a run | Plots held in rivals' neighborhoods, Act VI | Rival hideouts opened a year, Acts II / VI | Housing rent, share of gross, Act VI | Invested a family | Act checks failing, of 320 | Under 1.5 points, of 320 |
+|---|---|---|---|---|---|---|---|
+| None | 0 | 14 | 1.5 / 2.5 | 20% | $2.6–6.1M | 20 | 90 |
+| Small lots, 2% a quarter | 218 | 68 | 3.9 / 14.3 | 23% | $7.7–9.2M | 4 | 65 |
+| Small lots, 3% | 332 | 72 | 4.7 / 15.0 | 25% | $8.1–10.0M | 5 | 66 |
+| Small lots, 4% | 452 | 73 | 5.9 / 15.1 | 27% | $8.7–10.7M | 5 | 59 |
+| **Small lots at 2%, full zoning in Manhattan** | 213 | 68 | 3.6 / 14.3 | 27% (Manhattan 37%) | $7.8–11.9M | **2** | **54** |
+
+**What it shows:**
+- **The map stays open.** At 2% a quarter, citizens offer about three plots a year across the city.
+  - Plots held in rivals' neighborhoods grow from 14 to 68 by Act VI.
+  - A neighborhood sees a rival hideout open about every six to seven years in Act II and every two years in Act VI, against every 10–17 years with no market.
+  - §10.4's warning, that the AI buys into your borough and you defend your neighborhood's lead, becomes something that happens.
+- **Falling families pay.** Plots come up most where a holder is weak or a precinct is hot. In the recommended form, rival hideouts in Manhattan rise from about 0.4 a year to 0.9–1.0 in Acts II–III, its crisis years: the challenger §11.2 expects.
+- **Most of the city's checks get sharper.** Seed-checks under the 1.5-point margin fall from 90 to 54–66 of 320, and failures from 20 to 2–5.
+- **Money has somewhere to go.** Investment rises from 1.4–2.3% of a family's net to 3.7–5.8%. That still doesn't solve the sink problem (§8).
+- **The late acts run hotter.**
+  - More shops crowd into more neighborhoods.
+  - Mean heat in Acts V–VI rises from 29–33 to 38–40.
+  - Police raids on a family's fronts rise from 9–13 a year to 28–34.
+
+  Re-check heat's numbers (§3) once the market is in.
+- **2% is enough.** 3% and 4% add offers but few doors, because by Act VI most rivals already hold one in most neighborhoods. They raise rent and heat, and add noise: at 3%, Manhattan's Act IV check failed in one seed of 16.
+
+**For §2.4 and §10.4, write citizens' plots into the rules:**
+1. **Offers.** A citizen puts a plot up for sale at random: a 2% chance a quarter in each neighborhood (design value). The chance doubles where the holding family is falling, and again where precinct heat is 35 or more.
+2. **Zoning.** The plot keeps its neighborhood's zoning.
+   - Outside Manhattan, citizens own houses: rowhouse density, at three tenths of a city plot's price.
+   - In Manhattan, they own buildings: the plot keeps the neighborhood's zoning (towers from 1946) and a city plot's full price (§7).
+3. **The offer** stands for six months, and the holder gets no first word.
+4. **One door per rival.** A family can buy a citizen's plot only in a neighborhood where it holds no plot yet.
+5. **A falling holder can't outbid.** The holder can buy one in its own neighborhood only to keep a rival out, and only while it isn't falling.
+
+Keep the city's releases (1931, 1946, 1958, 1971) and the holder's six-month first word on them.
+
+## 7. Manhattan's arc
+
+**What the design asks for:**
+- **A late golden age.** Every family gets one, and Manhattan's comes late: steel, Wall Street, cocaine (§4.3).
+- **Two squeezed acts.**
+  - In Act II the slot machines are dumped (1934) and the Don is convicted (1936).
+  - In Act III Manhattan's steel goes to the war (§11.2).
+- **The cards from Act IV.** Manhattan holds them:
+  - with Queens and Staten Island in Act IV;
+  - with Wall Street and the Commission in Act V;
+  - with the white market in Act VI (§11.2).
+- **A crisis that invites a challenger.** The Chairman's history brings a crisis in 1936 (§11.5), and the gap at the top invites a challenger (§11.2).
+- **A route with a way through.** Route 2 must:
+  - survive Dewey and settle the succession (1936–38);
+  - sell steel dear in wartime;
+  - then build towers and launder through Wall Street (§11.6).
+
+**What play needs from it:**
+1. **A window you can see from outside.** On any other route, Manhattan's crisis is your opening. It counts only if Manhattan is visibly weaker in Acts II–III than before and after.
+2. **Hard years with a way through, on route 2.** Each blow should be an event you see coming and can act on:
+   - move bars to legal mode before Dewey;
+   - hire lawyers;
+   - stockpile steel before 1942 and sell it dear.
+3. **A golden age you build.** The late rise should come from what route 2 builds and holds (towers, Wall Street, the white market), not from a curve in the background.
+4. **Margins that survive play.** Your own play moves shares by a point or two, so each check should clear 1.5 points.
+
+### The recommended shape
+
+**High in Act I, lowest in Act II, still down in Act III, then rising to a peak in Act VI.**
+- **Act I is high.** Manhattan has the slot machines and the nightlife.
+- **Act II is the lowest.** Three blows land together:
+  - the slot machines go in 1934;
+  - Dewey's prosecutions run from 1935 to 1937;
+  - the Don is convicted in 1936, and the leadership gap lasts to 1938.
+- **Act III is still down, but less.** The war takes most of the steel, and what is left sells dear.
+- **Acts IV–VI rise:**
+  - towers come to Manhattan in 1946, 12 years before the other boroughs;
+  - Wall Street, the white market and cocaine follow.
+
+The deepest drop belongs in Act II, not Act III. The 1934–38 blows hit Manhattan alone, while the war squeezes every family's trade.
+
+**What makes the shape.** Each of Manhattan's history mechanisms was switched off in turn, over 4 seeds. The table gives the change in Manhattan's share of the five families' net, in points; noise is about 0.3.
+
+| Switched off | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| Slot machines (to May 1934) | −1.62 | −0.23 | −0.08 | −0.20 | −0.06 | −0.02 |
+| Dewey's prosecutions (1935–37) | 0.00 | +0.44 | −0.12 | +0.33 | −0.32 | −0.05 |
+| The leadership gap (1936–38) | 0.00 | +0.32 | −0.07 | +0.12 | +0.17 | +0.08 |
+| The war takes three fifths of its steel (1942–45) | 0.00 | 0.00 | +1.22 | +0.30 | +0.04 | −0.07 |
+| The Navy deal (1942–45) | 0.00 | 0.00 | −0.24 | +0.26 | +0.01 | +0.19 |
+| No nightwork after 1936 | 0.00 | +0.03 | −0.23 | +0.25 | +0.24 | −0.23 |
+| Busy sites | +0.29 | +0.61 | +0.01 | +0.54 | +0.51 | +0.51 |
+| Daytime trade (design curve) | −1.70 | −1.77 | −2.91 | −2.20 | −2.68 | −3.65 |
+| Wall Street (design curve) | −0.84 | −0.67 | −1.14 | −0.78 | −1.23 | −1.15 |
+| Its cocaine import | −0.19 | −0.31 | −0.50 | +0.06 | −0.37 | −0.51 |
+| All of its history | −4.51 | −2.72 | −2.21 | −3.47 | −4.32 | −5.69 |
+
+Kefauver, Valachi and the Broadway revival each move Manhattan's share by under 0.4 points in any act.
+
+**What it shows:**
+- **History makes the shape.**
+  - The slot machines make Act I high.
+  - Dewey and the leadership gap make Act II low.
+  - The war's steel makes Act III low.
+
+  With all of its history off, Manhattan is flat at 21–23%, and 10 of its 20 checks fail over 4 seeds.
+- **Two design curves set the level, and they are the weak point.** Daytime trade is worth 1.7–3.7 points in every act, more than any event, and most in Act VI. Wall Street adds 0.7–1.2. Without daytime trade, Manhattan's worst Act VI margin falls from 1.70 points to 0.21. So the late golden age leans on two numbers that:
+  - are design curves, not measurements;
+  - you can't play against.
+- **Busy sites cost Manhattan a little** (0.3–0.6 points). The sim didn't isolate why; it needs no change.
+
+### What was weighed
+
+| Option | Result | Verdict |
+|---|---|---|
+| v1's flat fix: Manhattan's net −10% in Acts II–III and +5% in IV–VI | Wide margins on paper | **No.** Nothing in play causes it, so you can't see or answer it |
+| A harder Dewey or a longer leadership gap | Deepens Act II, whose margin is already the widest (2.3 points at worst) | **Not needed** |
+| More daytime trade or Wall Street | Lifts every act alike, which doesn't deepen the squeezes, and leans harder on background curves | **No** |
+| The war takes four fifths of the steel, not three fifths | Act III becomes the war's act, as §11.2 says. It also makes steel stockpiled before 1942 route 2's way through | **Yes** |
+| Citizens' plots (§6) | Keeps land in play for every family, and makes falling cost land. Alone, they sharpen Manhattan's typical seed but widen its spread (below) | **Yes, as small lots** |
+| Citizens' plots that keep Manhattan's zoning, so towers rise on them from 1946 | The late rise becomes towers you build on your own steel. Rivals can buy a door too, so the golden age must be defended | **Yes** |
+
+### The result
+
+**Manhattan's checks, over 16 seeds.** Each cell is the worst seed / the mean, in points. A check passes above 0, and the target is 1.5.
+
+| Run | II: squeezed | III: squeezed | IV: holds | V: holds | VI: holds | Manhattan's checks under 1.5, of 80 |
+|---|---|---|---|---|---|---|
+| As run | 2.29 / 2.92 | 1.07 / 1.71 | 1.02 / 1.62 | 0.69 / 1.58 | 1.70 / 2.22 | 20 |
+| The war takes four fifths of the steel | 2.28 / 2.87 | 1.51 / 2.02 | 1.39 / 1.75 | 1.15 / 1.59 | 1.80 / 2.24 | 8 |
+| Plus citizens' small lots at 2% | 2.23 / 3.37 | 1.04 / 2.93 | 0.64 / 2.22 | 0.23 / 1.93 | 1.55 / 2.72 | 7 |
+| **Plus full zoning for Manhattan's lots (recommended)** | **3.58** / 4.91 | **2.69** / 4.25 | **2.06** / 3.32 | **2.73** / 3.98 | **3.74** / 6.03 | **0** |
+
+Small lots alone sharpen Manhattan's typical seed but widen the spread. Manhattan's crisis now draws rivals' doors, and nothing in Manhattan's own land answers them until its lots can carry towers.
+
+**Shares of the five families' net, by act** (%):
+
+| Family | Run | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|---|
+| Manhattan | As run | 26.1 | 23.5 | 24.7 | 26.4 | 26.4 | 27.0 |
+| Manhattan | **Recommended** | 26.0 | 23.2 | 23.8 | 27.7 | 28.3 | 30.4 |
+| Bronx | Recommended | 19.0 | 17.7 | 16.2 | 14.9 | 14.9 | 13.9 |
+| Queens | Recommended | 16.1 | 18.0 | 18.0 | 19.2 | 19.2 | 19.7 |
+| Brooklyn | Recommended | 26.7 | 30.6 | 30.5 | 24.5 | 22.8 | 22.4 |
+| Staten Island | Recommended | 12.1 | 10.5 | 11.6 | 13.8 | 14.8 | 13.6 |
+
+**What the recommended arc gives you:**
+- **Every Manhattan check clears 1.5 points in every seed.** Across the city's 20 checks, 2 seed-checks of 320 fail, against 18 as run.
+- **The shape reads in play.** Manhattan falls 2.8 points into Act II and stays down through the war, then climbs 6.6 points from Act III to Act VI.
+- **The golden age is built.** The late rise is towers on Manhattan's land, raised with its own steel. Rivals buy doors in Manhattan too: their hideouts there rise to 1.9 a year by Act VI, so you have to defend it.
+- **Every family gets its golden age** (§4.3):
+  - the Bronx is highest in Act I;
+  - Brooklyn in Acts II–III, at 30.6%;
+  - Staten Island in Act V;
+  - Manhattan in Act VI, at 30.4%.
+
+  Queens rises all game.
+- **No runaway.** No family passes 29.8% of the city's power in any seed, below the one-third line at which v2 forms a coalition against the leader (§11.4).
+- **The design curves still set the level.** Daytime trade and Wall Street were not re-tested under the recommended changes. Tune them last, against the act checks.
+
+## 8. Money: the sink problem in v2
+
+| Family | Net over the game | Invested | Cash at the end |
+|---|---|---|---|
+| Manhattan | $256M | $3.8M | $45.9M |
+| Bronx | $150M | $3.5M | $25.4M |
+| Queens | $184M | $2.6M | $33.0M |
+| Brooklyn | $258M | $6.0M | $44.4M |
+| Staten Island | $117M | $2.7M | $19.7M |
+
+The men take four fifths of net; the treasury keeps a fifth and spends almost none of it. Even with every v2 purchase (plots, housing, hideouts, shops, staples), a family invests 1.4–2.3% of its net. The review's item 2 stands as the economy's largest open design question. Money above capo needs sinks that scale with income and buy something strategic.
+
+Citizens' plots (§6) help a little. Over 16 seeds they raise investment to $7.8–11.9M a family, 3.7–5.8% of net, and each family still ends with $19–47M in cash.
+
+## 9. What still fails, and why
+
+Over 16 seeds, as first run and with the recommended changes:
+- **Staten Island squeezed in Act I** fails in all 16 seeds as first run.
+  - The check compares Act I with the other acts' average. Staten Island's Act I (12.0%) is above that average because its Acts II–III (9.7–9.9%) are lower still: liquor money ends with Repeal, and Fresh Kills comes only in 1948.
+  - Its absolute check, 10–15% in Act I, passes in all 16.
+  - With citizens' plots the check passes, because Staten Island's later acts rise, but by under 1.5 points in all 16 seeds. It is still ill-posed.
+
+  Draft 1.1's §11.2 now names Staten Island squeezed from 1931 until Fresh Kills (1948). Judged that way from the act shares, Acts I–III against Acts IV–VI weighted by their years, it holds in every seed: by 1.9–2.3 points as first run and 1.5–3.5 with the recommended changes. **The simulation's check should follow:** 1931–48 against 1948–96.
+- **Staten Island rises with Fresh Kills,** an absolute check that its share in 1949–52 beats its share in late 1945 to early 1948 by 15%, fails in 2 of 16 seeds in both runs. The share rises in every seed, by 12–34% as first run and 9–32% with the recommended changes. The rise is right; a 15% bar over two short windows is tight.
+- **Queens holds in Act III** fails in 2 of 16 seeds (1 with the recommended changes, and under 1.5 points in 12). Queens rises steadily, so Act III sits level with Act II. The World's Fair and LaGuardia (1939) would need more weight if Act III is to stand out; draft 1.1 lists it under §15.4's special-interest balance.
+- **Staten Island squeezed in Act VI** covers only 1996–99, so it is loose by design. It fails in 1 of 16 seeds with the recommended changes, and is under 1.5 points in 14.
+- **The 1.5-point margin.** As first run, 10 of the 20 act checks have a seed below the margin the review asked for. With the recommended changes, 8 do, and seed-checks under it fall from 110 to 54 of 320: Staten Island squeezed in Act I (16) and Act VI (14), Queens holding in Acts III (12), IV (4) and V (4), Staten Island holding in Act IV (2), and the Bronx squeezed in Acts IV and V (1 each). None is Manhattan's.
+
+## 10. The recommended run: draft 1.1's numbers
+
+v2 with the two recommended changes: the war takes four fifths of Manhattan's steel import, and citizens sell plots at 2% a quarter in each neighborhood, as small lots outside Manhattan and with full zoning in it (§6, §7). 16 seeds. Draft 1.1's §7.14 quotes these numbers.
+
+**The families' net a week, and its share of the five families' net:**
+
+| Act | Manhattan | Bronx | Queens | Brooklyn | Staten Island |
+|---|---|---|---|---|---|
+| I (1931–33) | $34,397 (26.0%) | $25,196 (19.0%) | $21,324 (16.1%) | $35,308 (26.7%) | $16,049 (12.1%) |
+| II (1934–38) | $25,609 (23.2%) | $19,586 (17.7%) | $19,870 (18.0%) | $33,761 (30.6%) | $11,651 (10.5%) |
+| III (1939–45) | $34,382 (23.8%) | $23,318 (16.2%) | $25,890 (18.0%) | $43,941 (30.5%) | $16,664 (11.6%) |
+| IV (1946–57) | $58,526 (27.7%) | $31,530 (14.9%) | $40,618 (19.2%) | $51,811 (24.5%) | $29,104 (13.8%) |
+| V (1958–70) | $84,888 (28.3%) | $44,612 (14.9%) | $57,544 (19.2%) | $68,329 (22.8%) | $44,259 (14.8%) |
+| VI (1971–99) | $119,584 (30.4%) | $54,529 (13.9%) | $77,597 (19.7%) | $88,320 (22.4%) | $53,583 (13.6%) |
+
+**Where the money comes from,** as a share of the five families' gross (%):
+
+| Stream | I | II | III | IV | V | VI |
+|---|---|---|---|---|---|---|
+| Crews: orders and contracts | 25.0 | 27.2 | 27.5 | 22.3 | 18.6 | 18.2 |
+| Rackets | 17.5 | 21.1 | 18.9 | 15.5 | 12.1 | 9.3 |
+| Liquor | 22.5 | 0.1 | 0.3 | 0.5 | 0.6 | 0.7 |
+| Drugs | 2.7 | 3.4 | 2.1 | 4.1 | 6.8 | 6.5 |
+| Storefronts' legal profit | 5.5 | 17.1 | 18.8 | 19.4 | 18.5 | 18.7 |
+| Singletons and the family's own dock | 10.8 | 13.4 | 12.6 | 9.8 | 7.4 | 6.4 |
+| Special interests | 8.5 | 10.4 | 9.9 | 8.4 | 7.4 | 6.3 |
+| Imports and production | 5.0 | 3.1 | 5.1 | 6.3 | 5.1 | 3.1 |
+| Housing rent | 0.5 | 1.3 | 1.5 | 8.3 | 20.3 | 28.7 |
+| City contracts | 0.5 | 0.7 | 0.6 | 2.8 | 1.7 | 0.7 |
+| Garbage and the waterfront tax | 1.6 | 2.1 | 2.7 | 2.5 | 1.6 | 1.3 |
+| Costs, the dock tax and laundering fees | −6.7 | −10.1 | −9.0 | −6.6 | −6.5 | −5.8 |
+| **The black market** (crews, rackets, liquor, drugs) | 67.7 | 51.8 | 48.8 | 42.3 | 38.0 | 34.7 |
+
+Rent's 28.7% of the city's gross in Act VI is a family mean of 27%: Manhattan 37%, the Bronx 26%, Queens and Brooklyn 25%, Staten Island 22%. Legal profit and rent are 23–31% of a family's income in Act I and 48–73% in Act VI.
+
+**By act,** the range across the five families:
+
+| Act | Precinct heat | A standing point costs | A job's heat point costs | Police raids on its fronts a year | Bribes, share of gross | Shops run as fronts | Cheap laundering capacity ÷ need | Fees, share of dirty income |
+|---|---|---|---|---|---|---|---|---|
+| I | 11–20 | $23–76 | $0.40–1.51 | 0.4–1.7 | 0.4–0.8% | 59–97% | 0.35–0.99 | 3.6–5.5% |
+| II | 15–43 | $36–377 | $0.47–7.66 | 9–27 | 1.2–2.6% | 37–88% | 0.85–2.86 | 3.3–4.5% |
+| III | 14–34 | $46–284 | $0.62–5.24 | 9–22 | 1.1–2.5% | 41–84% | 0.89–3.03 | 3.2–4.1% |
+| IV | 16–37 | $50–336 | $0.76–6.42 | 8–23 | 0.7–1.4% | 35–80% | 0.98–5.18 | 3.1–4.2% |
+| V | 22–53 | $90–681 | $1.36–14.02 | 16–50 | 0.7–1.4% | 27–79% | 1.49–7.66 | 2.8–4.0% |
+| VI | 26–45 | $169–782 | $2.69–16.23 | 11–40 | 0.8–2.0% | 18–71% | 2.81–10.10 | 4.6–4.9% |
+
+- Staten Island is the low end of heat, heat's price and laundering capacity in every act, and the high end of fronts.
+- Manhattan's heat peaks in Act II (43), under Dewey, and Queens' in Act V (53), at the heroin peak.
+- Manhattan goes furthest legal (18% fronts in Act VI) and draws the fewest raids from Act III on.
+- The money man carries half of Staten Island's washing in Act I (Manhattan's 32%, Queens' 31%, the Bronx's 20%, Brooklyn's none), Staten Island's 21% in Act II, 11% in III and 6% in IV, and nobody's from 1958.
+
+**Checks:**
+- 318 of 320 act seed-checks pass. The two failures, each in one seed, are Queens holding in Act III and Staten Island squeezed in Act VI. 54 are under 1.5 points (§9). Every Manhattan check clears 2.06 points in every seed.
+- The absolute checks pass in every seed, but for Staten Island's rise with Fresh Kills, short of 15% in 2 (§9): the Bronx's numbers squeezed while Schultz lives; Staten Island at 10–15% in Act I; wood dearest in Act I, steel and food in Act III, cement in Act IV; prices 0.68–2.10 times cost.
+- No family passes 29.8% of the city's power in any week, and no coalition forms.
+
+**Land and expansion:**
+- **The first release.** 22–23 of the 25 plots sell in Act I, 6–8 of them to rivals. All 100 city plots are held by 1999 (3 seeds checked).
+- **Citizens' plots.** 213 are offered a run, about three a year. Families buy 282 plots a run in all.
+- **Plots held,** all families, by act: 15, 31, 45, 92, 155 and 241. Of these, in rivals' neighborhoods: 5, 15, 24, 41, 57 and 68.
+- **Rival hideouts** opened a year, by act: 2.8, 3.6, 5.7, 9.1, 12.1 and 14.3, of them in Manhattan 0.7, 0.9, 1.0, 1.2, 1.5 and 1.9. Holders raid 721 hideouts a run, and no neighborhood changes hands.
+- **Staples.** 29.6 bought a run, resales after a lost hideout included, none before 1946. Held in Act VI: Manhattan 3.8, Queens 2.7, Brooklyn 2.7, Staten Island 0.9, the Bronx 0.7.
+- **Raids and modes.** 8,245 police raids on fronts a run, against 2,994 with only the city's releases; 1,923 mode switches a run.
+
+**Federal cases** a run: Manhattan 6.8, Queens 6.9, the Bronx 3.1, Staten Island 2.6, Brooklyn 0.6. The earliest comes in 1933. Across the 16 runs, 3 fall in the 1930s, 30 in the 1960s, 94 in the 1970s, 123 in the 1980s and 70 in the 1990s.
+
+**Money:**
+
+| Family | Net over the game | Invested | Cash at the end |
+|---|---|---|---|
+| Manhattan | $299M | $11.9M | $46.5M |
+| Bronx | $149M | $7.8M | $21.2M |
+| Queens | $199M | $8.9M | $29.7M |
+| Brooklyn | $242M | $9.0M | $38.3M |
+| Staten Island | $141M | $8.2M | $18.9M |
+
+Investment is 3.7–5.8% of a family's net.
+
+## 11. What draft 1.1 adopted
+
+| Change | Draft 1.1 |
+|---|---|
+| Heat's numbers as design values: sources, a job's stir (30% fades a day) and residue (0.4%), 4% decay a week while paid, the raid curve and the era, licences at risk from city heat 40. Heat's price stated as a result | §8.1; §6.7 values a job at the neighborhood's own price |
+| Bribes: $40 a neighborhood × (1 + heat ÷ 100) × the era, half with only a hideout; $400 for City Hall and the judges, a hundredth more per point of city heat; all with prosperity^0.8; a $250 raid fine | §8.2, §7.14 |
+| The legal edges: goodwill, busy sites, staples, men by mode, a front's lost trade, a front laundering at 70% of a legal shop's capacity, the AI's switch at 15% | §7.4 ("Front or legal"), §10.5 |
+| Laundering binds only in Act I and on Staten Island; fees; a hoard draws IRS heat | §4.3, §7.8, §7.14. The late role was a decision in §15.1, settled in draft 1.2 (§14) |
+| Storage at 2% of a load's price a week | §7.7 |
+| Land: the city's, boroughs' and neighborhoods' curves; plots at $10,000 × land^1.5, rent at its square root; the city's four releases; citizens' plots; zoning by era | §2.4, §7.14, §10.1, §10.4, §10.5 |
+| Hideouts: found 30% a quarter, two years before a raided one reopens, idle shops sold after a year | §10.4, §15.4 |
+| Manhattan's arc: the war takes four fifths of its steel; towers on its citizens' plots from 1946 | §7.14, §11.2, §11.6 |
+| Staten Island squeezed until Fresh Kills (1948) | §11.2 |
+| The recommended run's results, in place of the first simulation's city results | §7.14 |
+| Sinks at family scale, the overthrow, a runaway test, land on the build grid | Thin designs, §15.3 |
+| Staples before Act IV, late rackets, laundering's late role | Decisions, §15.1, settled in draft 1.2 (§14) |
+| Heat, bribes, land, zoning, neighborhoods, hideouts, storefronts, the casino's payback | Numbers to tune, §15.4 |
+
+## 12. The first simulation (v1), for the record
+
+v1 ran the five AI families every week from 6 July 1931 to 1999 with every historical date in place, five times, and 400 players' careers on the Staten Island route at ×1. It kept one local heat per family rather than each precinct's, had no police raids and no storefront modes, laundered through fixed channel capacity and had no land market. Draft 1.0 reported it; draft 1.1 replaces its city results with §10's and keeps five of its findings.
+
+**Still quoted in draft 1.1's §7.14:**
+- **Garbage.** The landfill fee rises from $2 a load in Act I to about $15 at Fresh Kills in Act IV and $20 in Act V. Staten Island's landfill earns it about $4,000 a week in Act IV and $8,700 in Act V, falling back to about $4,000 in Act VI once four waste-to-energy plants go up (from 1971, in every run) and the carting reform comes.
+- **City contracts** pay the families about $640 a week in all in Act I, under $1,000 through the reform and war years, about $6,500 in Act IV, $5,400 in Act V and $2,900 in Act VI. The chair passes to Brooklyn after Luciano's conviction (1936) and back to Manhattan in 1961. v2's contract shares give about the same amounts.
+- **The career.** The prologue takes 1.9 hours. Players are made after 8.3 hours (7.4–9.3), in October 1933, and become capos after 13.0 hours (12.1–14.1), in February 1936, with about 38 orders, 26 contracts, 438 respect and four arrests on the way. Four in five pay for the clean car themselves.
+- **Pay.** With the clock's step an associate's own income is about $19 a game week ($11–28) and a soldier's $42 ($36–49), against $2 and $7 without it. Tier 2 takes about 36 weeks of an associate's income; tier 3 about 126 weeks of a soldier's.
+- **Three ways to earn at capo.** A Staten Island capo's first build in 1936 pays back, after the kick-up, in 60 weeks for cars ($2,450), 45 for nightlife ($7,150) and 50 for gambling ($4,600).
+
+**Replaced by v2:**
+
+| Act | Manhattan | Bronx | Queens | Brooklyn | Staten Island |
+|---|---|---|---|---|---|
+| I (1931–33) | $36,000 (26%) | $27,100 (19%) | $23,900 (17%) | $36,500 (26%) | $16,400 (12%) |
+| II (1934–38) | $27,600 (25%) | $20,600 (19%) | $20,500 (19%) | $30,800 (28%) | $10,400 (9%) |
+| III (1939–45) | $33,900 (25%) | $25,300 (18%) | $25,500 (19%) | $39,200 (29%) | $13,100 (10%) |
+| IV (1946–57) | $48,500 (25%) | $34,100 (17%) | $40,000 (20%) | $48,300 (25%) | $24,300 (12%) |
+| V (1958–70) | $64,600 (25%) | $44,200 (17%) | $53,500 (21%) | $57,200 (22%) | $40,000 (15%) |
+| VI (1971–99) | $82,300 (26%) | $51,500 (16%) | $69,500 (22%) | $67,900 (21%) | $47,100 (15%) |
+
+- The 20 act checks held in every run with the families' expansion off. With it on, Brooklyn took a Manhattan neighborhood in 1947 in one run of five, and Manhattan's five checks failed in that run.
+- Streams: crews 22–27% of gross, rackets 12–22%, liquor 24% in Act I, storefronts' legal profit 9–19%, housing rent 16% by Act VI (28.7% in §10). The black market earned two thirds of the city's money in Act I, half in Acts II–III and under half from Act IV.
+- Prices stayed within 0.69–2.1 times cost; no family passed 27% of the city's power; treasuries held about 18 weeks of net in Act I and 60–70 after.
+- Laundering cost 8–9% of what was washed until 1970 and about 12% in Act VI.
+- Federal cases across five runs: Manhattan 35 and Queens 31 from the 1960s on, the Bronx 10, Staten Island 4, Brooklyn 1.
+
+## 13. Limits of v2
+
+- **No player family.** Your effect on markets, rivals and the runaway safeguards is still untested.
+- **The AI never takes a neighborhood.** A holder with all 16 shop types can't be out-counted, so §10.4's squeeze needs sabotage or a rule that counts earnings rather than shops.
+- **Plots are coarse.** Four per neighborhood stand in for the build grid. Citizens' plots are added to the map; in the game they would come out of the citizens' share of a finite grid.
+- **Wars only on their historical dates.**
+- **Staten Island's Act I check** still compares Act I with the other acts, not 1931–48 with 1948–96 as draft 1.1's §11.2 now reads (§9).
+- **Seeds:** §6, §7, §9 and §10 use 16 seeds, the ablation 4, the first-plot count 3, and the rest 8. Differences under about 0.3 points are noise.
+
+## 14. Simulation v3: draft 1.2's rules, run
+
+**What v3 is.** A layer over v2 that runs draft 1.2's rules and moves the simulation toward the core of the design's §13.1:
+- **Data-driven:** the rules, and v3's own assumptions, sit in one data file.
+- **Deterministic:** each draw v3 adds comes from its own named, seeded stream; the sets v2 iterates keep a fixed order; a state hash is taken every game year.
+- **Command-driven:** v3's own decisions (gear, cars, hired men, stakes, sabotage) are commands, issued by its AI and carried out by one function. With the AI off and the log fed back, a run reproduces every hash. v2's decisions (building, expansion, recruiting, shop modes) are still made inside its weekly step, and are the next to become commands.
+- **The harness:** 15 configurations of 16 seeds, the determinism and replay checks, the odds harness and the street-rep check.
+
+**v2 is not deterministic across processes.** The same seed in two processes gave different results for all three seeds tested; in one, the first visible difference is a hideout opened elsewhere in 1943. v2 iterates sets of family names, whose order follows string hashing, which changes from process to process. v3 keeps those sets in insertion order: all three seeds match across processes, and all three replays reproduce every yearly hash. So v2's numbers carry a little noise beyond the seed (its recommended run now passes 317 of 320 act checks, against 318 in §9). The core must never let iteration order follow hashing.
+
+**The checks, 16 seeds each.** Ranges are the 10th to 90th percentile over families and seeds.
+
+| Configuration | Act checks | Other checks | Bought, % of net | Cash at 1999, $M | Takeovers a run | Federal cases a run | Top power share |
+|---|---|---|---|---|---|---|---|
+| v2, recommended run | 317/320 | 139/144 | 4.5 (3.7–5.8) | 30.2 (19.0–46.4) | 0 | 21.6 | 30% |
+| v3, every 1.2 rule off | 317/320 | 138/144 | 4.5 (3.7–5.8) | 30.0 (19.2–45.8) | 0 | 20.6 | 30% |
+| v3, the 1.2 rules as written | 314/320 | 143/144 | 4.9 (4.1–6.3) | 28.4 (17.3–45.4) | 0 | 20.1 | 30% |
+| Protection +3 difficulty an act | 315/320 | 143/144 | 4.8 (4.0–6.2) | 29.1 (17.5–46.0) | 0 | 18.7 | 30% |
+| Protection a tenth an act, crews 8% better an act | 315/320 | 143/144 | 4.8 (4.0–6.2) | 28.7 (17.8–46.1) | 0 | 20.4 | 30% |
+| Overthrow by earnings | 314/320 | 143/144 | 4.9 (4.1–6.3) | 28.4 (17.3–45.4) | 0 | 20.1 | 30% |
+| Overthrow with sabotage, by every family | 297/320 | 142/144 | 5.3 (4.4–6.6) | 27.2 (18.1–40.5) | 14.8 | 21.0 | 32% |
+| Brooklyn tries to run away | 314/320 | 140/144 | 4.9 (4.4–6.8) | 28.4 (15.8–43.7) | 0 | 20.1 | 31% |
+| Queens tries to run away | 309/320 | 140/144 | 5.0 (4.0–6.7) | 29.6 (15.8–43.8) | 0 | 20.9 | 30% |
+| Lansky's stakes at 5% a year, bought anyway | 314/320 | 141/144 | 4.8 (4.0–6.3), stakes 8.1 | 34.9 (21.0–55.5) | 0 | 20.6 | 30% |
+| Lansky's stakes at 10% a year | 315/320 | 143/144 | 4.9 (4.0–6.3), stakes 7.8 | 56.7 (36.5–86.0) | 0 | 20.8 | 30% |
+| Recruits and the chair by family respect | 313/320 | 142/144 | 4.9 (4.0–6.4) | 28.2 (17.4–43.6) | 0 | 18.8 | 30% |
+| Every staple can sell early (Ellis Island) | 311/320 | 141/144 | 5.0 (4.0–6.3) | 29.0 (17.2–45.2) | 0 | 21.8 | 31% |
+
+No family spends a week above a third of city power in any configuration.
+
+**Rule by rule:**
+
+1. **Protection falls late, against the ruling.** As written, a tenth more difficulty each act from Act IV cuts a typical crew's odds from 72% to about 58%, 42% and 27%. Protection then earns 0.81, 0.58 and 0.38 of v2's take in Acts IV–VI, and less in Act VI than in Act III. The ruling was that it holds or grows. Two readings keep it growing:
+
+   | Protection a week, five families | III | IV | V | VI | VI against III |
+   |---|---|---|---|---|---|
+   | v2 | $1,500 | $1,673 | $2,236 | $3,059 | 2.04 |
+   | A tenth an act (as written) | $1,504 | $1,347 | $1,307 | $1,171 | 0.78 |
+   | +3 difficulty an act | $1,504 | $1,591 | $1,978 | $2,495 | 1.66 |
+   | A tenth an act, crews 8% better an act | $1,504 | $1,664 | $2,179 | $2,936 | 1.95 |
+
+   The union local, following construction and with the same step, pays the five families about $2,000 a week in Act I, $4,600 in Act IV's boom and $2,000 in Act VI. The concrete club adds about $1,500 a week while it runs, 1977 to April 1985.
+2. **The tighter hoard line never binds.** Dirty cash above the line is about nil in Acts V and VI with or without it, and federal heat doesn't move (38 against 37 in Act V, 49 and 49 in Act VI): cheap capacity covers 2.4–11.7 times what the families need washed in Act VI. Clean-only buying is already how v2 builds. So laundering does not bind to the end (§7.8) unless late capacity shrinks (§5's levers) or late purchases grow.
+3. **Staples' early sales.** About 10 a run come up early (14 when every staple can). The families buy 2.2 a run before 1945, where v2 bought none, and 8.8 before 1958 (four seeds), 37 a run in all against 29. Brooklyn and Manhattan take most of the early ones.
+4. **Weapons, armor and cars don't ease the sinks.** Guns, vests and explosives take 0.08% of net, ammunition 0.07% and cars 0.10%, the Don's armored car among them. Production's men and guards (an assumed 4 associates and a guard a building) cost 1.4% (0.9–2.8%) of net, about a quarter of what imports and production earn, though v2's AI doesn't weigh that cost when it builds.
+5. **The overthrow.** Counting earnings alone opens nothing. In seed 1 to 1975, the 62 rivals with a hideout reach at most 0.95 of the holder's earnings in his neighborhood and never pass them for a week, because his take there includes the union local, the precinct and most of the protection. With sabotage (a rival with a hideout closes the holder's shops for 8 weeks, with a quarter's chance of exposure; only open shops count), neighborhoods change hands 14.8 times a run. The takeovers are spread over all five families and peak in the 1950s, but the act checks fall to 297 of 320.
+6. **Runaway.** One family pushing alone (half again the top appetite, twice the expansion, 24 hired soldiers, and sabotage wherever it earns half the holder's take) takes nothing. Brooklyn peaks at 30% of city power against 28%, and Queens at 23% against 22%, with a few more federal cases (1.5 against 0.9 a run for Brooklyn, 7.1 against 5.6 for Queens). The result is the same whether the squeeze counts earnings or open shops, and when every family sabotages none passes 32%. So the safeguards are never tested: the AI can't conquer alone.
+7. **Lansky's stakes are an investment, not a sink.** With stakes priced at three seasons of a family's net, up to three a venue, at 5% a year the families spend $81M a run, get $115M back and lose $15M in Havana in 1959. They end 1999 with $181M against $147M. At 10%, $225M comes back and they end with $294M. Any stake that pays, held for decades, adds cash.
+8. **Family respect doesn't separate the families.** In v3's stand-in (a made man starts at 100 and gains 150 a year up to 400; leaders fixed), every family nears the same total, about 72 made men near the ceiling. The leader holds 20% of the city's respect in every act. Recruiting and the chair by respect change nothing: Manhattan chairs 9.4 of 13 meetings and Brooklyn 3.6, against 9.6 and 3.4 by power.
+9. **The act checks.** With every 1.2 rule, 314 of 320 pass against 317. Staten Island's Act I squeeze fails in two more seeds, because the rules lower its later acts. Its rise with Fresh Kills now passes in 15 of 16 seeds, against 10.
+
+**The odds harness.**
+- §6.3's example reproduces: 78%, the 95% cap, and 55% unscouted under a soldier.
+- **Command by tier,** over the catalog's 37 orders, contracts and operations with typical crews, unscouted: 69% at the job's own tier. One tier up with experience 8 gives 78%, where the old flat +10 gave 80%. Two tiers give 85%, and three give 90%, with two thirds of scouted jobs at the cap. Four tiers give 95%, every job at the cap.
+- **Weapons** (proposed numbers):
+
+  | Type | Attack | Close / medium / long | Men hit a round | Concealment | Noise | Best in, of 48 situations |
+  |---|---|---|---|---|---|---|
+  | Melee | 0.70 | 1.0 / 0 / 0 | 1 | 1.0 | 0 | 6 |
+  | Pistol | 0.75 | 0.9 / 0.7 / 0.2 | 1 | 0.8 | 0.6 | 8 |
+  | Shotgun | 1.35 | 1.0 / 0.45 / 0.1 | 1.8 | 0.4 | 0.7 | 9 |
+  | Machine gun | 1.35 | 0.8 / 1.0 / 0.45 | 2.2 | 0.1 | 1.0 | 7 |
+  | Rifle | 1.20 | 0.45 / 0.85 / 1.0 | 1 | 0.1 | 0.7 | 8 |
+  | Explosive | 1.15 | 0.6 / 1.0 / 0 | 2.5 | 0.6 | 1.0 | 10 |
+
+  The situations cross the range, one man or three, a quiet job, a stop to pass and cover. Noise costs up to 60% on a quiet job, and cover takes 30% from all but explosives, which cancel it but lose 40% to city heat and bystanders.
+- **Age and experience.** At a level per ten successes, a soldier working 12 to 25 jobs a year from 20 reaches level 10 by 30 to 35, so the faster learning from 35 and 45 never counts. His fighting power peaks at about 30 (60–62) and falls to 46 by 60; his earning power holds at 62.
+- **Capo specialties.** A flat +10% crew bonus leaves them a third apart in average value across earning, balanced and war play (assumed job mixes). +10% for the Enforcer, the Earner and the War captain and +15% for the Smuggler, the Fixer and the Specialist evens them.
+
+**Street rep's head start** (career simulation, 400 players). The prologue leaves 40 street rep (30–49), at an assumed rep per success of the job's difficulty ÷ 9. Converted on joining (+20 respect, +4 orders), it brings the made date from October 1933 to about June 1933 (8.3 to 7.2 hours of play), and capo from February 1936 to about October 1935 (13.0 to 12.0 hours).
+
+**Not in v3 yet:** v2's own decisions as commands; the AI weighing production's men and guards; any war beyond history's, on their dates; the trait check rerun with gear and age; legal status.
+
+## 15. Simulation v4: draft 1.3's rules, prepared, not run
+
+**What v4 is.** A layer over v3 that carries draft 1.3's rules. Each rule sits behind a flag, and its numbers sit in one data file: the draft's design values, and, listed as assumptions, the values the draft leaves open. As in v3, the Dons' choices are commands, so a run replays from its log. Two of v3's readings are set by draft 1.3: protection follows the odds (v3's protection readings are off), and the squeeze is won by out-earning the holder in the neighborhood for 13 weeks.
+
+**Prepared, not run.** No analysis run has been made. Only the build checks below have run, and their numbers are checks of the code, not results.
+
+**What v4 adds.**
+
+| Rule | What v4 does | Design |
+|---|---|---|
+| Grades and the odds | Each family's soldiers, hired men, capos and underbosses by grade; ten successes on the family's work for each grade held, raised by the man above (the standing order to raise); the odds of the typical job, three men under a capo, scale the crews' jobs, protection and the union against v2's calibration (Act I's soldier III and capo III at 72%); jobs a twentieth harder each act from Act IV and protection a tenth; a twentieth more pay a grade | §5.1, §6.3, §6.7, §7.9 |
+| Slots and crews | Capo slots from the barracks (eight), new wings from tier IV and conquered compounds; a crew for each of the six home posts, the Newark crew from 1937, each neighborhood held outside the home borough, six for a borough held whole (which seats four new underbosses) and each venue; made men capped at twelve a crew; a neighborhood without its capo pays half its protection and rackets, and a rival squeezes it twice as fast; a venue's crew leaves the city | §3.12, §5.4, §10.2, §10.4 |
+| Family respect | The Don's respect, moved by his acts (out-earning rivals, a neighborhood taken by sit-down, squeeze or force, a neighborhood lost, a war won or lost, a grievance upheld, the chair, prestige), less 1, 3 and 6 for each soldier, capo and underboss under 200, 600 and 1,000; a new Don at each of history's successions | §7.1 |
+| War | Declared on a second breach of the pact by a rival the Don has raided out of his borough, the Commission upholding the grievance, or forced by a scenario; raids by rule, the rival's footholds on the Don's own ground first, then quick, quiet raids on the rival's ground; morale and attrition; the price of peace, paid upfront for everything back, or a neighborhood ceded; the war's own costs in place of v2's fifth of gross: every soldier slot manned, kit at war prices, cars lost, recruits at double and the mattresses | §9.2, §9.4 |
+| Routes | In a war the Bronx stops Queens' imports at the Hell Gate until the Triborough Bridge (11 July 1936) and delays them after; the Bronx and Queens delay Brooklyn's, and the Bronx Manhattan's; a stopped importer buys its own resource at the dock's price | §7.2 |
+| Taxes | Property tax at 2% a year; income tax at a fifth of declared income (legal profits and money laundered); tax heat from visible spending beyond it, dirty cash spent where it shows, the hoard over its line and each quarter unpaid; a plot or, failing one, a storefront seized after a year unpaid; the IRS joining a federal case, or opening its own when tax heat is the largest part | §2.4, §8.4 |
+| Supplies and perception | Food for the men; soup kitchens; public perception by family and borough, with its price on the bribes; trucking within and across boroughs, the family's own and hired; the foremen's boycott until 1953, and gifts to win a foreman; recruiting paid upfront, double in a war | §5.2, §5.6, §7.2 |
+| Buildings | Five levels, opened by act and capped by the compound's tier; the kitchen and mess and the decoration, for morale and prestige; new wings | §10.2, §10.6 |
+| Politics | Gifts to the mayoral campaigns, in clean money from Act V; the winner's trait; greed, exposure, talking, turning and denial | §8.6 |
+| The rest | Antiques' prestige; citizens selling a losing shop; the Atlantic City family's march from 1978 (Port Newark's contract lost, the bus station dearer, its permission for a stake); growth toward the borough a Don trades with; Staten Island's runaway by sea | §3.12, §5.9, §7.1, §11.4 |
+
+**What v4 leaves out,** recorded in the design's §15.3: health and legal status, the trait check with gear and age, hits on Dons, attacks on a compound (so soldier slots never bind), a family taking a dock, the Commission's votes, markers and occasions, sit-down takeovers outside a peace, escorts at the crossings, the factions' own plots, the hospitals' levels, New Jersey's map (the Newark crew's earnings there stand in for its men's in the city) and the sixth Don's own campaign.
+
+**Assumptions,** each listed in the data file, for the first runs:
+
+| Area | Values the draft leaves open |
+|---|---|
+| War | A quarter of a raid a week for each crew but the garrison; base power 132, and 10 for fighting on the Don's own ground; casualties a raid of 0.3 and 0.8 men for a raider who wins or loses, 0.6 and 0.2 for the defender; a second breach to declare, with at least 0.8 of the rival's men; five years before the same two fight again; 4 heat a raid (v2's hideout raid), a third of it when quick and quiet; a fifth of a car lost a raid; the mattresses a tenth of the rackets' and crews' gross; a day's delay a fiftieth of the import line; a man lost to attrition 1 morale; a war ending where it stands after two years; an offer every four weeks; the pact a year |
+| Taxes | Four home plots for the compound; tax heat fading 1.5% a week, as federal heat does; a floor of $500 a week of declared income; the IRS's own case once tax heat is half the federal heat, and a tax count once it reaches 1; a fine of $5,000 or half the back taxes; the banks frozen 26 weeks; the leadership out a year |
+| Grades and respect | Men starting spread around soldier III and capo III; capos 0.5 and underbosses 0.25 successes a week; grade pay on a fifth of the crews' work; a new Don at 1,200; capos and underbosses two years under their lines |
+| Politics | A gift of 2% of a year's earnings; the backed candidate winning 70%; City Hall a quarter cheaper and contracts a quarter more; exposure 3% a season, costing 10 city heat, with talking half the time for 10 federal heat; turning at city heat 50; greed a quarter more each season; denial at federal heat 60 |
+| The rest | The foreman's influence starting at 40, a $250 gift worth 10, Distant below −10; the boycott's markup 30%; the family's trucks carrying 150 loads a week, and a load of goods $50; venue crews of 12, with at least 36 made men at home, and a quarter of the Havana crew lost in 1959; one car and one gun kept as antiques each act; perception dearer below zero by the same slope; levels' payback within 150 weeks, a storefront 15% more profit a level, one upgrade a quarter, the decoration a fifth of tier V's price; one barracks a wing; the Atlantic City family's stages of 13, 13 and 26 weeks and its permission at 13 weeks' earnings; the ferries at four fifths for Staten Island's men in Brooklyn |
+
+**The build checks,** and only these, have run:
+1. **The odds of draft 1.3** (odds4.py). §6.3's five numbers, from the formula: 132 power against 108 difficulty, 83%; a Muscle in Joey's slot, 173 and the 95% cap; unscouted under a soldier, 111 and 55%; the same job in Act VI, 144 against 124.2, 79%; and Sal IX, Tony VII and Joey IV under a capo V, 160.5 and 92%. All five match.
+2. **A smoke run:** a quarter of 1931 with every rule on, seed 1, then each module called once, some on copies of the city: a forced war, a peace paid, an IRS case, a seizure, an election and a season, the Atlantic City family's first 60 weeks, antiques to Act IV, a succession, a borough held whole, a year of citizens' quarters, and each new command (raising men, paying tax, soup, a foreman's gift, a campaign gift, an upgrade, a wing, a stake with its permission). No errors. The seizure found a gap, fixed before the checks that follow: no family owns a bare plot that early, so a year's unpaid property tax now takes the cheapest storefront, plot and all, back to a citizen.
+3. **v4 with every rule off against v3:** identical week for week for two years, in the state hash and in every record.
+4. **Determinism and replay** to 1936, seeds 1 and 2, every rule on, and with a forced war of the Bronx on Queens in 1935: the same state in two processes with different string hashing, and each run replayed exactly from its 384 to 395 commands, which include wars, peace, taxes, soup, gifts, campaigns and upgrades.
+
+**One number needs a design call.** The crews take about 30 (Staten Island) to 105 (Manhattan) jobs a week a family in 1931, v2's volume of crew work. At §9.4's point for every ten jobs, jobs alone add 2 to 8 morale a week, against 2 for each man lost and 3 for each raid lost; in the smoke run's forced war both sides' morale rose from 50 to about 70 in eight weeks while each lost about 9 men. The rate needs setting against a family's pace of work, or only the war's own jobs counting, before the war runs. The design's §15.4 records it.
+
+**Prepared for the runs** (harness4.py, 16 seeds each to 1999): v3 itself with v4's v3 readings, v4 with every rule off, v4, no raising of men, a war at the Hell Gate choke (the Bronx on Queens in 1935), a war of delays (Queens on Brooklyn in 1960), that war with v2's fifth of gross kept, and with kick-ups 10 points above their floors, a family that dodges the income tax, no campaigns, no Atlantic City family, Staten Island's runaway by sea, and Lansky's stakes at 10%. odds4.py's tables (command by tier, and the drift by act) are written and not run. The runs should answer, in the design's order: whether the sinks now take the money (§15.3's largest open problem), whether neighborhoods change hands at history's pace, whether Staten Island by sea runs away, whether raising the right men holds the late odds (§6.3), and whether tax heat makes laundering bind late.
+
+## Files
+
+Paths are from the repository's root.
+
+- **Draft 1.3:** design/Five-Families-of-New-York-design-v1.3.md
+- **Simulation v1:** scripts/econ/ (city.py the model, data.py the calendar, prices and populations, with history_data.json the price index and census figures and the pages they come from, jobs.py the jobs, buildings.py the buildings, career.py the career simulation, report.py, tables.py and review_runs.py the runs and tables)
+- **Simulation v2:** scripts/econ2/ (city2.py the model, nbhd.py the neighborhoods and staples, report2.py the checks, experiments.py the batches)
+- **Analyses:**
+  - scripts/econ2/plots_npv2.py (plot returns)
+  - scripts/econ2/probe_table.py (shops by mode)
+  - scripts/econ2/heat_parts.py (heat by source)
+  - scripts/econ2/man_arc.py, man_arc8.py, man_arc_small.py and man_arc_small3.py (first tests of Manhattan and the land market, 4 and 8 seeds)
+  - scripts/econ2/arc16.py and arc16b.py (the 16-seed runs in §6 and §7), with arc_summary.py and arc_robust.py to summarize them
+  - scripts/econ2/act_tables.py, run_facts.py and rec_summary.py (§10's tables and facts, from arc16b.json, key manfull_0.02_steel_0.2)
+  - scripts/econ2/first_plots.py (the first release and the city plots, 3 seeds)
+- **Fix validation on v1:** scripts/review/validate_fixes.py
+- **Simulation v3:** scripts/sim3/ (city3.py the model, data/rules_v12.json the rules, harness.py the runs and the determinism checks, analyze3.py the tables, odds3.py the odds harness, career_rep.py the street-rep check)
+- **Simulation v4 (prepared, not run):** scripts/sim3/ (city4.py the model, data/rules_v13.json the rules and their assumptions, harness4.py the build checks and the prepared runs, odds4.py the odds of draft 1.3)
+- **v4 build checks:** econ_out/v4/ (smoke.json, determinism.json, odds4_check.json)
+- **Not in the repository:** the raw results of the earlier runs (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.

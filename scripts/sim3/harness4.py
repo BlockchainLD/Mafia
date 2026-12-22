@@ -1,0 +1,295 @@
+"""The harness for simulation v4 (design §13.1 and §14). Prepared for the analysis runs, which have not been run:
+only the build checks have (smoke and det).
+
+    python3 -I harness4.py smoke                -> econ_out/v4/smoke.json: a quarter with every rule on, the weekly
+                                                   jobs that feed morale, unit calls of every module, and v4 with
+                                                   every rule off against v3 for two years
+    python3 -I harness4.py det                  -> econ_out/v4/determinism.json: the same seed in two processes with
+                                                   different string hashing, and the command replay, to 1936
+    python3 -I harness4.py run [config ...]     -> econ_out/v4/<config>.json: the analysis runs (not yet run)
+"""
+import os, sys, json, time, copy, traceback, subprocess, multiprocessing as mp
+import os
+_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repository's root, two folders above this file
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, _ROOT + '/scripts/econ2')
+sys.path.insert(0, _ROOT + '/scripts/econ')
+from harness import REC, hash_any
+OUT = _ROOT + '/econ_out/v4'
+SEEDS = list(range(1, 17))
+WAR_CHOKE = ((1935.0, 'Bronx', 'Queens'),)          # before the Triborough: the Hell Gate choke (§7.2)
+WAR_DELAY = ((1960.0, 'Queens', 'Brooklyn'),)       # many crossings: a day's delay
+CONFIGS = {                                         # (v3 settings, v4 settings); v3's always start from V3_FOR_V4
+    'v3base': (None, None),                         # City3 itself, with v4's v3 settings
+    'v4off': ({}, 'OFF4'),
+    'v4': ({}, {}),
+    'grades_none': ({}, dict(raise_policy='none')),
+    'war_choke': ({}, dict(war_force=WAR_CHOKE)),
+    'war_delay': ({}, dict(war_force=WAR_DELAY)),
+    'war_fifth': ({}, dict(war_force=WAR_DELAY, war_cost='fifth')),
+    'war_kickup': ({}, dict(war_force=WAR_DELAY, kickup_war=10)),
+    'tax_dodge': ({}, dict(tax_dodge=('Manhattan',))),
+    'no_campaigns': ({}, dict(campaigns=False)),
+    'ac_off': ({}, dict(ac=False)),
+    'si_sea': (dict(runaway='Staten Island'), dict(sea='si_sea')),
+    'stakes': (dict(stakes=0.10), {}),
+}
+
+def make(name, seed, **over):
+    from city3 import City3
+    from city4 import City4, OFF4, V3_FOR_V4
+    v3, v4 = CONFIGS[name]
+    if v4 is None: return City3(seed=seed, pv=REC, v3=dict(V3_FOR_V4, **(v3 or {})))
+    v4 = OFF4 if v4 == 'OFF4' else v4
+    return City4(seed=seed, pv=REC, v3=dict(v3, **over.get('v3', {})), v4=dict(v4, **over.get('v4', {})),
+                 replay=over.get('replay'))
+
+def wars_brief(c):
+    return [dict(a=w['a'], d=w['d'], start=w['start'], end=w.get('end'), winner=w.get('winner'), why=w['why'],
+                 weeks=w['weeks'], raids=w['raids'], lost=w['lost'], taken=w['taken'], cost=w['cost'],
+                 jobs=w.get('jobs'), morale=w['morale']) for w in getattr(c, 'war_log', [])]
+
+# ---------------------------------------------------------------- the analysis runs (prepared, not yet run)
+def one(args):
+    name, seed, end = args
+    import report2 as R2
+    from city2 import FAM
+    t = time.time()
+    c = make(name, seed)
+    out = c.run(end)
+    res = R2.summarize(c, out)
+    res['secs'] = round(time.time() - t, 1)
+    res['hash_end'] = hash_any(c)
+    res.update(m3=c.m3, w3=c.w3, peak=c.peak, over3=c.over3, coal=c.coal, chairs=c.chairs)
+    res['cmds'] = {}
+    for x in c.cmds: res['cmds'][x.kind] = res['cmds'].get(x.kind, 0) + 1
+    if hasattr(c, 'w4'):
+        res.update(w4=c.w4, wars=wars_brief(c), tax={f: dict(paid=c.tax[f]['paid'], heat=c.tax[f]['heat']) for f in FAM},
+                   don=c.don, wings=c.wings, deco=c.deco, antiques={f: len(c.antiques[f]) for f in FAM},
+                   grades={f: dict(s=c.mean_grade(f, 's'), c=c.mean_grade(f, 'c'), u=c.mean_grade(f, 'u')) for f in FAM},
+                   perception={f: {b: c.perception(f, b) for b in c.perc[f]} for f in FAM})
+    return res
+
+def run(names, end=1999.99):
+    os.makedirs(OUT, exist_ok=True)
+    with mp.Pool(4) as pool:
+        for name in names:
+            t = time.time()
+            res = pool.map(one, [(name, s, end) for s in SEEDS])
+            json.dump(res, open(os.path.join(OUT, name + '.json'), 'w'))
+            print(name, 'done in', round(time.time() - t), 's', flush=True)
+
+# ---------------------------------------------------------------- build checks
+def smoke(weeks=13):
+    from city2 import FAM, NB, BY_BOROUGH, yfrac, pros
+    from city3 import City3, Cmd
+    from city4 import City4, OFF4, V3_FOR_V4, p_case
+    res = dict(errors=[], weeks=weeks)
+    t = time.time()
+    c = make('v4', 1)
+    rows = [c.step() for _ in range(weeks)]
+    res['secs'] = round(time.time() - t, 1)
+    y = yfrac(c.week - 1); P = pros(y); rec = rows[-1]['fam']
+    keys = ('crews needed', 'capo slots', 'unguarded', 'posted', 'grade: soldiers', 'grade: capos', 'odds: jobs', 'tax heat',
+            'perception: home', 'respect', 'loads', 'tax due', 'costs: food', 'costs: trucking', 'costs: recruiting',
+            'costs: grade pay', 'costs: precinct bribes', 'crews: jobs', 'income: clean', 'income: dirty', 'net')
+    res['last_week'] = {f: {k: round(rec[f].get(k, 0.0), 3) for k in keys} for f in FAM}
+    res['jobs_done'] = {f: round(c._jobs_done(f, y, rec), 1) for f in FAM}
+    res['morale_per_week_from_jobs'] = {f: round(c.R13['war']['per_job'] * res['jobs_done'][f] * c.fac[f]['odds'], 2) for f in FAM}
+    res['cmds'] = {}
+    for x in c.cmds: res['cmds'][x.kind] = res['cmds'].get(x.kind, 0) + 1
+    res['w4'] = dict(c.w4)
+
+    units = res['units'] = {}
+    def unit(name, fn):
+        try:
+            v = fn()
+            units[name] = v if isinstance(v, (int, float, str, bool, type(None), list, dict, tuple)) else repr(v)
+        except Exception:
+            res['errors'].append(dict(unit=name, tb=traceback.format_exc()[-1500:]))
+    f, g = 'Brooklyn', 'Queens'
+    unit('p_case(60)', lambda: round(p_case(60.0), 6))
+    unit('capo_slots', lambda: {x: c.capo_slots(x) for x in FAM})
+    unit('soldier_slots', lambda: {x: c.soldier_slots(x) for x in FAM})
+    unit('extra_guards (peace)', lambda: {x: c.extra_guards(x) for x in FAM})
+    unit('rank_term at start (R0)', lambda: round(c.R0, 3))
+    unit('odds13 (jobs, rackets, base)', lambda: [round(v, 4) for v in c._odds13(f, y)])
+    unit('odds13 in Act VI, same men', lambda: [round(v, 4) for v in c._odds13(f, 1975.0)])
+    unit('fam_respect', lambda: {x: round(c.fam_respect(x), 2) for x in FAM})
+    unit('perception', lambda: {x: round(c.perception(x, x), 2) for x in FAM})
+    unit('boycotted', lambda: {x: c.boycotted(x, y) for x in FAM})
+    unit('property_value', lambda: {x: round(c._property_value(x, y, P)) for x in FAM})
+    unit('nbhd_cost', lambda: {n: round(c._nbhd_cost(n, y, P)) for n in BY_BOROUGH[f]})
+    unit('key_point', lambda: {x: c._key_point(x) for x in FAM})
+    unit('kit_need', lambda: c.kit_need(f))
+    unit('level_open (Act I, II)', lambda: [c._level_open(f, 1, y), c._level_open(f, 1, 1935.0), c._level_open(f, 1, 1935.0, True)])
+    unit('kitchen level-2 price', lambda: [round(v, 2) if isinstance(v, float) else v for v in c._comp_price('kitchen and mess', 2)[::2]])
+    unit('decoration level-1 price', lambda: [round(c._deco_price(1)[0], 2), c._deco_price(1)[1]])
+    unit('upgrade_choice (Act I: none)', lambda: c._upgrade_choice(f, y, P, rec))
+    unit('trade shares', lambda: {x: {k: round(v, 3) for k, v in c.trade[x].items() if v > 0.001} for x in FAM})
+    unit('morale at a war start', lambda: {x: c._morale0(x) for x in FAM})
+
+    def war_case(force, weeks_=8):
+        d = copy.deepcopy(c); d.v4['war_force'] = force
+        yr, a, b = force[0]
+        while yfrac(d.week) < yr: d.step()
+        for _ in range(weeks_): d.step()
+        w = d._war_of(a) or (d.war_log[-1] if d.war_log else None)
+        return dict(declared=bool(d.war_log), cut=dict(d._cut), raids=w and w['raids'], lost=w and w['lost'],
+                    taken=w and w['taken'], morale=w and {k: round(v, 1) for k, v in w['morale'].items()},
+                    jobs=w and {k: round(v, 1) for k, v in w['jobs'].items()}, w4={k: d.w4[k] for k in ('raids', 'raids_won', 'choke_weeks', 'delay_weeks')},
+                    sues={x: d._sues(w, x, yfrac(d.week - 1)) for x in (a, b)} if w in d.wars else None,
+                    price={x: round(d._war_price(w, x, b if x == a else a, yfrac(d.week - 1), pros(yfrac(d.week - 1)))[0])
+                           for x in (a, b)} if w in d.wars else None)
+    unit('war: Bronx on Queens in 1935 (the choke)', lambda: war_case(WAR_CHOKE))
+
+    def peace_case():
+        d = copy.deepcopy(c); d.v4['war_force'] = ((1931.8, f, g),)
+        for _ in range(4): d.step()
+        for _ in range(6): r = d.step()['fam']
+        w = d._war_of(f); yy = yfrac(d.week - 1); PP = pros(yy)
+        before = dict(holder=sum(1 for n in NB if d.holder[n] == g), cash=round(d.f[g].clean + d.f[g].dirty))
+        price, took = d._war_price(w, g, f, yy, PP)
+        d.apply(Cmd(d.week - 1, g, 'PEACE', (f, 'pay', round(price, 2))), yy, PP, r)
+        return dict(price=round(price), took=took, before=before, after=dict(holder=sum(1 for n in NB if d.holder[n] == g),
+                    cash=round(d.f[g].clean + d.f[g].dirty)), at_war=bool(d._war_of(f)), until=d.war_until.get((f, g)))
+    unit('peace: Queens pays Brooklyn', peace_case)
+
+    def tax_case():
+        d = copy.deepcopy(c); t = d.tax[f]
+        t['heat'] = 50.0; t['due_i'] = 1000.0; t['excess'] = [2000.0] * 4
+        r = {x: dict(v) for x, v in rows[-1]['fam'].items()}; r[f]['federal case'] = 1.0
+        d._snap[f]['fed'] = 0.7 * 60.0
+        cash0 = d.f[f].clean + d.f[f].dirty
+        d._irs(f, y, P, r, 60.0)
+        joined = dict(cash_paid=round(cash0 - d.f[f].clean - d.f[f].dirty), frozen=t['frozen'], heat=round(t['heat'], 2), w4=(d.w4['irs_cases'], d.w4['irs_joined']))
+        d2 = copy.deepcopy(c); t2 = d2.tax[f]; t2['unpaid_p'] = 3; t2['due_p'] = 50.0
+        d2.week = 26; d2._taxes(y, P, {x: dict(v) for x, v in rows[-1]['fam'].items()})
+        return dict(irs=joined, seized=d2.w4['seized'], seize_log=[e for e in d2.log if 'seizes' in e[2]], channels=[x[0] for x in d.launder_channels2(f, d.f[f], y, 100.0, 0.0, 1.0)])
+    unit('taxes: the IRS and a seizure', tax_case)
+
+    def politics_case():
+        d = copy.deepcopy(c); E = d.R13['politics']['elections']; r = rows[-1]['fam']
+        d.gave[(f, 0)] = 500.0; d.gave[(g, 0)] = 400.0
+        d.rs['campaign'].seed(3)
+        d._politics(E[0], r)
+        out = dict(pol=d.pol, bonds={x: d.bond[x] for x in (f, g)})
+        while d.week % 13 != 12: d.week += 1
+        d.week += 1
+        d._politics(E[0] + 0.25, r)
+        out['after a season'] = dict(pol=d.pol, bonds={x: d.bond[x] for x in (f, g)})
+        return out
+    unit('politics: an election and a season', politics_case)
+
+    def ac_case():
+        d = copy.deepcopy(c); r = rows[-1]['fam']
+        for i in range(60): d._ac_week(1978.5 + i / 52, r)
+        return dict(d.ac)
+    unit('the Atlantic City family, 60 weeks from 1978.5', ac_case)
+
+    def antiques_case():
+        d = copy.deepcopy(c); d._antiques(1946.5); return dict(count={x: len(d.antiques[x]) for x in FAM}, at_1972=d.antique_count(f, 1972.0))
+    unit('antiques to Act IV', antiques_case)
+
+    def respect_case():
+        d = copy.deepcopy(c); r = rows[-1]['fam']; d._respect(1932.0, r); return dict(don=d.don, new_don_i=d.don_i)
+    unit('respect: the first succession', respect_case)
+
+    def whole_case():
+        d = copy.deepcopy(c)
+        for n in BY_BOROUGH['Bronx']: d.holder[n] = 'Manhattan'
+        d._posts(y); return dict(posts=d.posts['Manhattan'], slots=d.capo_slots('Manhattan'), u=d.gr['Manhattan']['u'])
+    unit('a borough held whole', whole_case)
+
+    def citizens_case():
+        d = copy.deepcopy(c); r = rows[-1]['fam']
+        for i in range(4):
+            d.week = 13 * (i + 1); d._citizens(y, P, r)
+        return dict(sold=d.w4['citizens_sold'], losing=len(d.neg))
+    unit('citizens: a year of quarters', citizens_case)
+
+    def commands_case():
+        d = copy.deepcopy(c); r = rows[-1]['fam']; out = {}
+        d.f[f].clean += 50000.0
+        pr, mats, fac = d._comp_price('kitchen and mess', 2)
+        d.apply(Cmd(d.week, f, 'UPGRADE', ('comp', 'kitchen and mess', 2, round(pr, 2), fac)), y, P, r)
+        out['kitchen'] = d.lvl_comp[f]['kitchen and mess']; out['morale0'] = d._morale0(f)
+        d.apply(Cmd(d.week, f, 'WING', (5000.0,)), y, P, r); out['wings'] = d.wings[f]; out['capo_slots'] = d.capo_slots(f)
+        n = next(m for m in NB if d.holder[m] == f)
+        d.apply(Cmd(d.week, f, 'SOUP', (n, 5)), y, P, r); out['perception'] = round(d.perception(f, f), 2)
+        d.apply(Cmd(d.week, f, 'GIFT', (500.0,)), y, P, r); out['foreman'] = round(d.foreman[f], 2)
+        d.apply(Cmd(d.week, f, 'CAMPAIGN', ('give', 300.0)), y, P, r); out['gave'] = d.gave.get((f, d.elect_i))
+        d.tax[f]['due_p'] = 40.0; d.tax[f]['due_i'] = 60.0
+        d.apply(Cmd(d.week, f, 'PAYTAX', (40.0, 60.0)), y, P, r); out['tax paid'] = d.tax[f]['paid']
+        d.f[f].clean += 500000.0; d.f[f].soldiers = max(d.f[f].soldiers, 60.0)     # the permission is 13 weeks' earnings
+        d.issue(Cmd(d.week, f, 'STAKE', ('Atlantic City', 1000.0)), y, P, r); out['permit'] = d.permit[f]
+        out['stakes'] = [s['venue'] for s in d.stake[f]]; d._posts(y); out['posted'] = d.f[f].posted
+        return out
+    unit('commands: UPGRADE, WING, SOUP, GIFT, CAMPAIGN, PAYTAX, STAKE with PERMIT', commands_case)
+
+    # v4 with every rule off against v3 (with v4's v3 settings), week by week
+    a = City3(seed=1, pv=REC, v3=dict(V3_FOR_V4)); b = City4(seed=1, pv=REC, v4=dict(OFF4))
+    diff = None
+    for wk in range(104):
+        ra = a.step()['fam']; rb = b.step()['fam']
+        ha, hb = City3.state_hash(a), City3.state_hash(b)
+        rd = [(x, k) for x in FAM for k, v in ra[x].items()
+              if isinstance(v, (int, float)) and (k not in rb[x] or abs(v - rb[x][k]) > 1e-9)]
+        if ha != hb or rd:
+            diff = dict(week=wk, hashes=[ha, hb], records=rd[:10]); break
+    res['v4off_vs_v3'] = dict(weeks=104, same=diff is None, first_difference=diff, hash_v3=City3.state_hash(a),
+                              hash_v4off=City3.state_hash(b), hash_any=[hash_any(a), hash_any(b)])
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(res, open(os.path.join(OUT, 'smoke.json'), 'w'), indent=1, default=repr)
+    print(json.dumps(dict(secs=res['secs'], jobs_done=res['jobs_done'], morale_per_week_from_jobs=res['morale_per_week_from_jobs'],
+                          cmds=res['cmds'], errors=[e['unit'] for e in res['errors']], v4off_vs_v3=res['v4off_vs_v3']['same']), indent=1))
+    return res
+
+DET_SNIPPET = r'''
+import sys, json
+sys.path.insert(0, %r)
+from harness4 import make
+from harness import hash_any
+name, seed, end = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
+c = make(name, seed)
+c.run(end)
+print(json.dumps(dict(hash=hash_any(c), state=c.state_hash(), trace=c.trace, log=[list(e) for e in c.log][:60])))
+'''
+
+def det(seeds=(1, 2), end=1936.0):
+    """The same seed in two processes with different string hashing; and v4's command replay. A short span."""
+    res = dict(end=end, cross_process={}, replay={})
+    code = DET_SNIPPET % HERE
+    for name in ('v4', 'war_choke'):
+        for s in seeds:
+            got = []
+            for hs in ('1', '2'):
+                env = dict(os.environ, PYTHONHASHSEED=hs)
+                p = subprocess.run([sys.executable, '-s', '-c', code, name, str(s), str(end)], env=env, cwd=HERE,
+                                   capture_output=True, text=True, timeout=900)
+                if p.returncode: raise SystemExit(p.stderr[-2000:])
+                got.append(json.loads(p.stdout))
+            same = got[0]['state'] == got[1]['state'] and got[0]['trace'] == got[1]['trace']
+            res['cross_process']['%s seed %d' % (name, s)] = dict(same=same, states=[x['state'] for x in got],
+                                                                  first_log_difference=None if same else next(
+                                                                      ([u, v] for u, v in zip(got[0]['log'], got[1]['log']) if u != v), None))
+            print(name, s, 'same' if same else 'DIFFERENT', flush=True)
+    for name in ('v4', 'war_choke'):
+        for s in seeds:
+            a = make(name, s); a.run(end)
+            b = make(name, s, v3=dict(ai=False), replay=a.cmds); b.run(end)
+            same = a.trace == b.trace and a.state_hash() == b.state_hash()
+            first = next((i for i, (x, y) in enumerate(zip(a.trace, b.trace)) if x != y), None)
+            kinds = {}
+            for x in a.cmds: kinds[x.kind] = kinds.get(x.kind, 0) + 1
+            res['replay']['%s seed %d' % (name, s)] = dict(same=same, commands=len(a.cmds), kinds=kinds, hashes=len(a.trace),
+                                                           first_difference=first, wars=len(a.war_log))
+            print('replay', name, s, 'same' if same else 'DIFFERENT at %s' % first, flush=True)
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(res, open(os.path.join(OUT, 'determinism.json'), 'w'), indent=1)
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'smoke': smoke()
+    elif sys.argv[1] == 'det': det()
+    elif sys.argv[1] == 'run': run(sys.argv[2:] or list(CONFIGS))

@@ -1,0 +1,109 @@
+{
+ "end": 1936.0,
+ "cross_process": {
+  "v4 seed 1": {
+   "same": true,
+   "states": [
+    "16949856a3489360",
+    "16949856a3489360"
+   ],
+   "first_log_difference": null
+  },
+  "v4 seed 2": {
+   "same": true,
+   "states": [
+    "4f00e66f42fc81f7",
+    "4f00e66f42fc81f7"
+   ],
+   "first_log_difference": null
+  },
+  "war_choke seed 1": {
+   "same": true,
+   "states": [
+    "270fa41f4899f5ae",
+    "270fa41f4899f5ae"
+   ],
+   "first_log_difference": null
+  },
+  "war_choke seed 2": {
+   "same": true,
+   "states": [
+    "c055e1db9b989a5d",
+    "c055e1db9b989a5d"
+   ],
+   "first_log_difference": null
+  }
+ },
+ "replay": {
+  "v4 seed 1": {
+   "same": true,
+   "commands": 387,
+   "kinds": {
+    "RAISE": 5,
+    "KIT": 90,
+    "PAYTAX": 90,
+    "GIFT": 1,
+    "DECLARE": 1,
+    "CAMPAIGN": 1,
+    "PEACE": 1,
+    "SOUP": 159,
+    "UPGRADE": 39
+   },
+   "hashes": 6,
+   "first_difference": null,
+   "wars": 1
+  },
+  "v4 seed 2": {
+   "same": true,
+   "commands": 384,
+   "kinds": {
+    "RAISE": 5,
+    "KIT": 90,
+    "PAYTAX": 90,
+    "GIFT": 4,
+    "CAMPAIGN": 1,
+    "SOUP": 154,
+    "UPGRADE": 40
+   },
+   "hashes": 6,
+   "first_difference": null,
+   "wars": 0
+  },
+  "war_choke seed 1": {
+   "same": true,
+   "commands": 391,
+   "kinds": {
+    "RAISE": 5,
+    "KIT": 90,
+    "PAYTAX": 90,
+    "GIFT": 1,
+    "DECLARE": 2,
+    "CAMPAIGN": 1,
+    "PEACE": 2,
+    "SOUP": 161,
+    "UPGRADE": 39
+   },
+   "hashes": 6,
+   "first_difference": null,
+   "wars": 2
+  },
+  "war_choke seed 2": {
+   "same": true,
+   "commands": 395,
+   "kinds": {
+    "RAISE": 5,
+    "KIT": 90,
+    "PAYTAX": 90,
+    "GIFT": 4,
+    "CAMPAIGN": 1,
+    "SOUP": 161,
+    "UPGRADE": 40,
+    "DECLARE": 2,
+    "PEACE": 2
+   },
+   "hashes": 6,
+   "first_difference": null,
+   "wars": 2
+  }
+ }
+}

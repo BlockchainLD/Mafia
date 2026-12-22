@@ -1,0 +1,489 @@
+{
+ "errors": [],
+ "weeks": 13,
+ "secs": 0.1,
+ "last_week": {
+  "Manhattan": {
+   "crews needed": 6.0,
+   "capo slots": 8.0,
+   "unguarded": 0.0,
+   "posted": 0.0,
+   "grade: soldiers": 3.068,
+   "grade: capos": 3.208,
+   "odds: jobs": 0.725,
+   "tax heat": 1.206,
+   "perception: home": 1.0,
+   "respect": 1527.328,
+   "loads": 31.86,
+   "tax due": 27035.081,
+   "costs: food": -387.329,
+   "costs: trucking": -60.466,
+   "costs: recruiting": -75.416,
+   "costs: grade pay": -197.184,
+   "costs: precinct bribes": -158.145,
+   "crews: jobs": 8310.793,
+   "income: clean": 6950.193,
+   "income: dirty": 25046.09,
+   "net": 29883.054
+  },
+  "Bronx": {
+   "crews needed": 6.0,
+   "capo slots": 8.0,
+   "unguarded": 0.0,
+   "posted": 0.0,
+   "grade: soldiers": 3.037,
+   "grade: capos": 3.206,
+   "odds: jobs": 0.713,
+   "tax heat": 0.0,
+   "perception: home": 5.619,
+   "respect": 1508.72,
+   "loads": 12.758,
+   "tax due": 28651.798,
+   "costs: food": -290.463,
+   "costs: trucking": -25.758,
+   "costs: recruiting": -60.484,
+   "costs: grade pay": -160.364,
+   "costs: precinct bribes": -154.15,
+   "crews: jobs": 6462.602,
+   "income: clean": 7925.513,
+   "income: dirty": 18221.045,
+   "net": 23933.178
+  },
+  "Queens": {
+   "crews needed": 6.0,
+   "capo slots": 8.0,
+   "unguarded": 0.0,
+   "posted": 0.0,
+   "grade: soldiers": 3.115,
+   "grade: capos": 3.208,
+   "odds: jobs": 0.727,
+   "tax heat": 0.68,
+   "perception: home": 3.883,
+   "respect": 1204.15,
+   "loads": 13.311,
+   "tax due": 19531.8,
+   "costs: food": -300.816,
+   "costs: trucking": -29.71,
+   "costs: recruiting": -52.606,
+   "costs: grade pay": -156.021,
+   "costs: precinct bribes": -153.284,
+   "crews: jobs": 6152.338,
+   "income: clean": 5427.307,
+   "income: dirty": 15050.167,
+   "net": 18704.959
+  },
+  "Brooklyn": {
+   "crews needed": 6.0,
+   "capo slots": 8.0,
+   "unguarded": 0.0,
+   "posted": 0.0,
+   "grade: soldiers": 3.079,
+   "grade: capos": 3.208,
+   "odds: jobs": 0.726,
+   "tax heat": 0.0,
+   "perception: home": 6.471,
+   "respect": 1513.208,
+   "loads": 36.16,
+   "tax due": 37797.487,
+   "costs: food": -194.134,
+   "costs: trucking": -33.57,
+   "costs: recruiting": -66.829,
+   "costs: grade pay": -181.098,
+   "costs: precinct bribes": -155.516,
+   "crews: jobs": 7485.594,
+   "income: clean": 9269.19,
+   "income: dirty": 19006.248,
+   "net": 26047.049
+  },
+  "Staten Island": {
+   "crews needed": 6.0,
+   "capo slots": 8.0,
+   "unguarded": 0.0,
+   "posted": 0.0,
+   "grade: soldiers": 3.11,
+   "grade: capos": 3.208,
+   "odds: jobs": 0.727,
+   "tax heat": 1.713,
+   "perception: home": 1.0,
+   "respect": 1498.945,
+   "loads": 6.898,
+   "tax due": 13946.696,
+   "costs: food": -303.253,
+   "costs: trucking": -16.653,
+   "costs: recruiting": -43.639,
+   "costs: grade pay": -75.274,
+   "costs: precinct bribes": -152.498,
+   "crews: jobs": 2341.966,
+   "income: clean": 4261.639,
+   "income: dirty": 11006.579,
+   "net": 14023.423
+  }
+ },
+ "jobs_done": {
+  "Manhattan": 104.7,
+  "Bronx": 82.7,
+  "Queens": 77.0,
+  "Brooklyn": 94.3,
+  "Staten Island": 29.3
+ },
+ "morale_per_week_from_jobs": {
+  "Manhattan": 7.6,
+  "Bronx": 5.9,
+  "Queens": 5.6,
+  "Brooklyn": 6.85,
+  "Staten Island": 2.13
+ },
+ "cmds": {
+  "RAISE": 5,
+  "KIT": 5
+ },
+ "w4": {
+  "wars": 0,
+  "raids": 0,
+  "raids_won": 0,
+  "peace_paid": 0,
+  "peace_ceded": 0,
+  "peace_forced": 0,
+  "irs_cases": 0,
+  "irs_joined": 0,
+  "seized": 0,
+  "citizens_sold": 0,
+  "boycott_weeks": 0,
+  "campaigns": 0,
+  "bonds": 0,
+  "bonds_broken": 0,
+  "upgrades": 0,
+  "wings": 0,
+  "unguarded_weeks": 0,
+  "hungry_weeks": 0,
+  "choke_weeks": 0,
+  "delay_weeks": 0,
+  "fair_purchases": 14,
+  "soup_loads": 0.0
+ },
+ "units": {
+  "p_case(60)": 0.005,
+  "capo_slots": {
+   "Manhattan": 8,
+   "Bronx": 8,
+   "Queens": 8,
+   "Brooklyn": 8,
+   "Staten Island": 8
+  },
+  "soldier_slots": {
+   "Manhattan": 12,
+   "Bronx": 12,
+   "Queens": 12,
+   "Brooklyn": 12,
+   "Staten Island": 12
+  },
+  "extra_guards (peace)": {
+   "Manhattan": 0.0,
+   "Bronx": 0.0,
+   "Queens": 0.0,
+   "Brooklyn": 0.0,
+   "Staten Island": 0.0
+  },
+  "rank_term at start (R0)": 22.0,
+  "odds13 (jobs, rackets, base)": [
+   0.7259,
+   0.7259,
+   0.72
+  ],
+  "odds13 in Act VI, same men": [
+   0.6818,
+   0.4507,
+   0.72
+  ],
+  "fam_respect": {
+   "Manhattan": 1527.33,
+   "Bronx": 1508.72,
+   "Queens": 1204.15,
+   "Brooklyn": 1513.21,
+   "Staten Island": 1498.95
+  },
+  "perception": {
+   "Manhattan": 1.0,
+   "Bronx": 5.62,
+   "Queens": 3.88,
+   "Brooklyn": 6.47,
+   "Staten Island": 1.0
+  },
+  "boycotted": {
+   "Manhattan": false,
+   "Bronx": false,
+   "Queens": false,
+   "Brooklyn": false,
+   "Staten Island": false
+  },
+  "property_value": {
+   "Manhattan": 83080,
+   "Bronx": 38945,
+   "Queens": 30448,
+   "Brooklyn": 45424,
+   "Staten Island": 17362
+  },
+  "nbhd_cost": {
+   "Bensonhurst": 15322,
+   "Red Hook": 11959,
+   "Downtown": 20651,
+   "Williamsburg": 15322,
+   "Brownsville": 14136
+  },
+  "key_point": {
+   "Manhattan": "Midtown",
+   "Bronx": "Fordham",
+   "Queens": "Long Island City",
+   "Brooklyn": "Downtown",
+   "Staten Island": "St. George"
+  },
+  "kit_need": {
+   "arms": 53.92597627689711,
+   "vests": 53.92597627689711,
+   "side": 56.696322682007875,
+   "cars": 22,
+   "armored": 1
+  },
+  "level_open (Act I, II)": [
+   false,
+   true,
+   true
+  ],
+  "kitchen level-2 price": [
+   1165.0,
+   0.5
+  ],
+  "decoration level-1 price": [
+   18840.0,
+   {
+    "wood": 24.0
+   }
+  ],
+  "upgrade_choice (Act I: none)": null,
+  "trade shares": {
+   "Manhattan": {
+    "Bronx": 0.034,
+    "Queens": 0.029,
+    "Brooklyn": 0.414,
+    "Staten Island": 0.17
+   },
+   "Bronx": {
+    "Queens": 0.021,
+    "Brooklyn": 0.35,
+    "Staten Island": 0.277
+   },
+   "Queens": {
+    "Bronx": 0.057,
+    "Brooklyn": 0.386,
+    "Staten Island": 0.204
+   },
+   "Brooklyn": {
+    "Manhattan": 0.05,
+    "Bronx": 0.043,
+    "Queens": 0.038,
+    "Staten Island": 0.515
+   },
+   "Staten Island": {
+    "Bronx": 0.046,
+    "Queens": 0.014,
+    "Brooklyn": 0.586
+   }
+  },
+  "morale at a war start": {
+   "Manhattan": 50.0,
+   "Bronx": 50.0,
+   "Queens": 50.0,
+   "Brooklyn": 50.0,
+   "Staten Island": 50.0
+  },
+  "war: Bronx on Queens in 1935 (the choke)": {
+   "declared": true,
+   "cut": {
+    "Manhattan": null,
+    "Bronx": null,
+    "Queens": "choke",
+    "Brooklyn": null,
+    "Staten Island": null
+   },
+   "raids": {
+    "Bronx": 7,
+    "Queens": 7
+   },
+   "lost": {
+    "Bronx": 9.303033178651114,
+    "Queens": 9.294758393906466
+   },
+   "taken": {
+    "Bronx": [],
+    "Queens": []
+   },
+   "morale": {
+    "Bronx": 70.2,
+    "Queens": 68.7
+   },
+   "jobs": {
+    "Bronx": 596.0,
+    "Queens": 572.9
+   },
+   "w4": {
+    "raids": 78,
+    "raids_won": 30,
+    "choke_weeks": 7,
+    "delay_weeks": 0
+   },
+   "sues": {
+    "Bronx": false,
+    "Queens": false
+   },
+   "price": {
+    "Bronx": 0,
+    "Queens": 0
+   }
+  },
+  "peace: Queens pays Brooklyn": {
+   "price": 0,
+   "took": [],
+   "before": {
+    "holder": 5,
+    "cash": 97520
+   },
+   "after": {
+    "holder": 5,
+    "cash": 97520
+   },
+   "at_war": false,
+   "until": 1936.930869267625
+  },
+  "taxes: the IRS and a seizure": {
+   "irs": {
+    "cash_paid": 7242,
+    "frozen": 26,
+    "heat": 35.0,
+    "w4": [
+     0,
+     1
+    ]
+   },
+   "seized": 1,
+   "seize_log": [
+    [
+     1931.74,
+     "Brooklyn",
+     "the city seizes its pizza in Bensonhurst for unpaid tax"
+    ]
+   ],
+   "channels": [
+    "singletons",
+    "fronts"
+   ]
+  },
+  "politics: an election and a season": {
+   "pol": {
+    "trait": "Smart",
+    "since": 0
+   },
+   "bonds": {
+    "Brooklyn": {
+     "gift": 500.0,
+     "denied": false,
+     "wants": 0.0
+    },
+    "Queens": {
+     "gift": 400.0,
+     "denied": false,
+     "wants": 0.0
+    }
+   },
+   "after a season": {
+    "pol": {
+     "trait": "Smart",
+     "since": 0
+    },
+    "bonds": {
+     "Brooklyn": {
+      "gift": 500.0,
+      "denied": false,
+      "wants": 0.0
+     },
+     "Queens": {
+      "gift": 400.0,
+      "denied": false,
+      "wants": 0.0
+     }
+    }
+   }
+  },
+  "the Atlantic City family, 60 weeks from 1978.5": {
+   "i": 1,
+   "weeks": 8,
+   "held": [
+    "Elizabeth"
+   ],
+   "hideout": true
+  },
+  "antiques to Act IV": {
+   "count": {
+    "Manhattan": 6,
+    "Bronx": 6,
+    "Queens": 6,
+    "Brooklyn": 6,
+    "Staten Island": 6
+   },
+   "at_1972": 6
+  },
+  "respect: the first succession": {
+   "don": {
+    "Manhattan": 1564.0,
+    "Bronx": 1524.0,
+    "Queens": 1214.0,
+    "Brooklyn": 1534.0,
+    "Staten Island": 1504.0
+   },
+   "new_don_i": 1
+  },
+  "a borough held whole": {
+   "posts": {
+    "needed": 12,
+    "slots": 16,
+    "staffed": 12,
+    "unguarded": [],
+    "newark": false
+   },
+   "slots": 16,
+   "u": [
+    5.47453838744228,
+    2.52546161255772
+   ]
+  },
+  "citizens: a year of quarters": {
+   "sold": 0,
+   "losing": 0
+  },
+  "commands: UPGRADE, WING, SOUP, GIFT, CAMPAIGN, PAYTAX, STAKE with PERMIT": {
+   "kitchen": 2,
+   "morale0": 55.0,
+   "wings": 1,
+   "capo_slots": 10,
+   "perception": 11.47,
+   "foreman": 60.95,
+   "gave": 300.0,
+   "tax paid": 100.0,
+   "permit": true,
+   "stakes": [
+    "Atlantic City"
+   ],
+   "posted": 12.0
+  }
+ },
+ "v4off_vs_v3": {
+  "weeks": 104,
+  "same": true,
+  "first_difference": null,
+  "hash_v3": "6d3e948ef564262f",
+  "hash_v4off": "6d3e948ef564262f",
+  "hash_any": [
+   "cf198b29fb5e4f24",
+   "cf198b29fb5e4f24"
+  ]
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "_about": "Draft 1.2's rules that simulation v3 adds to v2's city, kept as data (design §13.1: content in data files). Money in 1931 dollars. Values marked 'design curve' or 'assumption' are not in the draft and are tuned here.",
+ "acts": {
+  "I": 1931.5,
+  "II": 1934.0,
+  "III": 1939.0,
+  "IV": 1946.0,
+  "V": 1958.0,
+  "VI": 1971.0
+ },
+ "hoard": {
+  "_rule": "§7.8, §15.4: federal (IRS) heat on dirty cash above half a year of dirty income, a quarter from 1970, an eighth from 1986, the heat doubling each time",
+  "weeks": [
+   [
+    0,
+    26.0
+   ],
+   [
+    1970.8,
+    13.0
+   ],
+   [
+    1986.8,
+    6.5
+   ]
+  ],
+  "heat_mult": [
+   [
+    0,
+    1.0
+   ],
+   [
+    1970.8,
+    2.0
+   ],
+   [
+    1986.8,
+    4.0
+   ]
+  ]
+ },
+ "staples": {
+  "_rule": "§7.4: a staple under an invented name has a 1% chance a year of coming up for sale early; under the Ellis Island setting every staple does",
+  "early_sale_per_year": 0.01,
+  "real_names": [
+   [
+    "Lower East Side",
+    "gun"
+   ],
+   [
+    "Midtown",
+    "restaurant"
+   ],
+   [
+    "Midtown",
+    "nightlife"
+   ],
+   [
+    "Hell's Kitchen",
+    "grocery"
+   ],
+   [
+    "Hunts Point",
+    "nightlife"
+   ],
+   [
+    "Morrisania",
+    "furniture"
+   ],
+   [
+    "Long Island City",
+    "restaurant"
+   ],
+   [
+    "Brownsville",
+    "candy"
+   ],
+   [
+    "Fresh Kills",
+    "candy"
+   ]
+  ]
+ },
+ "protection": {
+  "_rule": "§7.6: from Act IV each act adds a tenth to protection's and the union rackets' difficulty and heat; from 1970 both draw federal heat",
+  "base_difficulty": 96,
+  "base_odds": 0.72,
+  "scale": 15,
+  "variants": {
+   "none": {
+    "diff_step": 0.0,
+    "power_step": 0.0
+   },
+   "tenth": {
+    "diff_step": 0.1,
+    "power_step": 0.0
+   },
+   "plus3": {
+    "diff_step": 0.03125,
+    "power_step": 0.0
+   },
+   "crews": {
+    "diff_step": 0.1,
+    "power_step": 0.08
+   }
+  },
+  "heat_step": 0.1,
+  "fed_from": 1970.0,
+  "fed_coef": 4e-06
+ },
+ "union": {
+  "_rule": "§7.6: the union rackets follow their trades. The union local's take follows the city's construction volume, normalized to its 1931-99 mean",
+  "net": 650,
+  "cycle_mean": 0.717
+ },
+ "concrete_club": {
+  "_rule": "§7.6: the concrete club's 2% on the city's big pours, to April 1985",
+  "rate": 0.02,
+  "contract_per_material": 2.5,
+  "from": 1977.0,
+  "to": 1985.29,
+  "_assumption": "materials are about 40% of a building contract's value (contract_per_material 2.5)"
+ },
+ "arsenal": {
+  "_rule": "§7.10 prices; lives, ammunition use, seizures and the loadout mix are assumptions",
+  "price": {
+   "blade": 2,
+   "bat": 2,
+   "knuckles": 2,
+   "pistol": 20,
+   "shotgun": 15,
+   "rifle": 25,
+   "thompson": 200,
+   "dynamite": 1,
+   "ammo_box": 1,
+   "vest_steel": 40,
+   "vest_stolen": 50
+  },
+  "automatic_black_market_from": 1934.48,
+  "black_market_mult": 2.0,
+  "war_mult": 1.5,
+  "act_premium": 0.05,
+  "soldier_primary": {
+   "pistol": 0.5,
+   "shotgun": 0.1667,
+   "rifle": 0.1667,
+   "thompson": 0.1667
+  },
+  "secondary": {
+   "pistol": 0.25,
+   "bat": 0.25,
+   "blade": 0.25,
+   "knuckles": 0.25
+  },
+  "charges": 2,
+  "vest_share": 1.0,
+  "associate_secondary": 0.5,
+  "life_years": {
+   "gun": 8,
+   "vest": 5
+  },
+  "ammo_boxes_per_man_month": {
+   "peace": 1,
+   "war": 4
+  },
+  "seized_per_federal_case": 0.25
+ },
+ "cars": {
+  "_rule": "§5.10, §10.2: 3 cars a crew of 12 (4 men a car); a car for each capo; armored cars for the Don. Prices from §7.10; the armored car's price is an assumption",
+  "used": 250,
+  "new": 500,
+  "new_share": 0.5,
+  "men_per_car": 4,
+  "leaders": 8,
+  "don_armored": 1,
+  "armored_mult": 8,
+  "act_premium": 0.1,
+  "life_years": 6
+ },
+ "gear_lines": "spend: gear and spend: cars are bought outright by the treasury (guns, vests and ammunition in dirty cash, cars in clean)",
+ "production_staff": {
+  "_rule": "§7.2: production needs men to run it and guards. Assumption: 4 associates at a garage wage and 1 guard a building",
+  "associates": 4,
+  "associate_wage": 15.0,
+  "guards": 1,
+  "guard_wage": 22.0
+ },
+ "stakes": {
+  "_rule": "§3.12: Lansky's stakes cost several seasons of a family's earnings; Havana from the 1930s until 1959, Las Vegas from 1946, Atlantic City from 1976 (first casino 1978). Returns are not in the draft: tested here",
+  "seasons": 3,
+  "weeks_per_season": 13,
+  "max_per_venue": 3,
+  "reserve_weeks": 26,
+  "venues": {
+   "Havana": [
+    1937.0,
+    1959.0
+   ],
+   "Las Vegas": [
+    1946.95,
+    2100.0
+   ],
+   "Atlantic City": [
+    1978.4,
+    2100.0
+   ]
+  },
+  "hurdle": 0.06
+ },
+ "overthrow": {
+  "_rule": "§10.4: v2's squeeze needs more shops and more income; 'earnings' counts income only; 'sabotage' lets a rival with a hideout close the holder's shops first",
+  "weeks": 13,
+  "earnings_margin": 1.0,
+  "sabotage_weeks": 8,
+  "sabotage_every": 8,
+  "sabotage_cost": 400.0,
+  "exposure": 0.25,
+  "sabotage_reach": 0.5
+ },
+ "runaway": {
+  "_rule": "§11.4: a family that tries to run away: half again the top appetite for plots and hideouts, expands twice as often, keeps 24 hired soldiers and sabotages",
+  "hired": 24,
+  "expand_passes": 2,
+  "sabotage": true,
+  "appetite": 1.5
+ },
+ "respect": {
+  "_rule": "§5.2: family respect is the sum of its made men's respect. Assumptions: a new made man starts at 100 and gains 150 a year to 400; the Don 1,200, the underboss and consigliere 900 each, each capo 600",
+  "start": 100,
+  "per_year": 150,
+  "cap": 400,
+  "leaders": {
+   "don": 1200,
+   "underboss": 900,
+   "consigliere": 900,
+   "capo": 600,
+   "capos": 6
+  },
+  "recruit_weight": 0.5
+ }
+}

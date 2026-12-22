@@ -1,0 +1,554 @@
+{
+ "_about": "Draft 1.3's rules that simulation v4 adds to v3 (design §13.1: content in data files). Money in 1931 dollars. '_rule' cites the draft; a key listed in '_assumptions' is a value the draft leaves open, set here for the first runs. Nothing here has been run yet.",
+ "acts": {
+  "I": 1931.5,
+  "II": 1934.0,
+  "III": 1939.0,
+  "IV": 1946.0,
+  "V": 1958.0,
+  "VI": 1971.0
+ },
+ "grades": {
+  "_rule": "§5.1, §6.3, §6.7: soldier I-X, capo I-V, underboss I-II and the Don one; ten successes on the family's work for each grade held, the man above deciding; rank points 1-10, 11-15, 16-17 and 18, times the act's weight; command adds the leader's rank points a tier above the job; each act from Act IV a twentieth more difficulty for jobs and a tenth for protection and the union rackets; a twentieth more pay a grade (§7.9)",
+  "act_weight": [
+   1.0,
+   1.1,
+   1.2,
+   1.3,
+   1.4,
+   1.5
+  ],
+  "per_grade": 10,
+  "soldier_successes_per_week": 0.577,
+  "_soldier_successes": "about fifteen years of steady work from soldier I to X (§15.4): 10 x (1+...+9) = 450 successes in 780 weeks, at the base odds; fewer as the odds fall",
+  "capo_successes_per_week": 0.5,
+  "underboss_successes_per_week": 0.25,
+  "start_soldier": [
+   0.2,
+   0.2,
+   0.2,
+   0.2,
+   0.2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "start_capo": [
+   0,
+   0.3334,
+   0.3333,
+   0.3333,
+   0
+  ],
+  "start_underboss": [
+   0.5,
+   0.5
+  ],
+  "_start": "Act I's usual soldier is soldier III (§6.7) and §6.3's example capo is a capo III, so both start spread around III",
+  "job_men": 3,
+  "_job": "the typical job is §6.3's: three men, led by a capo a tier above them",
+  "base_difficulty": 96,
+  "base_odds": 0.72,
+  "scale": 15,
+  "difficulty_step": {
+   "jobs": 0.05,
+   "rackets": 0.1
+  },
+  "pay_step": 0.05,
+  "pay_share": 0.2,
+  "_pay_share": "an order's or contract's pay is about a fifth of its value in §6.7's catalog, so the grade pay is a twentieth a grade on that fifth of the crews' work, on the guards' wages and on the hired soldiers' wages",
+  "_assumptions": [
+   "capo_successes_per_week",
+   "underboss_successes_per_week",
+   "start_soldier",
+   "start_capo",
+   "start_underboss",
+   "pay_share"
+  ]
+ },
+ "respect": {
+  "_rule": "§7.1: family respect is the Don's respect, which his acts move, less 1 for each soldier under 200 respect, 3 for each capo under 600 and 6 for each underboss under 1,000; every Don starts at 1,500",
+  "don_start": 1500,
+  "new_don": 1200,
+  "acts": {
+   "out_earn": 5,
+   "take_sitdown": 60,
+   "take_squeeze": 40,
+   "take_force": 20,
+   "war_won": 100,
+   "war_lost": -100,
+   "chair": 10,
+   "prestige": 1,
+   "lost": -40,
+   "grievance_for": 20,
+   "grievance_against": -20
+  },
+  "_not_modeled": "motions carried (+10), markers (+5 and -20) and occasions hosted (+5): the city has no Commission votes, markers or occasions yet; a grievance is upheld when a war is declared on a repeated breach",
+  "lines": {
+   "soldier": 200,
+   "capo": 600,
+   "underboss": 1000
+  },
+  "deduction": {
+   "soldier": 1,
+   "capo": 3,
+   "underboss": 6
+  },
+  "soldier_made_at": 100,
+  "soldier_respect_per_success": 12,
+  "_soldier": "made at the soldier test's 100 respect (§5.3), 96 / 8 = 12 respect a contract (§6.7)",
+  "capo_weeks_under_line": 104,
+  "underboss_weeks_under_line": 104,
+  "don_changes": [
+   [
+    1931.69,
+    "Queens"
+   ],
+   [
+    1938.79,
+    "Manhattan"
+   ],
+   [
+    1951.1,
+    "Bronx"
+   ],
+   [
+    1951.3,
+    "Staten Island"
+   ],
+   [
+    1957.33,
+    "Manhattan"
+   ],
+   [
+    1957.82,
+    "Staten Island"
+   ],
+   [
+    1962.43,
+    "Brooklyn"
+   ],
+   [
+    1963.75,
+    "Brooklyn"
+   ],
+   [
+    1964.8,
+    "Queens"
+   ],
+   [
+    1967.53,
+    "Bronx"
+   ],
+   [
+    1969.12,
+    "Manhattan"
+   ],
+   [
+    1971.49,
+    "Brooklyn"
+   ],
+   [
+    1976.79,
+    "Staten Island"
+   ],
+   [
+    1979.53,
+    "Queens"
+   ],
+   [
+    1985.96,
+    "Staten Island"
+   ]
+  ],
+  "_don_changes": "§3.11's seats, a new Don at each; acting bosses (Manhattan 1936, 1937 and 1959) leave the Don's respect where it is",
+  "_assumptions": [
+   "new_don",
+   "capo_weeks_under_line",
+   "underboss_weeks_under_line"
+  ]
+ },
+ "slots": {
+  "_rule": "§10.2, §5.4, §10.4: two capo slots a barracks, four barracks; a crew for each neighborhood held outside the home borough, for the Newark crew from 1937 and for each venue; a neighborhood without its capo pays half its protection and rackets; twelve soldier slots and four more for each level of the guard house, a tower or a barracks; new wings from tier IV",
+  "capo_per_barracks": 2,
+  "barracks": 4,
+  "home_crews": 6,
+  "men_per_crew": 12,
+  "soldier_slots": 12,
+  "soldier_slots_per_level": 4,
+  "wings_from_tier": 4,
+  "barracks_per_wing": 1,
+  "barracks_share_of_tier_I": 0.4,
+  "newark_from": 1937.0,
+  "unguarded_pay": 0.5,
+  "war_guards": "all",
+  "venue_min_home": 36.0,
+  "_newark": "the Newark crew takes a capo slot but its men stay on the city's books: New Jersey's map is not modeled, so its earnings there stand in for what its men earn in the city",
+  "_venue": "a crew posted at a venue leaves the city, paid a guard's wage, and needs a free capo slot; a family keeps at least 36 made men at home (rules: venue_min_home)",
+  "_assumptions": [
+   "barracks_per_wing",
+   "war_guards",
+   "venue_min_home"
+  ]
+ },
+ "levels": {
+  "_rule": "§10.6: five levels; level 2 opens in Act II and level 5 in Act V; outside the compound at most one level above its tier; level 2 at half the price and each level after at half again; a fifth of level-1 output a level",
+  "opens_act": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "price_factor": [
+   0.5,
+   0.75,
+   1.125,
+   1.6875
+  ],
+  "output_per_level": 0.2,
+  "shop_profit_per_level": 0.15,
+  "_shop": "a storefront's level is part of its quality (§7.4): a fifth more quality, less the share of trade it takes from its rivals",
+  "payback_weeks": 150,
+  "compound": {
+   "guard house": {
+    "tier": 2,
+    "share": 0.4,
+    "count": 1
+   },
+   "guard towers": {
+    "tier": 2,
+    "share": 0.2,
+    "count": 2
+   },
+   "barracks": {
+    "tier": 1,
+    "share": 0.4,
+    "count": 4
+   },
+   "kitchen and mess": {
+    "tier": 1,
+    "share": 0.2,
+    "count": 1
+   }
+  },
+  "decoration_tier": 5,
+  "decoration_share": 0.2,
+  "_decoration": "the decoration's first level costs a fifth of tier V's price, in its wood, and each level after at the same factors as any building",
+  "upgrades_per_quarter": 1,
+  "_assumptions": [
+   "shop_profit_per_level",
+   "payback_weeks",
+   "upgrades_per_quarter",
+   "decoration_share"
+  ]
+ },
+ "taxes": {
+  "_rule": "§2.4, §8.4: property tax at 2% of a plot's price a year, a quarter each quarter, a plot seized after a year unpaid; income tax at a fifth of declared income (legal profits and money laundered); tax heat 1 for each tenth of declared income spent beyond it, dirty cash spent where it shows counting in full, the hoard over its line, 3 for each quarter's tax unpaid; the IRS joins a case, or opens its own when tax heat is the largest part of federal heat; a conviction costs back taxes and a fine, freezes the bank accounts while it runs and sends the man to prison",
+  "property": 0.02,
+  "seize_after_quarters": 4,
+  "compound_plots": 4,
+  "income": 0.2,
+  "heat_per_tenth": 1.0,
+  "unpaid_quarter": 3.0,
+  "decay": 0.015,
+  "declared_floor": 500.0,
+  "irs_own_share": 0.5,
+  "irs_case_base": 40.0,
+  "irs_case_scale": 4000.0,
+  "irs_join_at": 1.0,
+  "irs_fine_min": 5000.0,
+  "irs_fine_share": 0.5,
+  "bank_frozen_weeks": 26,
+  "irs_fed_hit_weeks": 52,
+  "visible": [
+   "invest: ",
+   "spend: cars"
+  ],
+  "_visible": "spending that shows (§8.4): property, construction and upgrades (every 'invest: ' line) and cars; the men's lifestyles are their share of the clean income and the dirty money they need laundered; city contracts are counted once, in declared income",
+  "_assumptions": [
+   "compound_plots",
+   "decay",
+   "declared_floor",
+   "irs_own_share",
+   "irs_fine_min",
+   "bank_frozen_weeks",
+   "irs_fed_hit_weeks",
+   "irs_join_at",
+   "irs_fine_share"
+  ],
+  "_irs_case": "v2's federal case curve, (heat - 40) / 4000 a week, decides when a case comes. When tax heat is at least half the federal heat it came at, the case is the IRS's own as often as a case of the tax heat alone would come, (tax heat - 40) / (federal heat - 40), so a family no other agency watches can still be caught; otherwise the IRS joins it with a tax count once tax heat reaches 1. Either way: back taxes (what is due and a fifth of the last four quarters' spending beyond declared income) and a fine, the larger of $5,000 and half the back taxes; the bank accounts frozen while it runs; the IRS's own case also takes the Don (the leadership out for a year)"
+ },
+ "food": {
+  "_rule": "§7.2, §5.2: a tenth of a load a week for each made man and hired soldier the family quarters; a hungry week in a war costs 2 morale; public perception is kept by family and borough wherever the family is active, from a first impression of about -10; a fair purchase raises it 1, fair prices 1 a season, each load given at a soup kitchen 1, up to 5 a season in each neighborhood; a citizen hurt costs 2; good deeds fade by half in a year and harm in two, and all of it fades once the family leaves; the precincts' and the commissioner's bribes are cheaper the higher it is, by up to a third at full",
+  "per_man": 0.1,
+  "soup_cap_per_season": 5,
+  "bribe_discount_at_full": 0.3333,
+  "first_impression": -10.0,
+  "fade_half_life_weeks": 52,
+  "harm_half_life_weeks": 104,
+  "fair_purchase": 1.0,
+  "fair_prices": 1.0,
+  "soup_per_load": 1.0,
+  "bribe_surcharge_below_zero": true,
+  "war_raid_harm": 1.0,
+  "_surcharge": "the draft says only that bribes are cheaper the higher perception is; below zero the same slope makes them dearer (rules: bribe_surcharge_below_zero)",
+  "_assumptions": [
+   "war_raid_harm",
+   "bribe_surcharge_below_zero"
+  ],
+  "_perception": "harm here is a citizen hurt in a war raid (rules: war_raid_harm, half a citizen a raid at 2 each); fair purchases are a plot bought on the market and a shop bought from its citizen; the newspaper's 2 either way and selling cheap in hard times are not modeled"
+ },
+ "trucking": {
+  "_rule": "§7.2: $1 a load within the borough and $3 to another on the family's own trucks; twice that with hired truckers",
+  "within": 1.0,
+  "across": 3.0,
+  "hired_mult": 2.0,
+  "own_capacity": 150.0,
+  "goods_load_value": 50.0,
+  "_assumptions": [
+   "own_capacity",
+   "goods_load_value"
+  ]
+ },
+ "orders": {
+  "_rule": "§5.6, §6.7: recruiting is paid upfront, $8 a man for an order that finds one recruit at 72%, and a drive at a hub takes $50 and pays $40 a recruit, three for a capo leading; double in a war",
+  "local_pay": 8.0,
+  "local_odds": 0.72,
+  "drive_takes": 50.0,
+  "drive_pay": 40.0,
+  "drive_recruits": 3,
+  "drive_odds": 0.72,
+  "war_mult": 2.0
+ },
+ "boycott": {
+  "_rule": "§7.2: each foreman refuses the cargo of a family that stands Distant or Hostile with the waterfront, unless its influence with him reaches the friendship threshold of 60; from 1953 no foreman can refuse",
+  "distant_below": -10.0,
+  "friendship": 60.0,
+  "foreman_start": 40.0,
+  "gift": 250.0,
+  "gift_influence": 10.0,
+  "markup": 0.3,
+  "wfc": 1953.6,
+  "_assumptions": [
+   "distant_below",
+   "foreman_start",
+   "gift",
+   "gift_influence",
+   "markup"
+  ],
+  "_bands": "v2's relationship of -100 to 100 read as bands: Distant below -10, Hostile below -50"
+ },
+ "war": {
+  "_rule": "§9.4: morale 0-100 only in a war, from 50, 5 each for a kitchen and mess and for decoration at level 2; 1 for every ten jobs done, 3 a front or hideout taken, 10 a neighborhood; -2 a man killed or jailed, -3 a raid lost, -5 an attack on property, -15 on the compound, -1 a week for each 5 points of kick-up floors above default, -2 a hungry week; power x0.9 to x1.1; attrition 0.5% a week, half at 80 or more, double at 20 or less; the AI sues after losing two neighborhoods, or one and a key point, or a quarter of its earnings or a tenth of its power; its first offer is the price of all it lost, at what it would cost to buy and build plus a season of what it earns, paid upfront for all of it back, or, if it can't pay, a neighborhood ceded for good; an offer is accepted when it is worth more than another season of war would win; §9.2: a quick, quiet raid in a precinct the family pays draws a third of the heat",
+  "morale_start": 50,
+  "kitchen": 5,
+  "kitchen_level": 2,
+  "decoration": 5,
+  "decoration_level": 2,
+  "per_job": 0.1,
+  "front": 3,
+  "nbhd": 10,
+  "man": -2,
+  "attrition_man": -1,
+  "raid_lost": -3,
+  "property": -5,
+  "compound": -15,
+  "kickup_per5": -1,
+  "hungry": -2,
+  "power_low": 0.9,
+  "power_high": 1.1,
+  "attrition": 0.005,
+  "attrition_high_at": 80,
+  "attrition_low_at": 20,
+  "sue_nbhd": 2,
+  "sue_earnings": 0.75,
+  "sue_power": 0.9,
+  "price_weeks": 13,
+  "raids_per_crew": 0.25,
+  "base_power": 132.0,
+  "home_bonus": 10.0,
+  "casualties": {
+   "att_win": 0.3,
+   "att_lose": 0.8,
+   "def_lose": 0.6,
+   "def_win": 0.2
+  },
+  "raid_heat": 4.0,
+  "quiet": 0.3333,
+  "declare_breaches": 2,
+  "declare_strength": 0.8,
+  "cooldown_years": 5,
+  "pact_years": 1.0,
+  "cars_lost_per_raid": 0.2,
+  "mattress_loss": 0.1,
+  "max_weeks": 104,
+  "reoffer_weeks": 4,
+  "_key_point": "the draft's key point is a special interest, a dock, a depot or a singleton; at the family level it is the busiest neighborhood of the suer's home borough, where those stand",
+  "_pact": "§9.4's pact is a year without raids or buying in the other's borough; v4 reads a holder raiding a rival's hideout out of its borough as that pact, so coming back within the year is a breach, and a second breach is the grievance the Commission upholds",
+  "routes": {
+   "Queens": {
+    "Bronx": 1936.53
+   },
+   "Brooklyn": {
+    "Bronx": null,
+    "Queens": null
+   },
+   "Manhattan": {
+    "Bronx": null
+   }
+  },
+  "_routes": "§7.2: whose route each family's ground crosses: the importing borough, then the family that can cut it and the year its crossing stops being a choke point (null: never one, a day's delay all game). Queens' imports cross the Bronx on the Hell Gate's track, a choke until the Triborough Bridge (11 July 1936) gives a road around; Brooklyn's come on the same line through the Bronx and Queens and along Atlantic Avenue from Long Island; Manhattan's come by road from New Jersey and by rail through the Bronx; Staten Island's cross New Jersey, which no family holds",
+  "cut_choke": 1.0,
+  "cut_delay": 0.02,
+  "_cut": "a cut at a choke point stops the route: the import line earns nothing and the importer buys its own resource at the dock's price; elsewhere a day's delay on each delivery, a fiftieth of the import line (rules: cut_delay)",
+  "_assumptions": [
+   "raids_per_crew",
+   "base_power",
+   "home_bonus",
+   "casualties",
+   "declare_breaches",
+   "declare_strength",
+   "cooldown_years",
+   "cut_delay",
+   "attrition_man",
+   "raid_heat",
+   "cars_lost_per_raid",
+   "mattress_loss",
+   "max_weeks",
+   "reoffer_weeks",
+   "pact_years"
+  ],
+  "_cost": "war_cost 'itemized' takes v2's fifth of gross off for the weeks of a war between families and leaves the war's items: the men's wages and every soldier slot manned (slots.war_guards), kit at war prices and four times the ammunition (v3), cars lost in raids, recruits at double (orders.war_mult), the mattresses (a tenth of the rackets' and crews' gross, rules: mattress_loss), the routes cut and the men lost; 'fifth' keeps v2's line as well",
+  "_declare": "a Don goes to war on a family that has come back into his borough after he raided it out (a breach the Commission upholds), when his men number at least 0.8 of its men"
+ },
+ "politics": {
+  "_rule": "§8.6: a Don gives to a candidate's campaign, in clean money from Act V; it buys the winner's ear, twice for a winner; traits break the bond: exposure, denial, turning, talking",
+  "elections": [
+   1933.85,
+   1937.85,
+   1941.85,
+   1945.85,
+   1949.85,
+   1950.85,
+   1953.85,
+   1957.85,
+   1961.85,
+   1965.85,
+   1969.85,
+   1973.85,
+   1977.85,
+   1981.85,
+   1985.85,
+   1989.85,
+   1993.85,
+   1997.85
+  ],
+  "_elections": "the city's mayoral elections, in November",
+  "gift_share": 0.02,
+  "p_winner": 0.7,
+  "city_hall_cut": 0.25,
+  "contracts_up": 0.25,
+  "exposure": 0.03,
+  "exposure_heat": 10.0,
+  "talk_p": 0.5,
+  "talk_heat": 10.0,
+  "turn_at_city_heat": 50.0,
+  "greedy_extra": 0.25,
+  "denial_at_fed_heat": 60.0,
+  "_bond": "one politician an election: a bond lasts until the next election unless it breaks; a Greedy man wants a quarter of the gift more each season and the bond lapses unpaid; exposure comes at 3% a season, more as the families he serves run hot and half that for a Smart man, and costs them their influence and 10 city heat, and he talks half the time, 10 federal heat each; an Ambitious man turns once their city heat averages 50; denial stops his favors while a family's federal heat is 60 or more; a Steady man keeps his word",
+  "_assumptions": [
+   "gift_share",
+   "p_winner",
+   "city_hall_cut",
+   "contracts_up",
+   "exposure",
+   "exposure_heat",
+   "turn_at_city_heat",
+   "greedy_extra",
+   "denial_at_fed_heat",
+   "talk_p",
+   "talk_heat"
+  ]
+ },
+ "antiques": {
+  "_rule": "§5.9, §7.10: five cars an act; a car or a gun is an antique at 25 years; each antique in the Don's garage adds 1 respect a season (§7.1)",
+  "years": 25,
+  "keep_per_act": {
+   "car": 1,
+   "gun": 1
+  },
+  "_assumptions": [
+   "keep_per_act"
+  ]
+ },
+ "ac_family": {
+  "_rule": "§3.12: from the season after the first casino opens in 1978 the Atlantic City family comes north by the three stages, Elizabeth first, then Newark, Jersey City and Hoboken; its first hideout ends New Jersey's neutrality; its permission is the price of an Atlantic City stake",
+  "from": 1978.5,
+  "order": [
+   "Elizabeth",
+   "Newark",
+   "Jersey City",
+   "Hoboken"
+  ],
+  "stage_weeks": [
+   13,
+   13,
+   26
+  ],
+  "port_newark_lost": 1.0,
+  "hub_price_mult": 2.0,
+  "permission_weeks": 13,
+  "_assumptions": [
+   "stage_weeks",
+   "port_newark_lost",
+   "hub_price_mult",
+   "permission_weeks"
+  ],
+  "_map": "New Jersey's four neighborhoods are not on the economy's map, so the march is a schedule whose effects reach the five families: Port Newark's contract once it holds Newark, the bus station's price once it holds Jersey City, and the permission an Atlantic City stake needs"
+ },
+ "venue_crews": {
+  "_rule": "§3.12, §5.4: every venue needs a capo and his crew posted there, in a capo slot",
+  "men": 12,
+  "lost_with_havana": 0.25,
+  "_assumptions": [
+   "lost_with_havana"
+  ]
+ },
+ "sea": {
+  "_rule": "§7.2, §11.4: until the Verrazzano Bridge (21 November 1964) Staten Island's men and loads reach Brooklyn only by the ferries, the tightest choke point",
+  "verrazzano": 1964.89,
+  "ferry_efficiency": 0.8,
+  "_assumptions": [
+   "ferry_efficiency"
+  ]
+ },
+ "trade_target": {
+  "_rule": "§7.1: a Don whose borough is built out grows where his money already goes: the borough he trades with most, above all one that charges him a premium",
+  "weight": 5.0,
+  "_assumptions": [
+   "weight"
+  ],
+  "_premium": "the waterfront's tax is the premium the economy records by payer, so it steers buying towards Staten Island"
+ },
+ "citizens": {
+  "_rule": "§2.4, §7.4: a citizen whose shop loses money for a year sells, plot and all",
+  "weeks": 52,
+  "_cost": "a citizen's shop takes the same share of its trade as a family's would (§10.5): its trade by pull among the independents, the input at the borough's price and wages and rent as a share of revenue; it pays the families' protection at v2's rate for each independent payer and its property tax; a year of losses and it sells: the plot goes on the market and the borough has one independent fewer, unless that would take it below v2's floor of a third of its usual count",
+  "_assumptions": []
+ },
+ "runaway_si_sea": {
+  "_rule": "§11.4's worked case: Staten Island uses the waterfront to squeeze Brooklyn's trade and takes Brooklyn early",
+  "family": "Staten Island",
+  "target": "Brooklyn",
+  "target_weight": 3.0,
+  "rate": 0.18,
+  "relation": -30.0,
+  "_assumptions": [
+   "target_weight",
+   "relation"
+  ]
+ }
+}
