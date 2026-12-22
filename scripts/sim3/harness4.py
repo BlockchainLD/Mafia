@@ -95,8 +95,6 @@ def smoke(weeks=13):
             'perception: home', 'respect', 'loads', 'tax due', 'costs: food', 'costs: trucking', 'costs: recruiting',
             'costs: grade pay', 'costs: precinct bribes', 'crews: jobs', 'income: clean', 'income: dirty', 'net')
     res['last_week'] = {f: {k: round(rec[f].get(k, 0.0), 3) for k in keys} for f in FAM}
-    res['jobs_done'] = {f: round(c._jobs_done(f, y, rec), 1) for f in FAM}
-    res['morale_per_week_from_jobs'] = {f: round(c.R13['war']['per_job'] * res['jobs_done'][f] * c.fac[f]['odds'], 2) for f in FAM}
     res['cmds'] = {}
     for x in c.cmds: res['cmds'][x.kind] = res['cmds'].get(x.kind, 0) + 1
     res['w4'] = dict(c.w4)
@@ -242,7 +240,7 @@ def smoke(weeks=13):
                               hash_v4off=City3.state_hash(b), hash_any=[hash_any(a), hash_any(b)])
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(os.path.join(OUT, 'smoke.json'), 'w'), indent=1, default=repr)
-    print(json.dumps(dict(secs=res['secs'], jobs_done=res['jobs_done'], morale_per_week_from_jobs=res['morale_per_week_from_jobs'],
+    print(json.dumps(dict(secs=res['secs'],
                           cmds=res['cmds'], errors=[e['unit'] for e in res['errors']], v4off_vs_v3=res['v4off_vs_v3']['same']), indent=1))
     return res
 

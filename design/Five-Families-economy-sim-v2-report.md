@@ -23,7 +23,7 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 | Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape | §14 |
 | Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost | §14 |
 | Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
-| Draft 1.3's rules | Built into v4 and checked, not yet run. With its rules off v4 repeats v3 week for week; with them on it is deterministic across processes and replays its commands exactly. One number needs a design call before the war runs: morale's point for every ten jobs | §15 |
+| Draft 1.3's rules | Built into v4 and checked, not yet run. With its rules off v4 repeats v3 week for week; with them on it is deterministic across processes and replays its commands exactly. Morale now counts only jobs against the enemy, and in a test war it splits the side that is winning from the side that is losing | §15 |
 | What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
 
 **Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
@@ -32,7 +32,7 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools, so the safeguards stay untested (§14).
 4. **Draft 1.2's rulings,** run in v3 (§14). Three need a design call: protection's step by act, the hoard line that never binds, and family respect as a sum.
 5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
-6. **Draft 1.3's rules,** prepared in v4 and not yet run (§15). Morale's point for every ten jobs needs setting first: at a family's pace of work it outweighs a war's losses.
+6. **Draft 1.3's rules,** prepared in v4 and not yet run (§15).
 
 ## 1. The review's fixes, one by one
 
@@ -698,7 +698,7 @@ No family spends a week above a third of city power in any configuration.
 3. **v4 with every rule off against v3:** identical week for week for two years, in the state hash and in every record.
 4. **Determinism and replay** to 1936, seeds 1 and 2, every rule on, and with a forced war of the Bronx on Queens in 1935: the same state in two processes with different string hashing, and each run replayed exactly from its 384 to 395 commands, which include wars, peace, taxes, soup, gifts, campaigns and upgrades.
 
-**One number needs a design call.** The crews take about 30 (Staten Island) to 105 (Manhattan) jobs a week a family in 1931, v2's volume of crew work. At §9.4's point for every ten jobs, jobs alone add 2 to 8 morale a week, against 2 for each man lost and 3 for each raid lost; in the smoke run's forced war both sides' morale rose from 50 to about 70 in eight weeks while each lost about 9 men. The rate needs setting against a family's pace of work, or only the war's own jobs counting, before the war runs. The design's §15.4 records it.
+**Morale counts only the war's own jobs.** v4 was first built with §9.4's earlier point for every ten jobs, counted against all of a family's crew work: about 30 (Staten Island) to 105 (Manhattan) jobs a week a family in 1931, v2's volume. Jobs alone then added 2 to 8 morale a week, against 2 for each man lost and 3 for each raid lost, and in the smoke run's forced war both sides' morale rose from 50 to about 70 in eight weeks while each lost about 9 men. The design now counts 1 for each job or contract done against the enemy and nothing for the family's other work (§9.4). v4 models raids and no other war job, so each raid won counts. In the same forced war the Bronx won 6 of its 8 raids and its morale eased from 50 to 42; Queens won 3 of its 10, lost about 15 men to the Bronx's 9, and its morale fell to 0. In that war even the winner's morale eased, from the men it lost and the enemy's raids; whether a side that keeps winning can hold its morale through a long war is for the runs, against the design's starting values (§15.4).
 
 **Prepared for the runs** (harness4.py, 16 seeds each to 1999): v3 itself with v4's v3 readings, v4 with every rule off, v4, no raising of men, a war at the Hell Gate choke (the Bronx on Queens in 1935), a war of delays (Queens on Brooklyn in 1960), that war with v2's fifth of gross kept, and with kick-ups 10 points above their floors, a family that dodges the income tax, no campaigns, no Atlantic City family, Staten Island's runaway by sea, and Lansky's stakes at 10%. odds4.py's tables (command by tier, and the drift by act) are written and not run. The runs should answer, in the design's order: whether the sinks now take the money (§15.3's largest open problem), whether neighborhoods change hands at history's pace, whether Staten Island by sea runs away, whether raising the right men holds the late odds (§6.3), and whether tax heat makes laundering bind late.
 

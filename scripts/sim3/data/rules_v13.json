@@ -342,13 +342,14 @@
   "_bands": "v2's relationship of -100 to 100 read as bands: Distant below -10, Hostile below -50"
  },
  "war": {
-  "_rule": "§9.4: morale 0-100 only in a war, from 50, 5 each for a kitchen and mess and for decoration at level 2; 1 for every ten jobs done, 3 a front or hideout taken, 10 a neighborhood; -2 a man killed or jailed, -3 a raid lost, -5 an attack on property, -15 on the compound, -1 a week for each 5 points of kick-up floors above default, -2 a hungry week; power x0.9 to x1.1; attrition 0.5% a week, half at 80 or more, double at 20 or less; the AI sues after losing two neighborhoods, or one and a key point, or a quarter of its earnings or a tenth of its power; its first offer is the price of all it lost, at what it would cost to buy and build plus a season of what it earns, paid upfront for all of it back, or, if it can't pay, a neighborhood ceded for good; an offer is accepted when it is worth more than another season of war would win; §9.2: a quick, quiet raid in a precinct the family pays draws a third of the heat",
+  "_rule": "§9.4: morale 0-100 only in a war, from 50, 5 each for a kitchen and mess and for decoration at level 2; 1 for each job done against the enemy, 3 a front or hideout taken, 10 a neighborhood; -2 a man killed or jailed, -3 a raid lost, -5 an attack on property, -15 on the compound, -1 a week for each 5 points of kick-up floors above default, -2 a hungry week; power x0.9 to x1.1; attrition 0.5% a week, half at 80 or more, double at 20 or less; the AI sues after losing two neighborhoods, or one and a key point, or a quarter of its earnings or a tenth of its power; its first offer is the price of all it lost, at what it would cost to buy and build plus a season of what it earns, paid upfront for all of it back, or, if it can't pay, a neighborhood ceded for good; an offer is accepted when it is worth more than another season of war would win; §9.2: a quick, quiet raid in a precinct the family pays draws a third of the heat",
   "morale_start": 50,
   "kitchen": 5,
   "kitchen_level": 2,
   "decoration": 5,
   "decoration_level": 2,
-  "per_job": 0.1,
+  "enemy_job": 1.0,
+  "_enemy_job": "§9.4: 1 for each job or contract done against the enemy, and none for the family's other work. v4 models the war's raids and no other war job, so each raid won counts",
   "front": 3,
   "nbhd": 10,
   "man": -2,

@@ -119,20 +119,6 @@
    "net": 14023.423
   }
  },
- "jobs_done": {
-  "Manhattan": 104.7,
-  "Bronx": 82.7,
-  "Queens": 77.0,
-  "Brooklyn": 94.3,
-  "Staten Island": 29.3
- },
- "morale_per_week_from_jobs": {
-  "Manhattan": 7.6,
-  "Bronx": 5.9,
-  "Queens": 5.6,
-  "Brooklyn": 6.85,
-  "Staten Island": 2.13
- },
  "cmds": {
   "RAISE": 5,
   "KIT": 5
@@ -306,28 +292,28 @@
     "Staten Island": null
    },
    "raids": {
-    "Bronx": 7,
-    "Queens": 7
+    "Bronx": 8,
+    "Queens": 10
    },
    "lost": {
-    "Bronx": 9.303033178651114,
-    "Queens": 9.294758393906466
+    "Bronx": 9.124982512590853,
+    "Queens": 14.564831694861647
    },
    "taken": {
     "Bronx": [],
     "Queens": []
    },
    "morale": {
-    "Bronx": 70.2,
-    "Queens": 68.7
+    "Bronx": 42.3,
+    "Queens": 0.0
    },
    "jobs": {
-    "Bronx": 596.0,
-    "Queens": 572.9
+    "Bronx": 6.0,
+    "Queens": 3.0
    },
    "w4": {
-    "raids": 78,
-    "raids_won": 30,
+    "raids": 99,
+    "raids_won": 36,
     "choke_weeks": 7,
     "delay_weeks": 0
    },
@@ -336,7 +322,7 @@
     "Queens": false
    },
    "price": {
-    "Bronx": 0,
+    "Bronx": 1801,
     "Queens": 0
    }
   },

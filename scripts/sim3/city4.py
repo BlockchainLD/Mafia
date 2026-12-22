@@ -86,9 +86,6 @@ OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
 V3_FOR_V4 = dict(protection='none',     # 1.3's odds replace 1.2's protection readings (heat still steps by act)
                  overthrow='earnings')   # §10.4: the squeeze is won by out-earning the holder there for 13 weeks
-OPPS = {'car_theft_family': 5, 'collections': 5, 'big_collections': 2, 'racketeering': 1.5, 'truck_hijack': 1.0,
-        'truck_hijack_g': .6, 'truck_hijack_e': .15, 'jewelry_heist': .15, 'safecracking': .2, 'payroll_robbery': .1,
-        'card_game': 1.0, 'bookmaking': .5}     # v2's crew opportunities (city2.py), car theft times car ownership
 
 
 class City4(City3):
@@ -493,20 +490,6 @@ class City4(City3):
         F.hired = max(0.0, F.hired - a * hs); F.soldiers = max(10.0, F.soldiers - a * (1 - hs))
         return a
 
-    def _jobs_done(self, f, y, rec):
-        """The crews' jobs a week, counted as v2 counts its crews' opportunities: those worth doing at the heat."""
-        car = interp(CAR_OWNERSHIP, y)
-        opps = dict(OPPS); opps['car_theft_family'] *= car
-        if D['war'] <= y < D['war_end']:
-            opps['ration_stamps'] = 4; opps['forge_stamps'] = 1; opps['car_theft_family'] *= 1.6
-        cov = rec[f].get('coverage', 0.8); tot = 0.0
-        for n in NB:
-            pres = self._present(n)
-            if f not in pres: continue
-            vol = self.citizens_n(n, y) / 100 * pres[f] / sum(pres.values()) * cov * self.eff_n(f, n)
-            tot += vol * sum(o for j, o in opps.items() if self.ev_at(j, self.H[n]) > 0)
-        return tot
-
     def _fight_margin(self, w, x, o, y):
         W = self.R13['war']
         mx, mo = self._men(x), self._men(o)
@@ -535,7 +518,8 @@ class City4(City3):
         self.kit[x]['cars'] = max(0.0, self.kit[x]['cars'] - W['cars_lost_per_raid'])
         if win:
             self.w4['raids_won'] += 1; lx, lo = C['att_win'], C['def_lose']
-            w['morale'][x] += W['front']; w['morale'][o] += W['property']
+            w['jobs'][x] += 1                                   # a job done against the enemy (§9.4)
+            w['morale'][x] += W['enemy_job'] + W['front']; w['morale'][o] += W['property']
             if kind == 'foothold':
                 self.hideout[n].discard(o); self.cooldown[(o, n)] = self.week + self.pv['hideout_cooldown']
                 for key in [key for key, s in self.shops[n].items() if key[0] == o and s.mode == 'F']:
@@ -582,8 +566,6 @@ class City4(City3):
                 rate = W['attrition'] * (0.5 if m >= W['attrition_high_at'] else 2.0 if m <= W['attrition_low_at'] else 1.0)
                 lost = self._lose(x, rate * self._men(x)); w['lost'][x] += lost
                 m += W['attrition_man'] * lost
-                jobs = self._jobs_done(x, y, rec); w['jobs'][x] += jobs
-                m += W['per_job'] * jobs * self.fac[x]['odds']
                 m += W['kickup_per5'] * self.v4['kickup_war'] / 5
                 if self.hungry[x]: m += W['hungry']
                 w['morale'][x] = min(100.0, max(0.0, m))
