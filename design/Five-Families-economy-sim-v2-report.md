@@ -1,10 +1,12 @@
 # Five Families of New York: economy simulation report
 
-**Report of 15 December 2026, revised for draft 1.2 and simulation v3, and on 22 December 2026 for draft 1.3 and simulation v4.** It records the second economy simulation (v2) and what the design took from it:
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, and on 23 December 2026 for draft 1.4.** It records the second economy simulation (v2) and what the design took from it:
 - tests each fix the economy review proposed;
 - describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
 - recommends Manhattan's arc from the design and the gameplay it serves;
-- records the recommended run, whose numbers the design quotes (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, built for draft 1.3's rules and checked but not yet run (§15).
+- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, built for draft 1.3's rules and checked but not yet run (§15).
+
+Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
 
 Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix yet are marked **design value** or **design curve**. §3–§5 describe v2 as first run, before the recommended changes, as means over 8 seeds unless stated; a seed changes the demand shocks and the AI's dice. §6, §7, §9 and §10 use 16 seeds. Whole section numbers (§3) are this report's; numbers with a dot (§8.1) are the design's.
 
@@ -706,7 +708,7 @@ No family spends a week above a third of city power in any configuration.
 
 Paths are from the repository's root.
 
-- **Draft 1.3:** design/Five-Families-of-New-York-design-v1.3.md
+- **Draft 1.4:** design/Five-Families-of-New-York-design-v1.4.md, with design/Five-Families-of-New-York-sources-also-read.md, the sources read to cross-check its citations
 - **Simulation v1:** scripts/econ/ (city.py the model, data.py the calendar, prices and populations, with history_data.json the price index and census figures and the pages they come from, jobs.py the jobs, buildings.py the buildings, career.py the career simulation, report.py, tables.py and review_runs.py the runs and tables)
 - **Simulation v2:** scripts/econ2/ (city2.py the model, nbhd.py the neighborhoods and staples, report2.py the checks, experiments.py the batches)
 - **Analyses:**
