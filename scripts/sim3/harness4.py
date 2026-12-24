@@ -1,12 +1,13 @@
-"""The harness for simulation v4 (design §13.1 and §14). Prepared for the analysis runs, which have not been run:
-only the build checks have (smoke and det).
+"""The harness for simulation v4 (design §13.1 and §14): the build checks (smoke and det) and the analysis runs, run
+on 24 December 2026 (analyze4.py writes their tables), with three diagnostics that are not the design's rules.
 
     python3 -I harness4.py smoke                -> econ_out/v4/smoke.json: a quarter with every rule on, the weekly
                                                    jobs that feed morale, unit calls of every module, and v4 with
                                                    every rule off against v3 for two years
     python3 -I harness4.py det                  -> econ_out/v4/determinism.json: the same seed in two processes with
                                                    different string hashing, and the command replay, to 1936
-    python3 -I harness4.py run [config ...]     -> econ_out/v4/<config>.json: the analysis runs (not yet run)
+    python3 -I harness4.py run [config ...]     -> econ_out/v4/<config>.json: the analysis runs (all but the
+                                                   diagnostics when no config is named)
 """
 import os, sys, json, time, copy, traceback, subprocess, multiprocessing as mp
 import os
@@ -35,6 +36,15 @@ CONFIGS = {                                         # (v3 settings, v4 settings)
     'si_sea': (dict(runaway='Staten Island'), dict(sea='si_sea')),
     'stakes': (dict(stakes=0.10), {}),
 }
+TREASURY_LINES = ('costs: taxes', 'costs: trucking', 'costs: food', 'costs: grade pay', 'costs: recruiting',
+                  'costs: war (the mattresses)', 'costs: boycott')   # the family's own bills (§7.1), paid without the men
+MORALE_ALT = dict(defend_won=4.0, man=-1.0)     # a raid beaten off worth a raid won (a job and a front); a man lost -1
+DIAGNOSTICS = {                                 # not the design's rules: tests of what the runs show
+    'pact_kept': ({}, dict(pact_kept=True)),
+    'morale_alt': ({}, dict(war_rules=MORALE_ALT)),
+    'treasury_pays': ({}, dict(treasury_pays=TREASURY_LINES)),
+}
+CONFIGS.update(DIAGNOSTICS)
 
 def make(name, seed, **over):
     from city3 import City3
@@ -50,7 +60,7 @@ def wars_brief(c):
                  weeks=w['weeks'], raids=w['raids'], lost=w['lost'], taken=w['taken'], cost=w['cost'],
                  jobs=w.get('jobs'), morale=w['morale']) for w in getattr(c, 'war_log', [])]
 
-# ---------------------------------------------------------------- the analysis runs (prepared, not yet run)
+# ---------------------------------------------------------------- the analysis runs
 def one(args):
     name, seed, end = args
     import report2 as R2
@@ -290,4 +300,4 @@ def det(seeds=(1, 2), end=1936.0):
 if __name__ == '__main__':
     if sys.argv[1] == 'smoke': smoke()
     elif sys.argv[1] == 'det': det()
-    elif sys.argv[1] == 'run': run(sys.argv[2:] or list(CONFIGS))
+    elif sys.argv[1] == 'run': run(sys.argv[2:] or [n for n in CONFIGS if n not in DIAGNOSTICS])

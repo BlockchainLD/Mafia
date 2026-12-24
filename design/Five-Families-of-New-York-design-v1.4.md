@@ -1,6 +1,6 @@
 # Five Families of New York
 
-**Game design document, draft 1.4, 23 December 2026.** Single-player.
+**Game design document, draft 1.4, 23 December 2026, revised 24 December 2026.** Single-player.
 
 *Five Families of New York* is a strategy game about the New York Mafia from 1931 into the 1970s and beyond. You start with nothing and nobody, as a newcomer in Jersey City or a man of honor from Sicily held on Ellis Island, and climb from associate to Don by earning respect, loyalty and money, or stay outside the families and even found a sixth. It plays like a city builder and a grand-strategy game with a rank ladder: early on you do every job yourself; by the end you run a family, trade with the other four, build the city and sit on the Commission, while real history changes the rules under you.
 
@@ -1764,7 +1764,8 @@ Two rows are not special interests but are balanced with them: the Bronx hotel's
 
 Besides these, it pays the property tax, 2% of each plot's price a year, a quarter of it each quarter (§2.4); food, a tenth of a load a week for each made man and hired soldier it quarters (§7.2); trucking, $1 a load within its borough and $3 to another on its own trucks, and twice that with hired truckers (§7.2); and its associates' orders at their pay (§6.7), with recruiting paid double in a war (§5.6).
 
-**What the simulations show** (the report has the runs): the acts rotate as §11.2 says, with 314 of 320 act checks passing under every rule; the black market earns two thirds of the families' money in Act I, about half in Acts II and III and about a third by Act VI, as legal profit, rent, singletons and special interests overtake it (§4.3); prices stay between 0.68 and 2.1 times the cost of making a load, each resource dearest in the act §11.1 gives it; heat bites through police raids and worse odds while bribes stay under 3% of a family's gross; going legal spreads as heat's price and legal trade grow; no family's share of the city's power passes 32% in any run, short of the third that sets off a coalition (§11.4); and money piles up, each family ending 1999 with $19–47 million in cash, so the sinks of §7.1 are still to be simulated (§15.3). The player's career meets §14's targets: the prologue takes about 1.9 hours, and players are made after about 8.3 hours, in October 1933, and become capos after about 13, in February 1936, when a Staten Island capo's first build pays back, after the kick-up, in 45 to 60 weeks for cars, nightlife or gambling alike.
+**What the simulations show** (the report has the runs): the acts rotate as §11.2 says, with 309 of 320 act checks passing under every rule; the black market earns two thirds of the families' money in Act I, about half in Acts II and III and about a third by Act VI, as legal profit, rent, singletons and special interests overtake it (§4.3); prices stay between 0.68 and 2.1 times the cost of making a load, each resource dearest in the act §11.1 gives it; heat bites through police raids and worse odds while bribes stay under 3% of a family's gross; going legal spreads as heat's price and legal trade grow; a family passes the third of the city's power that sets off a coalition (§11.4) in only 2 of 16 runs, for 30 weeks at most; and money still piles up, each family ending 1999 with $10–34 million in cash after its taxes, food, trucking and the extra pay of its men's grades, four fifths of which the simulations charge to the men's shares (§15.1, §15.3). The player's career meets §14's targets: the prologue takes about 1.9 hours, and players are made after about 8.3 hours, in October 1933, and become capos after about 13, in February 1936, when a Staten Island capo's first build pays back, after the kick-up, in 45 to 60 weeks for cars, nightlife or gambling alike.
+
 ## 8. Law and heat
 
 ### 8.1 Three layers
@@ -1882,6 +1883,7 @@ The officeholders of the record, mayors, governors, district leaders and judges,
   - **Talking.** Convicted, he can trade what he knows for a lighter sentence, like any informant (§5.7).
 
 - **The sixth Don on the ballot.** Only the sixth family's Don, and only once he holds the Commission's chair (§3.9), may run for office himself: Newark's mayor first, then New Jersey's governor. No other Don can bring that much attention on his family, but one who has made it to the top can do as he pleases (§3.12). He must be a citizen (§8.3), pay for the campaign in clean money and win the vote, which follows his public perception across New Jersey's neighborhoods and his spending against his opponent's (§15.4). A win puts him in the real officeholder's seat from that election on (§2.5, liberty 19), with its say over permits, contracts and the police. Office also raises his family's federal heat every season he holds it, and an exposure ends his career and can reach his family (§8.4).
+
 ## 9. Conflict
 
 ### 9.1 Protection, raids and hits
@@ -2744,7 +2746,7 @@ The first version is the whole game in breadth, with everything at its first lev
 - By capo, at least three money strategies are viable: cars, nightlife and gambling.
 - In the balancing harness every route reaches the Don's seat, both ways to win can be reached, every set of advanced settings gives a playable game, and no family runs away without the player (§11.4).
 
-The economy simulations meet the first, third and fourth of these on paper, and keep every family below a third of the city's power (§6.7, §7.14); playtests and the harness have to confirm them in play, and test the safeguards against a family that tries to run away, Staten Island by sea among them (§11.4, §15.3).
+The economy simulations meet the first, third and fourth of these on paper, and under every rule no family stays above a third of the city's power for more than 30 weeks (§6.7, §7.14); playtests and the harness have to confirm them in play, and test the safeguards against a family that tries to run away, Staten Island by sea among them (§11.4, §15.3).
 
 **Milestones:**
 
@@ -2761,7 +2763,9 @@ Everything still open is listed here and nowhere else: decisions to make, interp
 
 ### 15.1 Decisions to make
 
-None open.
+| Decision | The choice | Recommended | Where |
+|---|---|---|---|
+| **Who pays the family's bills** | The taxes, food, trucking, the extra pay of the men's grades and the associates' orders (§7.14) come out of what each crew and neighborhood earns, before its kick-up, as §7.1's table has capos and underbosses pay for their own operations; or the Don pays them out of the family's take, after the kick-ups. The simulations charge them the first way, so the men pay four fifths and each family ends 1999 with $10–34 million. Paid the second way at these rates, they put four of the five families in debt by Act V | The first, which keeps §7.1's split of who pays for what and leaves the Don's own sinks to take up the family's money (§15.3) | §7.1, §7.9, §7.14 |
 
 ### 15.2 Interpretations to confirm
 
@@ -2797,13 +2801,14 @@ Every system of the first version has its rules and its starting numbers (§6.7,
 | **The expansions** | Six, each opened by a thread of the base game's storyline on its historical dates, and the threads each route meets first; the Atlantic City family's march on New Jersey; the Upstate places; Lansky's stakes, scaled to income, and a crew posted at each venue | Each one's own storyline, map and systems, beyond how it opens | §3.12 |
 | **The dock table** | Who sits, what it votes (each family's rate, and sanctions) and what a sanction does | How a vote is called and settled | §7.2 |
 | **Trucks and cargo** | Markings, tips and disguised loads; the supply chains whose loads are the trucks on the road, and who drives them (§7.2) | How the AI families choose their markings | §6.6, §7.2 |
-| **Sinks at family scale** | What a family's money is for (§7.1): security, resources, property, the compound and its associates' orders, with the property tax, food, trucking, building levels to 5 (§10.6), wars and their recruits, campaigns (§8.6) and the expansions' stakes and crews (§3.12), all growing with its rank and ground | Whether they take up the money, and whether those five take most of it, as §7.1 intends. So far the simulated families end 1999 with $19–47 million unspent, and neither gear nor Lansky's stakes take it up. This is the largest open problem in the economy | §7.1, §7.14, §10 |
-| **The overthrow** | Three stages and three routes, opened when your operation earns more than half the holder's take from the neighborhood, or your businesses outnumber his (§10.4) | A run with that rule; the earlier rules never opened it | §10.4 |
-| **Runaway safeguards** | Nine safeguards, and the worked case of Staten Island by sea (§11.4) | A test against a family that tries to run away, AI or player. No simulated family, pushing alone or with every family taking neighborhoods, has passed 32% of the city's power | §11.4 |
+| **Sinks at family scale** | What a family's money is for (§7.1): security, resources, property, the compound and its associates' orders, with the property tax, food, trucking, building levels to 5 (§10.6), wars and their recruits, campaigns (§8.6) and the expansions' stakes and crews (§3.12), all growing with its rank and ground | Whether they take up the money, and whether those five take most of it, as §7.1 intends. With every rule simulated the families still end 1999 with $10–34 million unspent: the taxes take a fifth of their net, but four fifths of that from the men's shares (§15.1), building levels return about ten times their cost, and neither gear nor Lansky's stakes take up the money. This is the largest open problem in the economy | §7.1, §7.14, §10 |
+| **The overthrow** | Three stages and three routes, opened when your operation earns more than half the holder's take from the neighborhood, or your businesses outnumber his (§10.4) | Ground that changes hands for good. Simulated, the squeeze opens once in 16 runs, though 80 times in 16 runs against a family that stops paying its income tax and fails; force takes about 40 neighborhoods a run in wars, and every peace buys them all back, since every suing family can pay (§9.4). Whether a war should move the map is still open | §9.4, §10.4 |
+| **Runaway safeguards** | Nine safeguards, and the worked case of Staten Island by sea (§11.4) | A test against a family that tries to run away, AI or player. Simulated, Staten Island pushing by sea peaks at 23% of the city's power, and under every rule no family stays above a third for more than 30 weeks. The one runaway follows a rival's fall: when Manhattan stops paying its income tax, Brooklyn or Queens stays above a third for more than two years in 13 of 16 runs, coalitions and all (§11.3) | §11.4 |
+| **The AI's pacts** | The pact and what breaking it costs (§9.4); an AI Don offers pacts against a rising family (§11.5) | When an AI Don agrees to a pact, and when he keeps or breaks one. Simulated with every hideout raided out of a borough read as a pact, and an AI blind to them, the families fight about a war a year; keeping every pact, they fight none | §9.4, §11.5 |
 | **Land on the grid** | The city's four releases and citizens' plots in each neighborhood | How they fit each neighborhood's finite build grid, with citizens' plots coming out of the citizens' own share | §2.4, §10.4 |
-| **Building levels** | Five levels for every building, opened by act and by the compound's tier, at about four times the building's price in all; the hospital's levels by the history of medicine (§10.6) | What levels 2 to 5 give each kind of building beyond a fifth of its output | §10.6 |
-| **Laundering late** | The hoard line by era, and clean money only for a Don's late buying (§7.8) | A reason for laundering to bind late: so far cheap capacity covers 2.4 to 11.7 times what the families need washed in Act VI. Tax heat on spending beyond declared income (§8.4) may make it bind | §7.8, §8.4 |
-| **Rules not yet simulated** | The fourth economy simulation carries most of the design's rules, built and checked but not yet run: with its new rules off it repeats the third week for week, and a run replays exactly from its commands. The odds harness carries §6.3's formula and gives its example's numbers exactly. The economy simulation report lists what each carries | Their runs, and the trait check's and the career simulation's for what neither carries: health and legal status, the trait check with gear and age, hits on Dons, attacks on a compound, a family taking a dock, the Commission's votes, markers and occasions, the overthrow's sit-down, escorts at the crossings, the factions' own plots, the hospitals' levels, New Jersey's map and the sixth Don's own campaign | §5.1, §5.5, §6.3, §7.1, §8.4, §9.4, §10 |
+| **Building levels** | Five levels for every building, opened by act and by the compound's tier, at about four times the building's price in all; the hospital's levels by the history of medicine (§10.6) | What levels 2 to 5 give each kind of building beyond a fifth of its output. Simulated at one a quarter for each family, the levels cost $3.4 million a run and return about ten times that by 1999, so they add money more than they take it | §10.6 |
+| **Laundering late** | The hoard line by era, and clean money only for a Don's late buying (§7.8) | A reason for laundering to bind late. With tax heat simulated (§8.4), cheap capacity still covers 3.1 to 12.1 times what the families need washed in Act VI, since a family that pays its taxes keeps its tax heat near nil | §7.8, §8.4 |
+| **Rules not yet simulated** | The fourth economy simulation carries most of the design's rules and has run them, 16 runs to 1999 in each configuration; with its new rules off it repeats the third, and a run replays exactly from its commands. The odds harness carries §6.3's formula and gives its example's numbers exactly. The economy simulation report lists what each carries and what the runs show | Runs of the trait check and the career simulation for what neither carries: health and legal status, the trait check with gear and age, hits on Dons, attacks on a compound, a family taking a dock, the Commission's votes, markers and occasions, the overthrow's sit-down, escorts at the crossings, the factions' own plots, the hospitals' levels, New Jersey's map and the sixth Don's own campaign | §5.1, §5.5, §6.3, §7.1, §8.4, §9.4, §10 |
 
 ### 15.4 Numbers to tune
 
@@ -2861,11 +2866,14 @@ Every number in this document is a starting value for playtests and the balancin
 
 **Checks to make first:**
 
-- **Late heat.** Citizens' plots crowd more shops into more neighborhoods and lift late heat from about 30 to 40, with three times the police raids: check that this is the heat the late game should have (§8.1).
+- **Late heat.** Citizens' plots crowd more shops into more neighborhoods and lift late heat from about 30 to 40, with three times the police raids, and the wars lift it to about 50: check that this is the heat the late game should have (§8.1).
 - **Manhattan's level** leans on its daytime trade and on Wall Street (§7.6), so tune those last, against §11.2's act checks (§7.14).
-- **Queens' Act III margin is thin,** so weigh the World's Fair and LaGuardia with it in mind (§7.6, §7.14).
+- **Queens' Act III margin is thin,** and thinner with the wars, so weigh the World's Fair and LaGuardia with it in mind (§7.6, §7.14).
+- **Staten Island's rise with Fresh Kills** (§11.1) clears the simulations' check in only 8 of 16 runs once the families fight, against 14 without the wars, since the island stands higher before 1948: check it again once the AI weighs its pacts (§15.3).
+- **Morale.** At its values a side's morale holds only if it wins about four raids in five, so in most simulated wars both sides end near nil. Counting a raid beaten off as one won and a man lost at 1 keeps the morale of a side that wins most of its fights: set the values between the two (§9.4).
+- **The IRS's own case** never opened in the simulations, even against a family that paid no income tax, since its tax heat never became the largest part of its federal heat: check that reading (§15.2) and the case's odds (§8.4).
 - **The casino** pays back its $12,000 in under nine weeks at $1,400 a week, against 44 to 60 weeks for a storefront (§10.5).
-- **Security as a sink.** Set wear and replacement so that security is one of the main things a family pays for (§7.1).
+- **Security as a sink.** In the simulations guns, armor, ammunition and cars take under half a percent of the families' net, and a war's own costs, itemized, less than half of §7.14's fifth of gross: set wear and replacement so that security is one of the main things a family pays for (§7.1, §9.4).
 - **Lansky's stakes.** Set each stake's return against the crew its venue takes and the risk of another Havana, so that the expansions stay the largest sink (§3.12).
 
 ### 15.5 Content to make
@@ -2891,6 +2899,7 @@ Every number in this document is a starting value for playtests and the balancin
 ### 15.6 History to check
 
 None open.
+
 ## Appendix A. Timeline of real events
 
 The 187 events the story runs on, grouped by act (§3.10). §4.2 defines their kinds and §4.4 how each was checked against its source.

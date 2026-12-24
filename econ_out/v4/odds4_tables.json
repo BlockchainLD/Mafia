@@ -1,0 +1,866 @@
+[
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 119.0,
+  "difficulty": 108.0,
+  "odds": 67.6
+ },
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 130.0,
+  "difficulty": 108.0,
+  "odds": 81.3
+ },
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 132.0,
+  "difficulty": 108.0,
+  "odds": 83.2
+ },
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 134.0,
+  "difficulty": 108.0,
+  "odds": 85.0
+ },
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 144.5,
+  "difficulty": 108.0,
+  "odds": 91.9
+ },
+ {
+  "act": 1,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 155.0,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 128.0,
+  "difficulty": 108.0,
+  "odds": 79.1
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 139.0,
+  "difficulty": 108.0,
+  "odds": 88.8
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 141.0,
+  "difficulty": 108.0,
+  "odds": 90.0
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 143.0,
+  "difficulty": 108.0,
+  "odds": 91.2
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 153.5,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 1,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 164.0,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 120.1,
+  "difficulty": 108.0,
+  "odds": 69.1
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 132.2,
+  "difficulty": 108.0,
+  "odds": 83.4
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 134.4,
+  "difficulty": 108.0,
+  "odds": 85.3
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 136.6,
+  "difficulty": 108.0,
+  "odds": 87.1
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 148.2,
+  "difficulty": 108.0,
+  "odds": 93.6
+ },
+ {
+  "act": 2,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 159.7,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 130.0,
+  "difficulty": 108.0,
+  "odds": 81.3
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 142.1,
+  "difficulty": 108.0,
+  "odds": 90.7
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 144.3,
+  "difficulty": 108.0,
+  "odds": 91.8
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 146.5,
+  "difficulty": 108.0,
+  "odds": 92.9
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 158.1,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 2,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 169.6,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 121.2,
+  "difficulty": 108.0,
+  "odds": 70.7
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 134.4,
+  "difficulty": 108.0,
+  "odds": 85.3
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 136.8,
+  "difficulty": 108.0,
+  "odds": 87.2
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 139.2,
+  "difficulty": 108.0,
+  "odds": 88.9
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 151.8,
+  "difficulty": 108.0,
+  "odds": 94.9
+ },
+ {
+  "act": 3,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 164.4,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 132.0,
+  "difficulty": 108.0,
+  "odds": 83.2
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 145.2,
+  "difficulty": 108.0,
+  "odds": 92.3
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 147.6,
+  "difficulty": 108.0,
+  "odds": 93.3
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 150.0,
+  "difficulty": 108.0,
+  "odds": 94.3
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 162.6,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 3,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 175.2,
+  "difficulty": 108.0,
+  "odds": 95.0
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 122.3,
+  "difficulty": 113.4,
+  "odds": 64.4
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 136.6,
+  "difficulty": 113.4,
+  "odds": 82.4
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 139.2,
+  "difficulty": 113.4,
+  "odds": 84.8
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 141.8,
+  "difficulty": 113.4,
+  "odds": 86.9
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 155.4,
+  "difficulty": 113.4,
+  "odds": 94.3
+ },
+ {
+  "act": 4,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 169.1,
+  "difficulty": 113.4,
+  "odds": 95.0
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 134.0,
+  "difficulty": 113.4,
+  "odds": 79.8
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 148.3,
+  "difficulty": 113.4,
+  "odds": 91.1
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 150.9,
+  "difficulty": 113.4,
+  "odds": 92.4
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 153.5,
+  "difficulty": 113.4,
+  "odds": 93.5
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 167.2,
+  "difficulty": 113.4,
+  "odds": 95.0
+ },
+ {
+  "act": 4,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 180.8,
+  "difficulty": 113.4,
+  "odds": 95.0
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 123.4,
+  "difficulty": 118.8,
+  "odds": 57.6
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 138.8,
+  "difficulty": 118.8,
+  "odds": 79.1
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 141.6,
+  "difficulty": 118.8,
+  "odds": 82.1
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 144.4,
+  "difficulty": 118.8,
+  "odds": 84.6
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 159.1,
+  "difficulty": 118.8,
+  "odds": 93.6
+ },
+ {
+  "act": 5,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 173.8,
+  "difficulty": 118.8,
+  "odds": 95.0
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 136.0,
+  "difficulty": 118.8,
+  "odds": 75.9
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 151.4,
+  "difficulty": 118.8,
+  "odds": 89.8
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 154.2,
+  "difficulty": 118.8,
+  "odds": 91.4
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 157.0,
+  "difficulty": 118.8,
+  "odds": 92.7
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 171.7,
+  "difficulty": 118.8,
+  "odds": 95.0
+ },
+ {
+  "act": 5,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 186.4,
+  "difficulty": 118.8,
+  "odds": 95.0
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 124.5,
+  "difficulty": 124.2,
+  "odds": 50.5
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 141.0,
+  "difficulty": 124.2,
+  "odds": 75.4
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 144.0,
+  "difficulty": 124.2,
+  "odds": 78.9
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 147.0,
+  "difficulty": 124.2,
+  "odds": 82.1
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 162.8,
+  "difficulty": 124.2,
+  "odds": 92.9
+ },
+ {
+  "act": 6,
+  "crew": "as in Act I",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 178.5,
+  "difficulty": 124.2,
+  "odds": 95.0
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "soldier",
+   6
+  ],
+  "tiers_above": 0,
+  "power": 138.0,
+  "difficulty": 124.2,
+  "odds": 71.5
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   1
+  ],
+  "tiers_above": 1,
+  "power": 154.5,
+  "difficulty": 124.2,
+  "odds": 88.3
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   3
+  ],
+  "tiers_above": 1,
+  "power": 157.5,
+  "difficulty": 124.2,
+  "odds": 90.2
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "capo",
+   5
+  ],
+  "tiers_above": 1,
+  "power": 160.5,
+  "difficulty": 124.2,
+  "odds": 91.8
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "underboss",
+   2
+  ],
+  "tiers_above": 2,
+  "power": 176.2,
+  "difficulty": 124.2,
+  "odds": 95.0
+ },
+ {
+  "act": 6,
+  "crew": "raised",
+  "leader": [
+   "don",
+   1
+  ],
+  "tiers_above": 3,
+  "power": 192.0,
+  "difficulty": 124.2,
+  "odds": 95.0
+ }
+]

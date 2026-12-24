@@ -1,6 +1,6 @@
-"""Simulation v4: draft 1.3's rules on v3's city (design §13.1). Prepared for the next runs and not yet run:
-only build checks have run (harness4.py: a smoke run of a quarter, unit calls of every module, v4 with every
-rule off against v3, and determinism and replay over a short span).
+"""Simulation v4: draft 1.3's rules on v3's city (design §13.1), which draft 1.4 keeps. Run on 24 December 2026:
+harness4.py's build checks and 13 configurations of 16 seeds to 1999, with three diagnostics behind flags that are
+off by default (pact_kept, war_rules, treasury_pays), which test what the runs show and are not the design's rules.
 
 What v4 adds, each rule behind a flag in V4, its numbers in data/rules_v13.json (the draft's design values, and
 the values the draft leaves open, listed there as assumptions):
@@ -36,7 +36,7 @@ levels, New Jersey's map and the sixth Don's own campaign.
 War raids, the citizens' sales, the IRS and the end of a long war are rules of the week; the Dons' choices are
 commands, as in v3, so a run replays from its command log. Money in 1931 dollars, as in v2 and v3.
 """
-import os, sys, json, math, random, hashlib
+import os, sys, json, math, random, hashlib, copy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from city3 import City3, Cmd, OSet, at, odds, act_index, RULES, V3, ACT_START
@@ -81,6 +81,9 @@ V4 = dict(
     ac=True,               # the Atlantic City family moves north from 1978
     trade_target=True,     # a Don grows towards the borough he trades with most
     sea=None,              # None, or 'si_sea': Staten Island's runaway by sea (§11.4)
+    pact_kept=False,       # a diagnostic: the AI stays out of a borough it agreed to leave, for the pact's year
+    war_rules=None,        # a diagnostic: values laid over rules_v13.json's war values
+    treasury_pays=(),      # a diagnostic: cost lines the treasury pays alone, not shared with the men as v2's are
 )
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
@@ -92,6 +95,8 @@ class City4(City3):
     def __init__(self, seed=1, pv=None, v3=None, v4=None, replay=None, **kw):
         self.R13 = RULES13
         self.v4 = dict(V4); self.v4.update(v4 or {})
+        if self.v4['war_rules']:
+            self.R13 = copy.deepcopy(RULES13); self.R13['war'].update(self.v4['war_rules'])
         self.wars = []
         self._cut = {f: None for f in FAM}
         self._expanding = None
@@ -454,6 +459,16 @@ class City4(City3):
                     self._good(f, BOROUGH_OF[n], self.R13['food']['fair_purchase']); self.w4['fair_purchases'] += 1
         return out
 
+    def _treasury_pays(self, key):
+        return key in self.v4['treasury_pays']
+
+    def blocked(self, f, n, y):
+        """pact_kept: f doesn't buy or open a hideout in the borough of a holder that raided it out within the pact's year."""
+        if not self.v4['pact_kept']: return False
+        h = self.holder[n]
+        return (h != f and BOROUGH_OF[n] == h and (h, f) in self.raided
+                and y <= self.raided[(h, f)] + self.R13['war']['pact_years'])
+
     def weakness(self, h):
         w = super().weakness(h)
         f = self._expanding
@@ -549,6 +564,7 @@ class City4(City3):
         else:
             lx, lo = C['att_lose'], C['def_win']
             w['morale'][x] += W['raid_lost']
+            if W.get('defend_won'): w['morale'][o] += W['defend_won']      # war_rules: a raid beaten off
         for side, loss in ((x, lx), (o, lo)):
             a = self._lose(side, loss); w['lost'][side] += a; w['morale'][side] += W['man'] * a
 
@@ -1004,7 +1020,7 @@ class City4(City3):
     def _cost_clean(self, f, rec, key, amount):
         """A cost after v2's week, paid in clean cash first (a tax), the treasury's share as for every cost."""
         if amount <= 0: return
-        F = self.f[f]; r = rec[f]; keep = 1 - MEN_TAKE
+        F = self.f[f]; r = rec[f]; keep = 1.0 if self._treasury_pays(key) else 1 - MEN_TAKE
         r[key] = r.get(key, 0.0) - amount; r['net'] -= amount; r['costs: total'] -= amount; F.inc13[-1] -= amount
         F.clean -= keep * amount
         if F.clean < 0: F.dirty += F.clean; F.clean = 0.0

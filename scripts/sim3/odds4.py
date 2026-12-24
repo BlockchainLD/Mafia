@@ -1,8 +1,8 @@
 """The odds of draft 1.3 (§6.3, §5.1, §6.7): skill by role fit, rank points times the act's weight, command a tier
-above, intelligence and heat. Prepared for the next runs.
+above, intelligence and heat.
 
     python3 -I odds4.py check     the worked example of §6.3, number by number (a build check)
-    python3 -I odds4.py tables    command by tier and the drift by act (prepared, not yet run)
+    python3 -I odds4.py tables    command by tier and the drift by act (econ_out/v4/odds4_tables.json)
 """
 import sys, math, json, os
 import os
@@ -75,13 +75,19 @@ def check():
     return rows
 
 def tables():
-    """Prepared for the analysis runs, not yet run: the odds of a typical three-man job by the leader's tier and by act."""
+    """The odds of §6.3's example job (difficulty 90 x 1.2, scouted: intel 8, heat 9) by act and leader, for its crew as
+    in Act I (Sal VI, Tony IV, Joey I) and raised (Sal IX, Tony VII, Joey IV). A typical three-man job of soldiers III
+    in their own roles clears the 95% cap in every act, so the example's mixed crew is the one that shows the spread."""
     out = []
+    raised = [SAL[:3] + (('soldier', 9),) + SAL[4:], TONY[:3] + (('soldier', 7),) + TONY[4:], JOEY[:3] + (('soldier', 4),) + JOEY[4:]]
+    leaders = ((('soldier', 6), 0), (('capo', 1), 1), (('capo', 3), 1), (('capo', 5), 1), (('underboss', 2), 2), (('don', 1), 3))
     for act in range(1, 7):
-        for leader, k in ((('soldier', 3), 0), (('capo', 1), 1), (('capo', 3), 1), (('capo', 5), 1), (('underboss', 2), 2), (('don', 1), 3)):
-            men = [(r, r, 52, ('soldier', 3), 1, 28, 1, 0) for r in ('Wheelman', 'Muscle', 'Shooter')]
-            p = power(men, act, leader, k, intel=8, heat=5)
-            out.append(dict(act=act, leader=leader, tiers_above=k, odds=round(100 * odds(p - act_difficulty(96, act)), 1)))
+        d = act_difficulty(90 * 1.2, act)
+        for crew_name, crew in (('as in Act I', [SAL, TONY, JOEY]), ('raised', raised)):
+            for leader, k in leaders:
+                p = power(crew, act, leader, k, intel=8, heat=9)
+                out.append(dict(act=act, crew=crew_name, leader=leader, tiers_above=k, power=round(p, 1),
+                                difficulty=round(d, 1), odds=round(100 * odds(p - d), 1)))
     return out
 
 if __name__ == '__main__':
@@ -93,4 +99,8 @@ if __name__ == '__main__':
         json.dump(rows, open(_ROOT + '/econ_out/v4/odds4_check.json', 'w'), indent=1)
         sys.exit(0 if all(r['ok'] for r in rows) else 1)
     elif sys.argv[1:] == ['tables']:
-        raise SystemExit('prepared, not yet run: the analysis runs wait for the go-ahead')
+        rows = tables()
+        for r in rows: print('Act %d  %-11s %-12s %d above  power %6.1f vs %6.1f  odds %5.1f%%' % (
+            r['act'], r['crew'], '%s %d' % r['leader'], r['tiers_above'], r['power'], r['difficulty'], r['odds']))
+        os.makedirs(_ROOT + '/econ_out/v4', exist_ok=True)
+        json.dump(rows, open(_ROOT + '/econ_out/v4/odds4_tables.json', 'w'), indent=1)

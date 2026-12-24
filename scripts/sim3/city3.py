@@ -126,7 +126,7 @@ class City3(City2):
     def _adj(self, f, rec, key, d, kind):
         """Change one income or cost line after v2 has closed the week, with the treasury's share."""
         if not d: return
-        F = self.f[f]; r = rec[f]; keep = 1 - MEN_TAKE
+        F = self.f[f]; r = rec[f]; keep = 1.0 if self._treasury_pays(key) else 1 - MEN_TAKE
         r[key] = r.get(key, 0.0) + d; r['net'] += d; F.inc13[-1] += d
         if kind == 'dirty':
             r['income: dirty'] += d; F.dirty += keep * d; F.dirty_in13[-1] += keep * d
@@ -136,6 +136,10 @@ class City3(City2):
             r['costs: total'] += d; F.dirty += keep * d
         if F.dirty < 0: F.clean += F.dirty; F.dirty = 0.0
         self.m3[f][key] = self.m3[f].get(key, 0.0) + d
+
+    def _treasury_pays(self, key):
+        """A cost line the treasury pays alone rather than with the men (a hook for later layers; none in v3)."""
+        return False
 
     def _spend(self, f, rec, key, amount, clean_first):
         """A purchase the treasury pays in full (not shared with the men)."""

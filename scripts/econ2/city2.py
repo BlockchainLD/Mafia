@@ -1118,6 +1118,10 @@ class City2(V1.City):
         trail = sum(ph) / len(ph); now = sum(ph[-26:]) / 26
         return min(2.5, max(0.4, (trail / max(1e-6, now)) ** 6))
 
+    def blocked(self, f, n, y):
+        """A neighborhood f has agreed to stay out of (a hook for later layers; v2 has no pacts)."""
+        return False
+
     def _future_type(self, i):
         o = PLOT_OPENS[i]
         return 'rowhouses' if o < 1946 else ('walkup' if o < 1958 else 'tower')
@@ -1143,7 +1147,7 @@ class City2(V1.City):
         for n in NB:
             h = self.holder[n]
             own = h == f
-            if not own and (app <= 0 or self.rel[f][h] >= 30): continue
+            if not own and (app <= 0 or self.rel[f][h] >= 30 or self.blocked(f, n, y)): continue
             deny = own and (self.pull[n] >= 1.3 or any(p2['owner'] not in (None, f) for p2 in self.plots[n])
                             or any(g != f for g in self.hideout[n]))
             for i, p in enumerate(self.plots[n]):
@@ -1184,7 +1188,7 @@ class City2(V1.City):
         # 3. a hideout where it has housing in a rival's neighborhood (§10.4, steps 2-3)
         for n in NB:
             h = self.holder[n]
-            if h == f or f in self.hideout[n] or self.cooldown.get((f, n), 0) > self.week: continue
+            if h == f or f in self.hideout[n] or self.cooldown.get((f, n), 0) > self.week or self.blocked(f, n, y): continue
             if not any(p['owner'] == f and p['bld'] for p in self.plots[n]): continue
             cost = FAMILY_BUILDINGS['hideout']['price'] * P ** 0.8
             if cost < budget and self.rng.random() < min(0.9, app * 0.5 * self.weakness(h)):

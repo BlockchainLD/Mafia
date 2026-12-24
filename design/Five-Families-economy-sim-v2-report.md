@@ -1,10 +1,10 @@
 # Five Families of New York: economy simulation report
 
-**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, and on 23 December 2026 for draft 1.4.** It records the second economy simulation (v2) and what the design took from it:
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, and on 24 December 2026 for simulation v4's runs.** It records the second economy simulation (v2) and what the design took from it:
 - tests each fix the economy review proposed;
 - describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
 - recommends Manhattan's arc from the design and the gameplay it serves;
-- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, built for draft 1.3's rules and checked but not yet run (§15).
+- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15).
 
 Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
 
@@ -20,21 +20,20 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 | Does laundering bind? | Only in Act I and on Staten Island, which stays short until 1958. From Act II, cheap capacity covers 1.8–10 times what the other families need washed in the recommended run, and fees take 2.8–5.5% of dirty income. As first run it still covered 2.0 times in Act VI with all three capacity levers, because clean income grows with the white market | §5, §10 |
 | Is there a reason to expand early? | Yes, and it is land. Entering a rival's neighborhood in 1932 is worth 1.2–1.5 times entering at the 1946 plot release and 1.5–2.5 times entering in 1958, compared at a common date. But 22 of the 25 first plots sell in Act I, and with only the city's releases the map then freezes until 1946. Citizens selling plots keep it open | §6 |
 | Manhattan's arc | High in Act I, lowest in II, still down in III, then rising to a peak in VI. Slot machines, Dewey and the 1936–38 leadership gap, and the war's steel make the shape. Daytime trade and Wall Street set the level. Two changes make all of Manhattan's checks clear 1.5 points in all 16 seeds. First, the war takes four fifths of its steel rather than three fifths. Second, citizens sell plots, and in Manhattan those plots carry towers from 1946, so its late golden age is built | §7 |
-| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash | §8, §10 |
+| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash. With v4's taxes, food, trucking and grade pay it ends with $10–34M, but the men pay four fifths of those bills | §8, §10, §15 |
 | Draft 1.2's rules | Run in v3. Protection falls late against the ruling (Act VI's take 0.38 of v2's), the tighter hoard line never binds, family respect doesn't separate the families, and weapons, armor and cars take 0.25% of net | §14 |
-| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape | §14 |
-| Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost | §14 |
+| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40 times a run, all bought back at the peace, and by the squeeze from a falling holder | §14, §15 |
+| Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost, in v4 too ($71M in, $186M back at 10%) | §14, §15 |
 | Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
-| Draft 1.3's rules | Built into v4 and checked, not yet run. With its rules off v4 repeats v3 week for week; with them on it is deterministic across processes and replays its commands exactly. Morale now counts only jobs against the enemy, and in a test war it splits the side that is winning from the side that is losing | §15 |
+| Draft 1.3's rules | Run in v4. The sinks take more of the money, not most; neighborhoods change hands only in a war, and the peace gives them back; Staten Island doesn't run away by sea; raising men holds the late odds; tax heat doesn't make laundering bind. The AI, blind to its pacts, fights a war a year, and in most both sides' morale collapses | §15 |
 | What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
 
 **Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
-1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14).
-2. **The overthrow never opens,** so no neighborhood changes hands (§13). Earnings alone don't open it; sabotage opens it too freely (§14).
-3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools, so the safeguards stay untested (§14).
-4. **Draft 1.2's rulings,** run in v3 (§14). Three need a design call: protection's step by act, the hoard line that never binds, and family respect as a sum.
+1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15).
+2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15).
+3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15).
+4. **Draft 1.3's rules,** run in v4 (§15), ask for a decision on who pays the family's bills, an AI rule for weighing a pact, morale's values and whether a war should move the map. Draft 1.2's rulings, run in v3 (§14), were settled in draft 1.3.
 5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
-6. **Draft 1.3's rules,** prepared in v4 and not yet run (§15).
 
 ## 1. The review's fixes, one by one
 
@@ -661,11 +660,9 @@ No family spends a week above a third of city power in any configuration.
 
 **Not in v3 yet:** v2's own decisions as commands; the AI weighing production's men and guards; any war beyond history's, on their dates; the trait check rerun with gear and age; legal status.
 
-## 15. Simulation v4: draft 1.3's rules, prepared, not run
+## 15. Simulation v4: draft 1.3's rules, run
 
-**What v4 is.** A layer over v3 that carries draft 1.3's rules. Each rule sits behind a flag, and its numbers sit in one data file: the draft's design values, and, listed as assumptions, the values the draft leaves open. As in v3, the Dons' choices are commands, so a run replays from its log. Two of v3's readings are set by draft 1.3: protection follows the odds (v3's protection readings are off), and the squeeze is won by out-earning the holder in the neighborhood for 13 weeks.
-
-**Prepared, not run.** No analysis run has been made. Only the build checks below have run, and their numbers are checks of the code, not results.
+**What v4 is.** A layer over v3 that carries draft 1.3's rules, which draft 1.4 keeps. Each rule sits behind a flag, and its numbers sit in one data file: the draft's design values, and, listed as assumptions, the values the draft leaves open. As in v3, the Dons' choices are commands, so a run replays from its log. Two of v3's readings are set by draft 1.3: protection follows the odds (v3's protection readings are off), and the squeeze is won by out-earning the holder in the neighborhood for 13 weeks.
 
 **What v4 adds.**
 
@@ -694,15 +691,105 @@ No family spends a week above a third of city power in any configuration.
 | Politics | A gift of 2% of a year's earnings; the backed candidate winning 70%; City Hall a quarter cheaper and contracts a quarter more; exposure 3% a season, costing 10 city heat, with talking half the time for 10 federal heat; turning at city heat 50; greed a quarter more each season; denial at federal heat 60 |
 | The rest | The foreman's influence starting at 40, a $250 gift worth 10, Distant below −10; the boycott's markup 30%; the family's trucks carrying 150 loads a week, and a load of goods $50; venue crews of 12, with at least 36 made men at home, and a quarter of the Havana crew lost in 1959; one car and one gun kept as antiques each act; perception dearer below zero by the same slope; levels' payback within 150 weeks, a storefront 15% more profit a level, one upgrade a quarter, the decoration a fifth of tier V's price; one barracks a wing; the Atlantic City family's stages of 13, 13 and 26 weeks and its permission at 13 weeks' earnings; the ferries at four fifths for Staten Island's men in Brooklyn |
 
-**The build checks,** and only these, have run:
+**The build checks:**
 1. **The odds of draft 1.3** (odds4.py). §6.3's five numbers, from the formula: 132 power against 108 difficulty, 83%; a Muscle in Joey's slot, 173 and the 95% cap; unscouted under a soldier, 111 and 55%; the same job in Act VI, 144 against 124.2, 79%; and Sal IX, Tony VII and Joey IV under a capo V, 160.5 and 92%. All five match.
-2. **A smoke run:** a quarter of 1931 with every rule on, seed 1, then each module called once, some on copies of the city: a forced war, a peace paid, an IRS case, a seizure, an election and a season, the Atlantic City family's first 60 weeks, antiques to Act IV, a succession, a borough held whole, a year of citizens' quarters, and each new command (raising men, paying tax, soup, a foreman's gift, a campaign gift, an upgrade, a wing, a stake with its permission). No errors. The seizure found a gap, fixed before the checks that follow: no family owns a bare plot that early, so a year's unpaid property tax now takes the cheapest storefront, plot and all, back to a citizen.
-3. **v4 with every rule off against v3:** identical week for week for two years, in the state hash and in every record.
-4. **Determinism and replay** to 1936, seeds 1 and 2, every rule on, and with a forced war of the Bronx on Queens in 1935: the same state in two processes with different string hashing, and each run replayed exactly from its 384 to 395 commands, which include wars, peace, taxes, soup, gifts, campaigns and upgrades.
+2. **A smoke run:** a quarter of 1931 with every rule on, then each module called once (a forced war, a peace paid, an IRS case, a seizure, an election, the Atlantic City family's first 60 weeks, a succession, a borough held whole and each new command). No errors once a gap was fixed: no family owns a bare plot that early, so a year's unpaid property tax takes the cheapest storefront, plot and all, back to a citizen.
+3. **v4 with every rule off against v3:** identical week for week for two years, and in the runs below it ends 1999 on the same state in all 16 seeds.
+4. **Determinism and replay** to 1936, every rule on and with a forced war: the same state in two processes with different string hashing, and each run replayed exactly from its commands.
+5. **The diagnostics' flags,** off, change nothing: seed 1 of v3 and of v4 ends 1999 on the same state as before they were added.
 
-**Morale counts only the war's own jobs.** v4 was first built with §9.4's earlier point for every ten jobs, counted against all of a family's crew work: about 30 (Staten Island) to 105 (Manhattan) jobs a week a family in 1931, v2's volume. Jobs alone then added 2 to 8 morale a week, against 2 for each man lost and 3 for each raid lost, and in the smoke run's forced war both sides' morale rose from 50 to about 70 in eight weeks while each lost about 9 men. The design now counts 1 for each job or contract done against the enemy and nothing for the family's other work (§9.4). v4 models raids and no other war job, so each raid won counts. In the same forced war the Bronx won 6 of its 8 raids and its morale eased from 50 to 42; Queens won 3 of its 10, lost about 15 men to the Bronx's 9, and its morale fell to 0. In that war even the winner's morale eased, from the men it lost and the enemy's raids; whether a side that keeps winning can hold its morale through a long war is for the runs, against the design's starting values (§15.4).
+**The runs** (24 December 2026). Thirteen configurations of 16 seeds, 1931 to 1999, about 7.5 minutes each on four cores, and three diagnostics that test what the runs show and are not the design's rules. Ranges are the 10th to 90th percentile over families and seeds. "Bought" is what the treasury pays for in full (plots, buildings, levels, kit, peace, gifts, soup), without Lansky's stakes and the IRS's back taxes and fines.
 
-**Prepared for the runs** (harness4.py, 16 seeds each to 1999): v3 itself with v4's v3 readings, v4 with every rule off, v4, no raising of men, a war at the Hell Gate choke (the Bronx on Queens in 1935), a war of delays (Queens on Brooklyn in 1960), that war with v2's fifth of gross kept, and with kick-ups 10 points above their floors, a family that dodges the income tax, no campaigns, no Atlantic City family, Staten Island's runaway by sea, and Lansky's stakes at 10%. odds4.py's tables (command by tier, and the drift by act) are written and not run. The runs should answer, in the design's order: whether the sinks now take the money (§15.3's largest open problem), whether neighborhoods change hands at history's pace, whether Staten Island by sea runs away, whether raising the right men holds the late odds (§6.3), and whether tax heat makes laundering bind late.
+| Configuration | Act checks | Other checks | Bought, % of net | Taxes, % of net | Cash at 1999, $M | Wars a run | Taken by force a run (held at 1999) | Squeezes and sit-downs, 16 runs | Federal cases a run | Top power share (weeks above a third, 16 runs) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v3, with v4's v3 readings | 315/320 | 143/144 | 4.7 (3.9–6.2) | 0.0 (0.0–0.0) | 28.8 (17.8–45.0) | 0.0 | 0.0 (0.0) | 0 | 21.2 | 31% (0) |
+| v4, every 1.3 rule off | 315/320 | 143/144 | 4.7 (3.9–6.2) | 0.0 (0.0–0.0) | 28.8 (17.8–45.0) | 0.0 | 0.0 (0.0) | 0 | 21.2 | 31% (0) |
+| v4, the 1.3 rules as written | 309/320 | 135/144 | 8.8 (6.2–11.4) | 21.4 (18.0–23.4) | 17.7 (9.5–33.5) | 71.8 | 40.3 (0.1) | 1 | 29.4 | 35% (34) |
+| No raising of men | 309/320 | 139/144 | 9.8 (7.6–12.3) | 23.3 (19.6–25.3) | 15.7 (7.9–28.3) | 70.1 | 45.9 (0.2) | 0 | 30.4 | 37% (59) |
+| A war at the Hell Gate choke (the Bronx on Queens, 1935) | 312/320 | 137/144 | 9.2 (6.2–12.9) | 21.5 (18.1–23.4) | 17.7 (7.6–33.9) | 72.9 | 52.9 (0.6) | 11 | 29.6 | 36% (28) |
+| A war of delays (Queens on Brooklyn, 1960) | 306/320 | 135/144 | 10.0 (6.2–12.1) | 21.4 (18.3–23.2) | 14.6 (10.2–36.4) | 78.5 | 63.4 (0.3) | 6 | 32.1 | 37% (119) |
+| That war, with v2's fifth of gross kept | 311/320 | 137/144 | 9.1 (6.1–10.8) | 21.7 (18.2–23.7) | 15.9 (9.6–35.5) | 81.3 | 32.6 (0.3) | 5 | 27.2 | 35% (119) |
+| That war, with kick-ups 10 points above their floors | 309/320 | 134/144 | 9.8 (6.2–11.8) | 21.7 (18.5–23.4) | 15.7 (10.4–37.1) | 78.8 | 57.8 (0.2) | 7 | 29.9 | 37% (610) |
+| Manhattan dodges the income tax | 243/320 | 128/144 | 8.7 (2.5–15.6) | 21.2 (0.2–22.7) | 8.3 (−10.3–35.0) | 69.5 | 86.5 (5.6) | 136 | 37.6 | 45% (8865) |
+| No campaign gifts | 303/320 | 137/144 | 8.7 (6.4–10.7) | 21.4 (18.5–23.6) | 17.6 (10.0–32.6) | 72.3 | 52.5 (0.2) | 3 | 28.8 | 36% (42) |
+| No Atlantic City family | 310/320 | 135/144 | 8.8 (6.3–11.7) | 21.5 (18.1–23.5) | 17.4 (9.5–33.7) | 72.6 | 45.1 (0.1) | 2 | 28.4 | 36% (30) |
+| Staten Island's runaway by sea | 313/320 | 141/144 | 10.0 (6.6–11.9) | 21.5 (19.3–23.4) | 15.6 (10.5–33.9) | 72.6 | 65.6 (0.4) | 14 | 28.9 | 34% (7) |
+| Lansky's stakes at 10% a year | 309/320 | 135/144 | 10.4 (7.2–14.0) | 27.5 (23.8–29.3) | 37.4 (18.7–67.2) | 73.5 | 54.3 (0.2) | 7 | 29.2 | 36% (111) |
+| Diagnostic: the AI keeps its pacts | 313/320 | 141/144 | 5.9 (4.9–8.4) | 20.2 (17.4–22.6) | 23.4 (12.4–37.2) | 0.0 | 0.0 (0.0) | 0 | 20.2 | 30% (0) |
+| Diagnostic: a raid beaten off counts as one won, a man lost 1 | 310/320 | 135/144 | 9.5 (6.2–12.7) | 21.3 (18.2–23.3) | 16.3 (7.8–35.5) | 73.2 | 59.9 (0.1) | 2 | 29.3 | 36% (37) |
+| Diagnostic: the treasury pays its bills alone | 293/320 | 131/144 | 1.5 (0.8–2.6) | 6.5 (4.4–14.7) | −8.7 (−22.2–0.0) | 4.8 | 0.4 (3.0) | 127 | 39.6 | 50% (7378) |
+
+**The five questions:**
+
+1. **Do the sinks now take the money? More of it, not most.**
+   - **Cash.** With every 1.3 rule a family ends 1999 with $17.7M (9.5–33.5) against $28.8M (17.8–45.0), and the five together with $98M against $150M.
+   - **Where it goes.** The families' net over the game falls from $1,021M to $834M. The income and property taxes take $181M, 21% of net and the largest new line; trucking takes $28M, grade pay $14M and food $8M, while the crews' better odds add $35M.
+   - **What the treasury buys** rises from 4.7% to 8.8% of net, and to 5.9% without the wars. Plots and buildings still lead it. Of the new lines the price of peace takes the most ($6.4M), then campaign gifts ($3.6M), building levels ($3.4M) and soup kitchens ($1.4M). Guns, armor, ammunition and cars still take 0.4%.
+   - **Building levels are an investment, not a sink.** Each AI family buys one a quarter, the most v4 allows (an assumption), and only those that pay back within 150 weeks: 1,292 a run. In seeds 1 to 4, counted without changing the runs (levels4.py), they cost $3.4M and added $36M of profit by 1999, about ten times their cost.
+   - **Who pays decides it.** v4 charges its bills as v2 charges wages and bribes: off the week's net, before the men take their four fifths (v2's kick-up). So the treasury pays a fifth of each, about $48M of their $238M. Without the wars (the first diagnostic, below) the families end 1999 with $119M, so the bills take $31M of the cash and the wars $21M. Charged to the treasury alone (the third diagnostic), the same bills ruin every family.
+2. **Do neighborhoods change hands at history's pace? Only in a war, and peace gives them back.**
+   - The squeeze opened once in 16 runs. Nothing changed hands by a sit-down, which v4 has only inside a peace.
+   - Force took 40 neighborhoods a run, in 39% of the wars. But all 71 peaces a run were bought back, paid upfront, and none ceded a neighborhood. At 1999 another family holds none of the 25 home neighborhoods in 15 runs, and 2 in one.
+   - A falling holder does lose ground. When Manhattan dodged its taxes, Queens and Brooklyn squeezed it out of 80 neighborhoods over the 16 runs, and 5.6 neighborhoods a run were still held away at 1999.
+3. **Does Staten Island run away by sea? No.**
+   - With the push and the sea's reach it takes 36 neighborhoods a run by force, against 6, and sells them all back at peace. It peaks at 21% of the city's power (23% at most) against 19%.
+   - The first runaway in the simulations comes from a rival's fall instead. When Manhattan dodged its taxes, Brooklyn (in 10 runs) or Queens (in 6) led the city, peaking at a median of 39% of its power (45% at most), and stayed above a third for more than two years in 13 of 16 runs, though coalitions formed against it in 15.
+   - With the rules as written, Manhattan passed a third in 2 runs (34 weeks, peak 35%), and a coalition formed for the first time, for 2 weeks.
+4. **Does raising the right men hold the late odds? Yes.**
+   - **Grades.** With the standing order to raise, soldiers end at grade 5.4 on average, and capos and underbosses at their top grades, V and II. Without it soldiers stay at I, capos average 2.4 and underbosses 1.5.
+   - **Money.** Raising adds 2% to the families' net in Act I, 7% in Acts II and III and 9–11% in Acts IV to VI. The crews earn $35M over the game where, unraised, they lose $39M against v2's calibration. Grade pay costs $14M, and cash at 1999 is $98M against $83M.
+   - **The odds** at the job of §6.3's example (odds4.py; difficulty 90 × 1.2, scouted 8, heat 9; the crew as in Act I is Sal VI, Tony IV and Joey I, raised Sal IX, Tony VII and Joey IV):
+
+     | Crew, leader | I | II | III | IV | V | VI |
+     |---|---|---|---|---|---|---|
+     | As in Act I, a soldier VI | 68% | 69% | 71% | 64% | 58% | 50% |
+     | As in Act I, a capo III | 83% | 85% | 87% | 85% | 82% | 79% |
+     | As in Act I, a capo V | 85% | 87% | 89% | 87% | 85% | 82% |
+     | As in Act I, an underboss II | 92% | 94% | 95% | 94% | 94% | 93% |
+     | Raised, a soldier VI | 79% | 81% | 83% | 80% | 76% | 72% |
+     | Raised, a capo V | 91% | 93% | 94% | 94% | 93% | 92% |
+
+     Under the Don every case sits at the 95% cap. A capo's own grade, I to V, moves the odds about 4 points, while raising his three men moves them 6 to 11 points, and 11 to 22 under a soldier. The act weight on rank nearly offsets the harder jobs under a capo, so the late drift is small there, and largest under a soldier.
+5. **Does tax heat make laundering bind late? No.**
+   - Families that pay their tax keep tax heat near nil (0.0–0.6 at 1999). Cheap capacity covers 3.1 to 12.1 times what they need washed in Act VI (2.7 to 10.2 in v3), and fees take 4.3% of dirty money.
+   - A family that dodges is ruined instead. Manhattan keeps $60M of income tax, but pays $39M in back taxes and fines, the IRS joins 26 federal cases a run against 6.5, and with its treasury drained it falls behind on property tax and loses 34 storefronts and plots to seizure. It ends 1999 $2–15M in debt, with 10% of the city's power in Act VI against 32%. Part of that is v4's split: the back taxes and fines come from the treasury alone, while four fifths of the tax it skipped was the men's share.
+   - The IRS never opens a case of its own, even then. Manhattan's tax heat (14 at 1999) stays under half its federal heat (53 in Act VI), the line v4 assumes.
+
+**The wars:**
+- **How many.** 72 a run (66–79), every one over a breach of a pact. The first comes in 1936 (median), then 1.9 in the 1930s, 7.4 in the 1940s and 11.6 to 13.2 in each decade after, so families spend 17% of their weeks at war. The cause is the model's: v4 reads each hideout a holder raids out of its borough (683 a run) as a pact to stay out for a year, and v2's expansion AI, which knows nothing of pacts, buys back in.
+- **Morale.** Morale counts only jobs against the enemy (§9.4), and v4 models raids and no other war job, so each raid won counts. At the design's values a raid won gives the raider 4 and costs the defender 5, a raid lost costs the raider 3 and gives the defender nothing, and every raid costs both sides men at 2 each (0.2 to 0.8 men a raid, assumed). So both sides fall unless one wins about four fights in five.
+  - A side that won 60–70% of its raids ended at a median of 7, 70–80% at 42 and 80–90% at 79.
+  - 96% of losers and 48% of winners ended at 5 or less, and 44% of wars ended with both sides there.
+  - The fighting still decides the war: the side that won (the one that didn't sue) had the better raid record in 82% of wars and lost fewer men in 81%.
+- **Length and cost.** A median of 18 weeks (quartiles 14 and 26); 12 of 1,149 wars reached the two-year limit, and a side loses about 36 men. v4's own war costs, the mattresses and kit at war prices, come to $7.5M a run in the war-of-delays runs, against $19.2M with v2's fifth of gross in their place, so a war costs far less than v2 assumed.
+- **The routes.** At the Hell Gate in 1935 the Bronx stopped Queens' imports for a median of 17.5 weeks and won 9 of 16 wars, but Queens' share in Act II moved only from 17.6% to 17.0%. In the war of delays in 1960 Brooklyn won 9 of 16.
+- **Kick-ups 10 points above the floors** cost 2 morale a week in every war, and in the forced war both sides end at 0 (median), where the winner kept 7 without them.
+
+**The rest:**
+- **Family respect now separates the families.** The Dons start at 1,500 and end 1999 at a median of 7,694 in Manhattan, 4,358 in Brooklyn, 3,282 in the Bronx, 2,862 in Queens and 2,038 on Staten Island. Manhattan chairs 11.2 of the 14 meetings and Brooklyn the rest.
+- **Public perception** at home ends between 81 (Brooklyn) and 97 (Queens), with 22,000 loads a run given at soup kitchens.
+- **Campaigns** cost $3.6M a run: 61 gifts, 40 winners backed and 11.5 bonds broken. They save $1.5M at City Hall, and without them the families end 1999 with $2.7M more.
+- **The Atlantic City family** takes Elizabeth, Newark, Jersey City and Hoboken a year apart from mid-1979 in every run. Port Newark's lost contract costs the families $2.4M a run, and without the Atlantic City family their cash at 1999 is the same.
+- **Lansky's stakes** at 10% a year: the families put in $71M, get $186M back and lose $15M in Havana, and end 1999 with $200M against $98M. They are still an investment, not a sink (§14).
+- **Slots** rarely bind: about one wing a run, and 11.5 unguarded weeks, with no attacks on a compound.
+- **The act checks:** 309 of 320 pass, against 315.
+  - Queens holding in Act III fails in 6 seeds against 3, its margin 0.3 points against 0.8, and Staten Island squeezed after 1996 in 3.
+  - Of the other checks, Staten Island's rise with Fresh Kills passes in 8 seeds against 15. It stands higher before 1948 (12.0% in Act III against 10.7%), not lower after.
+  - Both recover without the wars (the first diagnostic).
+
+**The diagnostics,** over the same 16 seeds to 1999:
+- **The AI keeps its pacts:** it stays out of a borough for the year after it is raided out. There are no wars. 313 of 320 act checks and 141 of 144 others pass, Queens' Act III margin is back at 0.8 points, Staten Island's rise with Fresh Kills fails in 2 seeds, and federal cases fall to 20 a run from 29. A family ends 1999 with $23.4M (12.4–37.2), the five with $119M.
+- **Morale weighed evenly:** a raid beaten off counts for the defender as a raid won does for the raider (4), and a man lost costs 1. A side that wins more than half its fights now keeps its morale: one winning 50–60% of its raids ends at a median of 61, and 60% or more at 100. Winners end at a median of 100 (7 before) and losers at 0, no war ends with both sides at 5 or less (44% before), and the side with the better raid record wins 91% of wars (82%). Most winners reach the ceiling, so the right values lie between these and the design's.
+- **The treasury pays its bills alone:** the taxes, food, trucking, the grades' extra pay, recruiting and the mattresses come from the treasury in full. Four of the five families are in debt by Act V, and together they end 1999 $51M in debt. They buy a third of the plots and an eighth of the upgrades, fight 4.8 wars a run for want of money to buy into each other's boroughs, lose 140 storefronts and plots a run to seizure for unpaid property tax, and the IRS joins 36 federal cases a run. Only 293 of 320 act checks pass, and with the weakest families broke, one family passes a third of the city's power in 14 of 16 runs.
+
+**What the runs ask of the design** (recorded in its §15):
+1. **Who pays the family's bills,** a decision. Either the taxes, food, trucking and grade pay come off the week's earnings before the kick-ups, as v4 charges them, or the treasury pays them alone, as §7.1's list of what a family's money is for suggests. In the second case their rates have to fall to what a treasury earns. At the design's rates, paid by the treasury alone, they put four of five families in debt by Act V.
+2. **When an AI keeps or breaks a pact.** The design prices a breach (influence with every Don, §9.4) but gives the AI no rule for weighing it. Blind to the pact, the AI fights a war a year; keeping every pact, it fights none. The rule lies between: an AI that breaks a pact when it means to fight.
+3. **Morale's values,** so that a side that wins most of its fights keeps its will. Counting a raid beaten off as one won and a man lost at 1 separates the winner from the loser, perhaps too far.
+4. **Whether a war should move the map.** At the price of peace (§9.4) every suing family could pay, so no war ceded ground.
+5. **The IRS's own case** never opened, even against a family that never paid.
+6. **Staten Island's rise with Fresh Kills and Queens' Act III margin,** both thinner with the wars and both back without them.
+7. **What building levels are for.** At their price they return about ten times their cost, so they add money rather than take it.
 
 ## Files
 
@@ -721,6 +808,6 @@ Paths are from the repository's root.
   - scripts/econ2/first_plots.py (the first release and the city plots, 3 seeds)
 - **Fix validation on v1:** scripts/review/validate_fixes.py
 - **Simulation v3:** scripts/sim3/ (city3.py the model, data/rules_v12.json the rules, harness.py the runs and the determinism checks, analyze3.py the tables, odds3.py the odds harness, career_rep.py the street-rep check)
-- **Simulation v4 (prepared, not run):** scripts/sim3/ (city4.py the model, data/rules_v13.json the rules and their assumptions, harness4.py the build checks and the prepared runs, odds4.py the odds of draft 1.3)
-- **v4 build checks:** econ_out/v4/ (smoke.json, determinism.json, odds4_check.json)
-- **Not in the repository:** the raw results of the earlier runs (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.
+- **Simulation v4:** scripts/sim3/ (city4.py the model, data/rules_v13.json the rules and their assumptions, harness4.py the build checks, the runs and the diagnostics, analyze4.py the tables, levels4.py what building levels cost, odds4.py the odds of draft 1.3 and its tables by act); v2's city2.py and v3's city3.py carry two hooks for the diagnostics, which change nothing with the diagnostics off
+- **v4 results:** econ_out/v4/ (results.md and results_summary.json, the tables; odds4_tables.json; smoke.json, determinism.json and odds4_check.json, the build checks)
+- **Not in the repository:** the raw results of the runs, v4's included (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.
