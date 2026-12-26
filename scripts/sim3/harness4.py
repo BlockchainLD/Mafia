@@ -1,5 +1,6 @@
 """The harness for simulation v4 (design §13.1 and §14): the build checks (smoke and det) and the analysis runs, run
-on 24 December 2026 (analyze4.py writes their tables), with three diagnostics that are not the design's rules.
+on 24 December 2026 (analyze4.py writes their tables), with three diagnostics that are not the design's rules, and
+the sinks by rank, run on 26 December 2026 (analyze_rank.py writes their tables).
 
     python3 -I harness4.py smoke                -> econ_out/v4/smoke.json: a quarter with every rule on, the weekly
                                                    jobs that feed morale, unit calls of every module, and v4 with
@@ -7,7 +8,9 @@ on 24 December 2026 (analyze4.py writes their tables), with three diagnostics th
     python3 -I harness4.py det                  -> econ_out/v4/determinism.json: the same seed in two processes with
                                                    different string hashing, and the command replay, to 1936
     python3 -I harness4.py run [config ...]     -> econ_out/v4/<config>.json: the analysis runs (all but the
-                                                   diagnostics when no config is named)
+                                                   diagnostics and the sinks by rank when no config is named)
+    python3 -I harness4.py run17 config ...     -> econ_out/v4/<config>_s17.json: the same over seeds 17 to 32, a
+                                                   second sample
 """
 import os, sys, json, time, copy, traceback, subprocess, multiprocessing as mp
 import os
@@ -45,6 +48,23 @@ DIAGNOSTICS = {                                 # not the design's rules: tests 
     'treasury_pays': ({}, dict(treasury_pays=TREASURY_LINES)),
 }
 CONFIGS.update(DIAGNOSTICS)
+RANK = {                                        # the sinks by rank (run on 26 December 2026): §7.9's kick-up rates,
+    # each rank's purse buying what §7.1 and §10.1 give it, the family's starting cash split the same way
+    'by_rank': ({}, dict(by_rank=dict(capo=0.20, underboss=0.10, start='split'))),
+    'by_rank_fifth': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, start='split'))),   # the Don's take a fifth
+    'rank_check': ({}, dict(by_rank='collapse')),   # a check: through the purse code, it must give v4's results
+    # tests, each changing one thing
+    'by_rank_empty': ({}, dict(by_rank=dict(capo=0.20, underboss=0.10))),                  # the purses start empty
+    'by_rank_fifth_empty': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20))),
+    'fifth_shops': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, only=('shops',)))),   # one kind of purchase
+    'fifth_land': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, only=('land', 'prod')))),   # each
+    'fifth_kit': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, only=('kit', 'soup')))),
+    'fifth_none': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, only=()))),            # or none
+    'fifth_none_loss': ({}, dict(by_rank=dict(capo=0.20, underboss=0.20, only=(), loss='treasury'))),   # v2's loss
+    'by_rank_reserve': ({}, dict(by_rank=dict(capo=0.20, underboss=0.10, start='split', reserve='share'))),   # the
+                                                    # family's reserve as v2's in all, split by share
+}
+CONFIGS.update(RANK)
 
 def make(name, seed, **over):
     from city3 import City3
@@ -79,16 +99,20 @@ def one(args):
                    don=c.don, wings=c.wings, deco=c.deco, antiques={f: len(c.antiques[f]) for f in FAM},
                    grades={f: dict(s=c.mean_grade(f, 's'), c=c.mean_grade(f, 'c'), u=c.mean_grade(f, 'u')) for f in FAM},
                    perception={f: {b: c.perception(f, b) for b in c.perc[f]} for f in FAM})
+    if hasattr(c, 'purse') and c.v4.get('by_rank'):
+        res['rank'] = dict(end={f: dict(C=sum(c.purse[f]['C']), U=sum(c.purse[f]['U']), D=c.f[f].clean + c.f[f].dirty,
+                                    C_clean=c.purse[f]['C'][0], U_clean=c.purse[f]['U'][0]) for f in FAM},
+                           lines=c.p4, year=c.p4_year, low=c.p4_min, crew_share=c._cw)
     return res
 
-def run(names, end=1999.99):
+def run(names, end=1999.99, seeds=SEEDS, suffix=''):
     os.makedirs(OUT, exist_ok=True)
     with mp.Pool(4) as pool:
         for name in names:
             t = time.time()
-            res = pool.map(one, [(name, s, end) for s in SEEDS])
-            json.dump(res, open(os.path.join(OUT, name + '.json'), 'w'))
-            print(name, 'done in', round(time.time() - t), 's', flush=True)
+            res = pool.map(one, [(name, s, end) for s in seeds])
+            json.dump(res, open(os.path.join(OUT, name + suffix + '.json'), 'w'))
+            print(name + suffix, 'done in', round(time.time() - t), 's', flush=True)
 
 # ---------------------------------------------------------------- build checks
 def smoke(weeks=13):
@@ -300,4 +324,5 @@ def det(seeds=(1, 2), end=1936.0):
 if __name__ == '__main__':
     if sys.argv[1] == 'smoke': smoke()
     elif sys.argv[1] == 'det': det()
-    elif sys.argv[1] == 'run': run(sys.argv[2:] or [n for n in CONFIGS if n not in DIAGNOSTICS])
+    elif sys.argv[1] == 'run': run(sys.argv[2:] or [n for n in CONFIGS if n not in DIAGNOSTICS and n not in RANK])
+    elif sys.argv[1] == 'run17': run(sys.argv[2:], seeds=list(range(17, 33)), suffix='_s17')

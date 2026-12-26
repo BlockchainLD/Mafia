@@ -718,8 +718,9 @@ class City2(V1.City):
             dn = dirty_in + costs
             cn = clean_in + min(0.0, dn); dn = max(0.0, dn)
             # demand: the men's clean needs, then the treasury's dirty inflow and a twentieth of its stock
-            men_need = pv['men_clean_need'] * MEN_TAKE * dn
-            tre_want = (1 - MEN_TAKE) * dn + 0.05 * F.dirty
+            mt = self._mt(f); k2 = self._k02(f)          # the men's share and the treasury's (four fifths and 0.2)
+            men_need = pv['men_clean_need'] * mt * dn
+            tre_want = (1 - mt) * dn + 0.05 * F.dirty
             chans = self.launder_channels2(f, F, y, launder_cap[f], r.get('housing: rent', 0.0), audit)
             cheap = [c for c in chans if c[0] != 'money man']
             mm_fee = next((c[2] for c in chans if c[0] == 'money man'), None)
@@ -738,40 +739,41 @@ class City2(V1.City):
             if men_need - done_m > 0 and mm_fee is not None:
                 men_mm = men_need - done_m; fee_men += men_mm * mm_fee
             # the treasury uses what cheap capacity is left
-            wash_cheap, fee_tre = wash(min(tre_want, F.dirty + (1 - MEN_TAKE) * dn))
+            wash_cheap, fee_tre = wash(min(tre_want, F.dirty + (1 - mt) * dn))
             # beyond cheap capacity: the money man, for what the treasury needs clean to build
-            short = max(0.0, self._clean_target(f, F, y) - F.clean - 0.2 * cn - (wash_cheap - fee_tre) - sum(e[0] * e[1] for e in F.mm))
+            short = max(0.0, self._clean_target(f, F, y) - F.clean - k2 * cn - (wash_cheap - fee_tre) - sum(e[0] * e[1] for e in F.mm))
             tre_mm = 0.0
-            if mm_fee is not None and short > 0 and F.dirty + 0.2 * dn - wash_cheap > 0:
-                tre_mm = min(short / (1 - mm_fee), F.dirty + 0.2 * dn - wash_cheap)
+            if mm_fee is not None and short > 0 and F.dirty + k2 * dn - wash_cheap > 0:
+                tre_mm = min(short / (1 - mm_fee), F.dirty + k2 * dn - wash_cheap)
             hoard0 = max(0.0, F.dirty - pv['hoard_weeks'] * max(100.0, sum(F.dirty_in13) / max(1, len(F.dirty_in13))))
             if pv['mm_fix']:
                 if mm_fee is not None and hoard0 > 0:
-                    tre_mm += min(pv['hoard_wash'] * hoard0, max(0.0, F.dirty + 0.2 * dn - wash_cheap - tre_mm))
+                    tre_mm += min(pv['hoard_wash'] * hoard0, max(0.0, F.dirty + k2 * dn - wash_cheap - tre_mm))
                 if tre_mm > 0:
                     fee_tre += tre_mm * mm_fee
                     F.mm.append([80 / 7, tre_mm * (1 - mm_fee) / (80 / 7)])
             elif mm_fee is not None and hoard0 > 0:
-                tre_mm += min(pv['hoard_wash'] * hoard0, max(0.0, F.dirty + 0.2 * dn - wash_cheap - tre_mm))
+                tre_mm += min(pv['hoard_wash'] * hoard0, max(0.0, F.dirty + k2 * dn - wash_cheap - tre_mm))
                 fee_tre += tre_mm * mm_fee
                 F.mm.append([80 / 7, tre_mm * (1 - mm_fee) / (80 / 7)])
             r['laundering: money man'] = men_mm + tre_mm
             r['laundering: cheap capacity'] = sum(c[1] for c in cheap)
-            r['laundering: demand'] = men_need + (1 - MEN_TAKE) * dn
+            r['laundering: demand'] = men_need + (1 - mt) * dn
             r['laundering: fees'] = -(fee_men + fee_tre)
             net = clean_in + dirty_in + costs - fee_men - fee_tre
             r['income: clean'] = clean_in; r['income: dirty'] = dirty_in; r['costs: total'] = costs; r['net'] = net
             # the treasury's fifth, pro rata, then its washing
-            F.dirty += (1 - MEN_TAKE) * dn - wash_cheap - tre_mm
-            F.clean += (1 - MEN_TAKE) * cn + wash_cheap - (fee_tre - tre_mm * (mm_fee or 0))
-            if net < 0: F.clean += MEN_TAKE * net          # the men don't share a loss
+            F.dirty += (1 - mt) * dn - wash_cheap - tre_mm
+            F.clean += (1 - mt) * cn + wash_cheap - (fee_tre - tre_mm * (mm_fee or 0))
+            if net < 0: F.clean += mt * net          # the men don't share a loss
+            self._men_week(f, r, mt, cn, dn, net, fee_men, done_m + men_mm)
             payout = 0.0
             for e in F.mm:
                 payout += e[1]; e[0] -= 1
             F.mm = [e for e in F.mm if e[0] > 0]
             F.clean += payout
             if F.dirty < 0: F.clean += F.dirty; F.dirty = 0.0
-            F.dirty_in13 = (F.dirty_in13 + [(1 - MEN_TAKE) * dn])[-13:]
+            F.dirty_in13 = (F.dirty_in13 + [(1 - mt) * dn])[-13:]
             hoard = max(0.0, F.dirty - pv['hoard_weeks'] * max(100.0, sum(F.dirty_in13) / len(F.dirty_in13)))
             r['dirty hoard'] = hoard
             F.heat_fed = F.heat_fed * 0.985 + 0.00005 * r.get('_narcotics', 0.0) / P + 0.0001 * (men_mm + tre_mm) / P \
@@ -858,6 +860,18 @@ class City2(V1.City):
         return dict(y=y, fam=rec, prices=dict(self.prices), H=dict(self.H), holder=dict(self.holder))
 
     # ====================================================================== rules and helpers (v2)
+    def _mt(self, f):
+        """The men's share of a week's net: v2's four fifths (a hook for v4's purses by rank)."""
+        return MEN_TAKE
+
+    def _k02(self, f):
+        """The treasury's share where v2's laundering writes it as 0.2 (the same hook)."""
+        return 0.2
+
+    def _men_week(self, f, r, mt, cn, dn, net, fee_men, washed):
+        """The men's share of v2's week, for a layer that keeps it (none in v2)."""
+        return None
+
     def _present(self, n):
         h = self.holder[n]; p = {h: 1.0}
         for f in self.hideout[n]:

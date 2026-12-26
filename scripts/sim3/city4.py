@@ -42,7 +42,7 @@ sys.path.insert(0, HERE)
 from city3 import City3, Cmd, OSet, at, odds, act_index, RULES, V3, ACT_START
 from city2 import (NB, FAM, D, interp, pros, yfrac, MEN_TAKE, PRODUCTION, LOCAL, STOREFRONTS, Shop, FAMILY_BUILDINGS,
                    COMPOUND_TIERS, HUBS, LOCAL_RECRUITS_PER_NBHD, RESOURCES, GUARDS, WAGE_GUARD, HIRED_WAGE,
-                   era_bribe_mult, land_index, LAND, BOROUGH_OF, BY_BOROUGH, CAR_OWNERSHIP)
+                   era_bribe_mult, land_index, LAND, BOROUGH_OF, BY_BOROUGH, CAR_OWNERSHIP, act_of, HOUSING, PLOT_OPENS)
 from buildings import COMPOUND_BUILDINGS
 
 RULES13 = json.load(open(os.path.join(HERE, 'data', 'rules_v13.json')))
@@ -84,6 +84,8 @@ V4 = dict(
     pact_kept=False,       # a diagnostic: the AI stays out of a borough it agreed to leave, for the pact's year
     war_rules=None,        # a diagnostic: values laid over rules_v13.json's war values
     treasury_pays=(),      # a diagnostic: cost lines the treasury pays alone, not shared with the men as v2's are
+    by_rank=None,          # None; dict(capo=, underboss=): §7.9's kick-up rates, with each rank's purse buying what
+                           # §7.1 and §10.1 give it; or 'collapse', a check that must give v4's results exactly
 )
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
@@ -138,6 +140,17 @@ class City4(City3):
         self.antiques = {f: [] for f in FAM}; self.act_seen = 0
         self.neg = {}
         self.ai_book = dict(forced=[])                 # the AI's own bookkeeping: not part of the state
+        self.purse = {f: dict(C=[0.0, 0.0], U=[0.0, 0.0]) for f in FAM}   # the capos' and underbosses' (clean, dirty)
+        self.p4 = {f: {} for f in FAM}                 # each purse's inflow, bills and purchases, by line
+        self.p4_year = {f: [] for f in FAM}; self.p4_min = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}
+        self._cw = {f: 0.6 for f in FAM}               # the crews' share of the week's income
+        self._ctx = None                               # the purse a build() is paid from
+        assert not (self.v4['by_rank'] and self.v3['runaway']), 'purses by rank are not written for the runaway passes'
+        if self._rank() and self._rank().get('start') == 'split':      # the starting cash held as the week's net is
+            for f, F in self.f.items():                                  # (a test of the purses' empty start)
+                for X in ('C', 'U'):
+                    w = self._share(f, X); self.purse[f][X] = [w * F.clean, w * F.dirty]
+                w = self._share(f, 'D'); F.clean *= w; F.dirty *= w
         self.w4 = dict(wars=0, raids=0, raids_won=0, peace_paid=0, peace_ceded=0, peace_forced=0, irs_cases=0,
                        irs_joined=0, seized=0, citizens_sold=0, boycott_weeks=0, campaigns=0, bonds=0, bonds_broken=0,
                        upgrades=0, wings=0, unguarded_weeks=0, hungry_weeks=0, choke_weeks=0, delay_weeks=0,
@@ -152,7 +165,9 @@ class City4(City3):
         self._hold0 = dict(self.holder)
         self._hide0 = {n: list(self.hideout[n]) for n in NB}
         self._cut = self._cuts(yfrac(self.week)) if self.v4['routes'] else {f: None for f in FAM}
-        return super().step()
+        row = super().step()
+        if self.v4['by_rank'] and self.week % 52 == 0: self._rank_snapshot()
+        return row
 
     def _rules_12(self, y, P, rec):
         skip = ('laundering: cheap capacity', 'laundering: demand', 'laundering: fees')
@@ -428,7 +443,7 @@ class City4(City3):
         mkt0 = {n: sum(1 for p in self.plots[n] if p['owner'] == f and p.get('market')) for n in NB}
         self._expanding = f if (self.v4['trade_target'] or self.v4['sea']) else None
         try:
-            super()._expand(f, y, P, rec)
+            (self._expand_rank if self.v4['by_rank'] else super()._expand)(f, y, P, rec)
         finally:
             self._expanding = None
         W = self.R13['war']
@@ -446,12 +461,13 @@ class City4(City3):
 
     def invest(self, f, F, y, rec, P=None):
         """v2's building, with a shop bought from a citizen counted as a fair purchase (§5.2)."""
+        base = self._invest_rank if self.v4['by_rank'] else super().invest
         if not self.v4['food'] or self.week % 2 != FAM.index(f) % 2:
-            return super().invest(f, F, y, rec, P)
+            return base(f, F, y, rec, P)
         mine0 = {(n, k) for n in NB for (g, k) in self.shops[n] if g == f}
         ind0 = {n: dict(self.indep[n]) for n in NB}
         sb0 = self.stats['staples_bought']
-        out = super().invest(f, F, y, rec, P)
+        out = base(f, F, y, rec, P)
         for n in NB:
             for (g, k) in self.shops[n]:
                 if g != f or (n, k) in mine0: continue
@@ -762,7 +778,7 @@ class City4(City3):
             if v['food']:
                 unit = self.buy_price(f, 'food') if imp == f else (self.prices['food'] if own else self.buy_price(f, 'food'))
                 cost = food * unit
-                if F.clean + F.dirty >= (1 - MEN_TAKE) * cost:
+                if F.clean + F.dirty >= (1 - self._mt(f)) * cost:
                     self._adj(f, rec, 'costs: food', -cost, 'cost'); self.hungry[f] = False
                 else:
                     self.hungry[f] = True; self.w4['hungry_weeks'] += 1
@@ -1020,10 +1036,11 @@ class City4(City3):
     def _cost_clean(self, f, rec, key, amount):
         """A cost after v2's week, paid in clean cash first (a tax), the treasury's share as for every cost."""
         if amount <= 0: return
-        F = self.f[f]; r = rec[f]; keep = 1.0 if self._treasury_pays(key) else 1 - MEN_TAKE
+        F = self.f[f]; r = rec[f]; keep = 1.0 if self._treasury_pays(key) else 1 - self._mt(f)
         r[key] = r.get(key, 0.0) - amount; r['net'] -= amount; r['costs: total'] -= amount; F.inc13[-1] -= amount
         F.clean -= keep * amount
         if F.clean < 0: F.dirty += F.clean; F.clean = 0.0
+        self._men_adj(f, key, -(1 - keep) * amount, 'clean cost')
         self.m3[f][key] = self.m3[f].get(key, 0.0) - amount
 
     def _taxes(self, y, P, rec):
@@ -1077,10 +1094,19 @@ class City4(City3):
         return ch
 
     def _spend(self, f, rec, key, amount, clean_first):
+        X = self._via(*self.SPEND_BY[key]) if key in self.SPEND_BY else 'D'
         if self.v4['taxes'] and key == 'spend: cars' and amount > 0:      # dirty cash spent where it shows
-            F = self.f[f]
-            self.tax[f]['dvis'] += max(0.0, amount - max(0.0, F.clean)) if clean_first else min(amount, max(0.0, F.dirty))
-        super()._spend(f, rec, key, amount, clean_first)
+            F = self.f[f]; cl, dr = (F.clean, F.dirty) if X == 'D' else self.purse[f][X]
+            self.tax[f]['dvis'] += max(0.0, amount - max(0.0, cl)) if clean_first else min(amount, max(0.0, dr))
+        if X == 'D':
+            super()._spend(f, rec, key, amount, clean_first)
+            if self.v4['by_rank']: self._p4(f, 'D', key, amount)
+            return
+        p = self.purse[f][X]; a, b = (0, 1) if clean_first else (1, 0)
+        take = min(amount, p[a]); p[a] -= take; p[b] -= amount - take
+        rec[f][key] = rec[f].get(key, 0.0) + amount
+        self.m3[f][key] = self.m3[f].get(key, 0.0) + amount
+        self._p4(f, X, key, amount)
 
     # ================================================================== citizens and antiques (§2.4, §5.9)
     def _citizens(self, y, P, rec):
@@ -1139,7 +1165,7 @@ class City4(City3):
             for f in FAM:
                 t = self.tax[f]; r = rec[f]; s = self._snap[f]
                 dn = max(0.0, s['dirty'] + s['costs'])
-                men_need = max(0.0, s['demand'] - (1 - MEN_TAKE) * dn)
+                men_need = max(0.0, s['demand'] - (1 - self._mt(f)) * dn)
                 clean = max(0.0, r.get('income: clean', 0.0))
                 t['decl'] += clean + s['wash'] + r.get('stakes: returns', 0.0)
                 t['vis'] += sum(val for key, val in r.items() if key.startswith(tuple(Tx['visible']))) + MEN_TAKE * clean + men_need
@@ -1172,7 +1198,7 @@ class City4(City3):
         if v['taxes'] and wk % 13 == 0 and wk > 0:
             t = self.tax[f]
             pay_i = 0.0 if f in v['tax_dodge'] else t['due_i']
-            if t['due_p'] + pay_i > 0.5 and F.clean + F.dirty >= (1 - MEN_TAKE) * (t['due_p'] + pay_i):
+            if t['due_p'] + pay_i > 0.5 and F.clean + F.dirty >= (1 - self._mt(f)) * (t['due_p'] + pay_i):
                 self.issue(Cmd(wk, f, 'PAYTAX', (round(t['due_p'], 2), round(pay_i, 2))), y, P, rec)
         if v['food'] and wk % 13 == (9 + i) % 13:
             Fd = R['food']; price = self.prices['food']
@@ -1184,7 +1210,7 @@ class City4(City3):
                            for m in BY_BOROUGH[b] if self.holder[m] == f or f in self.hideout[m]) * era_bribe_mult(y) * P ** 0.8
                 worth = bill * Fd['bribe_discount_at_full'] / 100 * Fd['soup_per_load'] * Fd['fade_half_life_weeks'] / math.log(2)
                 room = Fd['soup_cap_per_season'] - self.soup.get((f, n), 0)
-                if room > 0 and worth >= price and F.clean + F.dirty > 13 * room * price:
+                if room > 0 and worth >= price and self._funds(f, self._via('soup', 'U')) > 13 * room * price:
                     self.issue(Cmd(wk, f, 'SOUP', (n, room)), y, P, rec)
         if v['boycott'] and wk % 13 == (11 + i) % 13 and self.boycotted(f, y):
             B = R['boycott']; unit = B['gift'] * P ** 0.5
@@ -1235,8 +1261,10 @@ class City4(City3):
         if Lk < W['kitchen_level'] and self._level_open(f, Lk, y, compound=True):
             price, mats, fac = self._comp_price('kitchen and mess', Lk + 1)
             if F.clean > 10 * price: return ('comp', 'kitchen and mess', Lk + 1, round(price, 2), fac)
-        budget = max(0.0, F.clean - 12 * max(500.0, -rec[f].get('costs: total', 0.0))) * 0.3
+        cst = 12 * max(500.0, -rec[f].get('costs: total', 0.0))
+        budget = max(0.0, F.clean - cst) * 0.3
         best = None
+        best_s = best_p = None
         for n in NB:
             for (g, k), s in self.shops[n].items():
                 if g != f or s.closed: continue
@@ -1246,6 +1274,8 @@ class City4(City3):
                 fac = Lv['price_factor'][L - 1]; price = fac * self._shop_price(k, n, y)
                 if gain > 0 and price / gain <= Lv['payback_weeks'] and (best is None or gain / price > best[0]):
                     best = (gain / price, ('shop', (n, k), L + 1, round(price, 2), fac))
+                if gain > 0 and price / gain <= Lv['payback_weeks'] and (best_s is None or gain / price > best_s[0]):
+                    best_s = (gain / price, ('shop', (n, k), L + 1, round(price, 2), fac))
         for k, S in PRODUCTION.items():
             res = S['out'][0]
             if not F.prod[k] or res not in RESOURCES or F.idle[k]: continue
@@ -1255,7 +1285,13 @@ class City4(City3):
                 fac = Lv['price_factor'][L - 1]; price = fac * S['price']
                 if gain > 0 and price / gain <= Lv['payback_weeks'] and (best is None or gain / price > best[0]):
                     best = (gain / price, ('prod', (k, j), L + 1, round(price, 2), fac))
-        if best and best[1][3] <= budget: return best[1]
+                if gain > 0 and price / gain <= Lv['payback_weeks'] and (best_p is None or gain / price > best_p[0]):
+                    best_p = (gain / price, ('prod', (k, j), L + 1, round(price, 2), fac))
+        if self._rank():                     # each from its own purse, the better buy first
+            fit = [b for b, X in ((best_s, self._via('shops', 'C')), (best_p, self._via('prod', 'U')))
+                   if b and b[1][3] <= max(0.0, self._clean_of(f, X) - cst * self._scale(f, X)) * 0.3]
+            if fit: return max(fit, key=lambda b: b[0])[1]
+        elif best and best[1][3] <= budget: return best[1]
         L = self.deco[f]
         if F.compound >= Lv['decoration_tier'] and L < 5 and (L == 0 or self._level_open(f, L, y, compound=True)):
             price, mats, fac = self._deco_price(L + 1)
@@ -1327,7 +1363,8 @@ class City4(City3):
                 mats = self._comp_price(key, L)[1]
             else:
                 mats = self._deco_price(L)[1]
-            if self.build(F, mats, price, rec, 'upgrades'):
+            X = {'shop': self._via('shops', 'C'), 'prod': self._via('prod', 'U')}.get(kind, 'D')
+            if self._buy(f, X, mats, price, rec, 'upgrades'):
                 self.w4['upgrades'] += 1
                 if kind == 'shop': self.lvl_shop[(key[0], f, key[1])] = L
                 elif kind == 'prod': self._sync_prod(f, key[0]); self.lvl_prod[f][key[0]][key[1]] = L
@@ -1371,6 +1408,345 @@ class City4(City3):
         else:
             super().apply(c, y, P, rec)
 
+    # ================================================================== purses by rank (§7.1, §7.9, §10.1)
+    # by_rank: each week's net, after the bills, splits by §7.9's kick-up rates. The crews' and fronts' earnings stay
+    # with the capos but for their kick-up; the rest of a neighborhood's earnings with its underboss; the underbosses
+    # kick up their rate of all of it to the Don, whose take is the treasury (F.clean, F.dirty). The bills are shared
+    # by earnings. Each purse buys what §10.1 gives its rank. 'collapse' is a check: every purchase the treasury's,
+    # through the copied code paths, which must give v4's results exactly.
+    CREW_LINES = ('rackets', 'crews', 'drugs', 'shops')          # with liquor: the crews' and fronts' earnings (§7.9)
+    SPEND_BY = {'spend: gear': ('kit', 'C'), 'spend: ammunition': ('kit', 'C'), 'spend: cars': ('kit', 'C'),
+                'spend: soup kitchens': ('soup', 'U')}
+
+    def _rank(self):
+        R = self.v4['by_rank']
+        return R if isinstance(R, dict) else None
+
+    def _mt(self, f):
+        R = self._rank()
+        return MEN_TAKE if R is None else 1 - R['underboss']
+
+    def _k02(self, f):
+        R = self._rank()
+        return 0.2 if R is None else R['underboss']
+
+    def _via(self, cat, X):
+        """A test: by_rank's 'only' names the kinds of purchase the purses make; the rest stay the Don's."""
+        R = self._rank()
+        return X if R is not None and cat in R.get('only', ('shops', 'land', 'prod', 'kit', 'soup')) else 'D'
+
+    def _buyers(self, f):
+        return ('C', 'U', 'D') if self._rank() else ('D',)
+
+    def _share(self, f, X):
+        """A purse's share of the week's net and bills: §7.9's rates on the crews' share of the week's income."""
+        R = self._rank()
+        if R is None: return 0.2
+        c = self._cw[f]; kc, ku = R['capo'], R['underboss']
+        return dict(C=(1 - kc) * c, U=1 - ku - (1 - kc) * c, D=ku)[X]
+
+    def _scale(self, f, X):
+        """v2's cash reserve (12 or 26 weeks of the family's bills, about five times the treasury's fifth of them),
+        kept by each purse in proportion to its share: as many weeks of its own bills as v2's treasury kept of its
+        fifth; or, with reserve='share', the family's whole reserve as v2's, split by share."""
+        R = self._rank()
+        return self._share(f, X) if R is not None and R.get('reserve') == 'share' else self._share(f, X) / 0.2
+
+    def _clean_of(self, f, X):
+        return self.f[f].clean if X == 'D' else self.purse[f][X][0]
+
+    def _funds(self, f, X):
+        F = self.f[f]
+        return F.clean + F.dirty if X == 'D' else self.purse[f][X][0] + self.purse[f][X][1]
+
+    def _shop_buyer(self, f, n):
+        """§10.1: a capo opens storefronts on the family's own ground; in another family's, through a hideout, they
+        are the Don's operation (§10.4)."""
+        return self._via('shops', 'C') if self.holder[n] == f else 'D'
+
+    def _land_buyer(self, f, n):
+        """The underboss builds in his own neighborhood; plots and housing in another family's are the Don's."""
+        return self._via('land', 'U') if self.holder[n] == f else 'D'
+
+    def _club_buyer(self, f):
+        return self._via('shops', 'C')                       # each capo's social club, his crew's headquarters
+
+    def _prod_buyer(self, f):
+        return self._via('prod', 'U')                        # farms, plants, carting and distributors
+
+    def _compound_buyer(self, f):
+        return 'D'
+
+    def _p4(self, f, X, key, amount):
+        d = self.p4[f]; k = X + ': ' + key; d[k] = d.get(k, 0.0) + amount
+
+    def _norm(self, p, clean_first=False):
+        if clean_first:
+            if p[0] < 0: p[1] += p[0]; p[0] = 0.0
+        elif p[1] < 0: p[0] += p[1]; p[1] = 0.0
+
+    def _credit(self, f, X, amount, what):
+        if X == 'D': self.f[f].clean += amount
+        else: self.purse[f][X][0] += amount
+        if self.v4['by_rank']: self._p4(f, X, what, amount)
+
+    def _debit_clean(self, f, X, amount, what):
+        if X == 'D': self.f[f].clean -= amount
+        else: self.purse[f][X][0] -= amount
+        if self.v4['by_rank']: self._p4(f, X, what, amount)
+
+    def _buy(self, f, X, mats, price, rec, what):
+        self._ctx = X
+        try:
+            return self.build(self.f[f], mats, price, rec, what)
+        finally:
+            self._ctx = None
+
+    def build(self, F, mats, price, rec, what):
+        X = self._ctx
+        if X in ('C', 'U'):
+            p = self.purse[F.name][X]
+            if p[0] < price: return False
+            p[0] -= price
+            for q, m in mats.items(): F.build_mats[q] = F.build_mats.get(q, 0) + m
+            rec[F.name]['invest: ' + what] = rec[F.name].get('invest: ' + what, 0) + price
+            self._p4(F.name, X, 'buy: ' + what, price)
+            return True
+        done = super().build(F, mats, price, rec, what)
+        if done and self.v4['by_rank']: self._p4(F.name, 'D', 'buy: ' + what, price)
+        return done
+
+    def _crew_line(self, key):
+        return key == 'liquor' or key.startswith(self.CREW_LINES)
+
+    def _men_week(self, f, r, mt, cn, dn, net, fee_men, washed):
+        """v2's week: the men's share (all but the Don's take) goes to the capos' and underbosses' purses."""
+        R = self._rank()
+        if R is None: return
+        F = self.f[f]
+        if net < 0 and R.get('loss') == 'treasury': return     # a test: v2's rule, the men don't share a loss
+        if net < 0: F.clean -= mt * net                      # v2's treasury took the men's share of a loss; the purses do
+        cr = ot = 0.0
+        for k, v in r.items():
+            if k == 'liquor' or k.startswith(('rackets', 'crews', 'drugs')) or (k.startswith('shops: legal profit') and '(' not in k):
+                cr += v
+            elif (k.startswith(('singletons', 'special', 'production', 'imports', 'housing', 'contracts')) and '(' not in k) \
+                    or k.startswith(('garbage', 'docks: own', 'docks: waterfront')):
+                ot += v
+        cr, ot = max(0.0, cr), max(0.0, ot)
+        if cr + ot > 0: self._cw[f] = cr / (cr + ot)
+        mc = mt * cn + washed - fee_men; md = mt * dn - washed
+        fc = (1 - R['capo']) * self._cw[f] / (1 - R['underboss'])
+        for X, w in (('C', fc), ('U', 1 - fc)):
+            p = self.purse[f][X]; p[0] += w * mc; p[1] += w * md; self._norm(p)
+            self._p4(f, X, 'in: the week', w * (mc + md))
+
+    def _men_adj(self, f, key, d, kind):
+        """A line changed after v2's week: an income goes to its earner's purse, a bill is shared by earnings."""
+        R = self._rank()
+        if R is None or not d: return
+        if kind in ('dirty', 'clean'):
+            fc = (1 - R['capo']) / (1 - R['underboss']) if self._crew_line(key) else 0.0
+            tag = 'in: ' + key.split(':')[0]
+        else:
+            fc = (1 - R['capo']) * self._cw[f] / (1 - R['underboss'])
+            tag = 'bills: ' + key
+        for X, w in (('C', fc), ('U', 1 - fc)):
+            if not w: continue
+            p = self.purse[f][X]
+            if kind in ('clean', 'clean cost'): p[0] += w * d
+            else: p[1] += w * d
+            self._norm(p, clean_first=(kind == 'clean cost'))
+            self._p4(f, X, tag, w * d)
+
+    def _rank_snapshot(self):
+        """Each purse's cash at the end of each year, with the treasury's (the Don's)."""
+        for f in FAM:
+            F = self.f[f]; C, U = self.purse[f]['C'], self.purse[f]['U']
+            self.p4_year[f].append((self.week, C[0] + C[1], U[0] + U[1], F.clean + F.dirty))
+            for X, v in (('C', C[0] + C[1]), ('U', U[0] + U[1]), ('D', F.clean + F.dirty)):
+                if v < self.p4_min[f][X]: self.p4_min[f][X] = v
+
+    def _invest_rank(self, f, F, y, rec, P=None):
+        """v2's invest() (city2.py), each purchase paid from the purse §10.1 gives it."""
+        P = P or pros(y)
+        act = act_of(y)
+        r = rec[f]
+        # shadow prices for the mode choice: a man-unit's worth of coverage, and the laundering fee saved
+        cov = r.get('coverage', 0.8)
+        cov_inc = sum(v for k, v in r.items() if k.startswith(('rackets', 'crews', 'drugs')))
+        cit = sum(self.citizens_n(n, y) for n in NB if self.holder[n] == f)
+        F.lam_men = cov_inc / max(0.05, cov) / max(1.0, cit) if cov < 0.999 else 0.0
+        dem, cap = r.get('laundering: demand', 0.0), r.get('laundering: cheap capacity', 1.0)
+        F.phi = 0.10 if dem > cap else (0.03 if dem > 0.8 * cap else 0.0)
+        if not hasattr(self, '_cov_last'): self._cov_last = {}
+        self._cov_last[f] = cov
+        bud = {X: max(0.0, self._clean_of(f, X) - 12 * max(500.0, -r.get('costs: total', 0)) * self._scale(f, X)) * 0.3
+               for X in self._buyers(f)}
+        for k, S in PRODUCTION.items():
+            res = S['out'][0]
+            if res not in RESOURCES or not F.prod[k]: continue
+            unit = S['upkeep'] * P ** 0.5 / S['out'][1]
+            if not F.idle[k] and self.prices[res] < 0.97 * unit: F.idle[k] = 1
+            elif F.idle[k] and self.prices[res] > 1.05 * unit: F.idle[k] = 0
+            elif F.idle[k]:
+                F.idle[k] += 1
+                if F.idle[k] > 52:
+                    F.prod[k] -= 1; F.idle[k] = 1 if F.prod[k] else 0; self._credit(f, self._prod_buyer(f), 0.25 * S['price'], 'production sold')
+        if all(b < 500 for b in bud.values()): return
+        ok = {X: b >= 500 for X, b in bud.items()}
+        # storefronts every other week: build, buy a seller, or buy a staple that has come up for sale (§7.4)
+        if self.week % 2 == FAM.index(f) % 2:
+            best = None
+            for n in NB:
+                if self.holder[n] != f and f not in self.hideout[n]: continue
+                for k in STOREFRONTS:
+                    S = STOREFRONTS[k]
+                    st = self.staple.get((n, k))
+                    if st == 'seller':
+                        vL, vF, _ = self._mode_values(f, n, k, y, P, staple=True)
+                        price = self._shop_price(k, n, y, staple=True)
+                        mine = self.shops[n].get((f, k))
+                        if mine is not None:          # the staple replaces the family's own shop of its type
+                            oL, oF, _ = self._mode_values(f, n, k, y, P, existing=mine)
+                            gain = max(vL, vF) - max(oL, oF) + 0.8 * (oL if mine.mode == 'L' else oF) * 0
+                            price -= 0.6 * self._shop_price(k, n, y)
+                            sc = gain / max(1.0, price)
+                        else:
+                            sc = max(vL, vF) / price
+                        if best is None or sc > best[0]: best = (sc, n, k, 'L' if vL >= vF else 'F', price, 'staple')
+                    if (f, k) in self.shops[n]: continue
+                    if S.get('licensed') and sum(1 for (g, kk) in self.shops[n] if kk == k) + (1 if st in ('indep', 'seller') else 0) + \
+                            (1 if self.indep[n][k] >= 1 else 0) >= 2:
+                        continue
+                    seller = self.indep[n][k] > STOREFRONTS[k]['indep'] / 3 + 0.2
+                    vL, vF, _ = self._mode_values(f, n, k, y, P)
+                    price = self._shop_price(k, n, y, seller=seller)
+                    sc = max(vL, vF) / price
+                    if best is None or sc > best[0]: best = (sc, n, k, 'L' if vL >= vF else 'F', price, 'seller' if seller else 'build')
+            X = self._shop_buyer(f, best[1]) if best else 'D'
+            if best and best[0] > 0.012 and ok[X] and best[4] <= bud[X]:
+                sc, n, k, mode, price, how = best
+                if self._buy(f, X, {} if how != 'build' else STOREFRONTS[k]['m'], price, rec, 'storefronts'):
+                    s = Shop(k, mode, f, staple=(how == 'staple'))
+                    if how == 'staple':
+                        s.age = self.pv['goodwill_weeks']; self.staple[(n, k)] = f; self.stats['staples_bought'] += 1
+                        if mode == 'F': s.age = 0
+                    elif how == 'seller':
+                        self.indep[n][k] = max(0.0, self.indep[n][k] - 0.2)
+                    self.shops[n][(f, k)] = s
+                    bud[X] -= price
+        X = self._club_buyer(f)
+        if F.clubs < 6 and ok[X] and bud[X] > 2500 and self._buy(f, X, dict(wood=8, cement=5), 2350, rec, 'social clubs'):
+            F.clubs += 1; bud[X] -= 2350
+        X = self._prod_buyer(f)
+        for k, res in (('timber_yard', 'wood'), ('cement_plant', 'cement'), ('steel_mill', 'steel'), ('farm', 'food')):
+            S = PRODUCTION[k]
+            if self.importer.get(res) == f: continue
+            if k == 'timber_yard' and f not in ('Bronx', 'Staten Island', 'Queens'): continue
+            unit = S['upkeep'] * P ** 0.5 / S['out'][1]
+            self.premium_weeks[(f, k)] = self.premium_weeks.get((f, k), 0) + 1 if self.prices[res] > 1.15 * unit else 0
+            weekly = S['out'][1] * (self.prices[res] - unit)
+            if self.premium_weeks[(f, k)] >= 26 and weekly > 0 and S['price'] / weekly < 104 and ok[X] and S['price'] < bud[X] \
+                    and F.prod[k] < 4 and not F.idle[k]:
+                if self._buy(f, X, S['m'], S['price'], rec, 'production'):
+                    F.prod[k] += 1; bud[X] -= S['price']
+        if F.prod['carting'] < (4 if f == 'Staten Island' else 2) and ok[X] and bud[X] > PRODUCTION['carting']['price']:
+            if self._buy(f, X, PRODUCTION['carting']['m'], PRODUCTION['carting']['price'], rec, 'production'):
+                F.prod['carting'] += 1; bud[X] -= PRODUCTION['carting']['price']
+        if y >= D['repeal'] and F.prod['distributor'] < 2 and ok[X] and bud[X] > PRODUCTION['distributor']['price']:
+            if self._buy(f, X, PRODUCTION['distributor']['m'], PRODUCTION['distributor']['price'], rec, 'production'):
+                F.prod['distributor'] += 1; bud[X] -= PRODUCTION['distributor']['price']
+        if y >= D['wte'] and f != 'Staten Island' and self.dump_paid[f] > 2500 and F.prod['wte'] < 2 \
+                and ok[X] and self._clean_of(f, X) > 1.3 * PRODUCTION['wte']['price']:
+            if self._buy(f, X, PRODUCTION['wte']['m'], PRODUCTION['wte']['price'], rec, 'production'):
+                F.prod['wte'] += 1
+        want = {'I': 2, 'II': 2, 'III': 3, 'IV': 4, 'V': 4, 'VI': 5}[act]
+        if F.compound < want:
+            T = COMPOUND_TIERS[['I', 'II', 'III', 'IV', 'V'][F.compound]]
+            cost = T['price'] * 2.5
+            X = self._compound_buyer(f)
+            if ok[X] and cost < self._clean_of(f, X) * 0.5 and self._buy(f, X, {k: q * 2.5 for k, q in T['m'].items()}, cost, rec, 'compound'):
+                F.compound += 1
+
+
+    def _expand_rank(self, f, y, P, rec):
+        """v2's _expand() (city2.py), each purchase paid from the purse §10.1 gives it."""
+        F = self.f[f]; pv = self.pv
+        bud = {X: max(0.0, self._clean_of(f, X) - 26 * max(500.0, -rec[f].get('costs: total', 0)) * self._scale(f, X)) * 0.5
+               for X in self._buyers(f)}
+        if all(b < 2000 for b in bud.values()): return
+        ok = {X: b >= 2000 for X, b in bud.items()}
+        # 1. build or raise housing on plots already held
+        for n in NB:
+            X = self._land_buyer(f, n)
+            for i, p in enumerate(self.plots[n]):
+                if p['owner'] != f: continue
+                a = self.allowed(i, y, n)
+                if not a or self.RANK[a] <= self.RANK[p['bld']]: continue
+                cost = self.bld_price(a, y)
+                gain = self.rent(a, n, y) - (self.rent(p['bld'], n, y) if p['bld'] else 0.0)
+                if gain > 0 and cost / gain < 150 and ok[X] and cost <= bud[X]:
+                    if self._buy(f, X, HOUSING[a]['m'], cost, rec, 'housing'):
+                        p['bld'] = a; bud[X] -= cost
+        # 2. buy plots: buildable ones that pay back, and future ones while the density they will allow is cheap
+        app = self.APPETITE[f] * (0.3 if F.coalition else 1.0)
+        cands = []
+        for n in NB:
+            h = self.holder[n]
+            own = h == f
+            if not own and (app <= 0 or self.rel[f][h] >= 30 or self.blocked(f, n, y)): continue
+            deny = own and (self.pull[n] >= 1.3 or any(p2['owner'] not in (None, f) for p2 in self.plots[n])
+                            or any(g != f for g in self.hideout[n]))
+            for i, p in enumerate(self.plots[n]):
+                if p['owner'] is not None: continue
+                o = PLOT_OPENS[i] if i < len(PLOT_OPENS) else p['opens']
+                if y < o: continue                               # the city hasn't released it yet
+                if not own and not p.get('market') and y < o + pv['holder_first']: continue   # the holder hears first
+                if p.get('market'):                              # a citizen's plot: one door per rival; a falling holder can't outbid
+                    if own:
+                        if not (deny and self.weakness(f) < 1.3): continue
+                    elif any(q['owner'] == f for q in self.plots[n]): continue
+                small = p.get('market') and pv['market_small'] and not (pv['market_full_manhattan'] and BOROUGH_OF[n] == 'Manhattan')
+                price = self.plot_price(n, y) * (0.3 if small else 1.0)
+                a = self.allowed(i, y, n)
+                score = None
+                cost = price + self.bld_price(a, y); gain = self.rent(a, n, y)
+                if gain > 0 and cost / gain <= pv['house_payback']: score = gain / cost
+                if own:
+                    if score is None and deny: score = 0.002      # bought to keep rivals out (§7.4)
+                    if score is None: continue
+                    score *= 2.0
+                else:
+                    if score is None: continue
+                    score *= app * (1.5 if self.f[h].coalition else 1.0) * self.weakness(h)
+                cands.append((score, n, i, price))
+        cands.sort(reverse=True)
+        bought = 0
+        for score, n, i, price in cands[:3]:
+            X = self._land_buyer(f, n)
+            if not ok[X] or price > bud[X] * 0.6: continue
+            self._debit_clean(f, X, price, 'buy: plots'); bud[X] -= price
+            self.plots[n][i]['owner'] = f; self.stats['plots'] += 1; bought += 1
+            rec[f]['invest: plots'] = rec[f].get('invest: plots', 0.0) + price
+            a = self.allowed(i, y, n)
+            if a:
+                cost = self.bld_price(a, y)
+                if cost <= bud[X] and self._buy(f, X, HOUSING[a]['m'], cost, rec, 'housing'):
+                    self.plots[n][i]['bld'] = a; bud[X] -= cost
+        # 3. a hideout where it has housing in a rival's neighborhood (§10.4, steps 2-3)
+        for n in NB:
+            h = self.holder[n]
+            if h == f or f in self.hideout[n] or self.cooldown.get((f, n), 0) > self.week or self.blocked(f, n, y): continue
+            if not any(p['owner'] == f and p['bld'] for p in self.plots[n]): continue
+            cost = FAMILY_BUILDINGS['hideout']['price'] * P ** 0.8
+            X = 'D'                                  # a hideout in another family's ground: the Don's operation (§10.4)
+            if ok[X] and cost < bud[X] and self.rng.random() < min(0.9, app * 0.5 * self.weakness(h)):
+                if self._buy(f, X, FAMILY_BUILDINGS['hideout']['m'], cost, rec, 'hideouts'):
+                    self.hideout[n].add(f); bud[X] -= cost
+                    self.log.append((round(y, 2), f, 'opens a hideout in ' + n))
+
+
     # ================================================================== the state hash
     def state_hash(self):
         h = hashlib.sha256(super().state_hash().encode())
@@ -1388,4 +1764,5 @@ class City4(City3):
                        sorted(self.lvl_shop.items()), sorted(self.soup.items()), self.elect_i, sorted(self.gave.items()),
                        self.pol and sorted(self.pol.items()), sorted(self.ac.items()), sorted(self.neg.items()),
                        self.don_i, self.act_seen)).encode())
+        if self._rank(): h.update(repr(sorted((f, p['C'], p['U']) for f, p in self.purse.items())).encode())
         return h.hexdigest()[:16]
