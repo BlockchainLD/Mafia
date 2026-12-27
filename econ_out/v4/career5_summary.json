@@ -1,0 +1,230 @@
+{
+ "automated": {
+  "arrests": 3.0,
+  "associate_jobs_month": 1.5897435897435896,
+  "associate_played": 0.0,
+  "associate_weekly": 9.95884038452792,
+  "associate_weekly_q": [
+   8.661644092065522,
+   11.062369080685107
+  ],
+  "attention": 0.0,
+  "auto_share_time": 1.0,
+  "capo": 1938.080759857131,
+  "capo_h": 18.059800652270955,
+  "capo_q": [
+   1937.5288676871028,
+   1938.7132358698157
+  ],
+  "capo_share": 1.0,
+  "contracts": 25.0,
+  "grade": 2.0,
+  "made_share": 1.0,
+  "orders": 37.0,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": 1934.7711192554975,
+  "soldier_h": 11.268094627090704,
+  "soldier_jobs_month": 1.0588235294117647,
+  "soldier_played": 0.0,
+  "soldier_q": [
+   1934.3782063380875,
+   1935.29574676471
+  ],
+  "soldier_weekly": 38.43703600978722,
+  "soldier_weekly_q": [
+   35.55059329005867,
+   41.152065028688774
+  ]
+ },
+ "best": {
+  "arrests": 3.0,
+  "associate_jobs_month": 3.4104278074866308,
+  "associate_played": 1.0,
+  "associate_weekly": 19.408484981745822,
+  "associate_weekly_q": [
+   16.442867401105282,
+   21.90645166494579
+  ],
+  "attention": 0.0,
+  "auto_share_time": 0.0,
+  "capo": 1935.0997497972432,
+  "capo_h": 10.046918767507005,
+  "capo_q": [
+   1934.8410620100137,
+   1935.448059634524
+  ],
+  "capo_share": 1.0,
+  "contracts": 37.0,
+  "grade": 3.0,
+  "made_share": 1.0,
+  "orders": 39.0,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": 1932.8969624810868,
+  "soldier_h": 5.565546218487398,
+  "soldier_jobs_month": 1.5862068965517242,
+  "soldier_played": 1.0,
+  "soldier_q": [
+   1932.6954750688742,
+   1933.1469949786854
+  ],
+  "soldier_weekly": 66.90890170234971,
+  "soldier_weekly_q": [
+   61.745721488424955,
+   71.161826783115
+  ]
+ },
+ "best_rep": {
+  "arrests": 2.0,
+  "associate_jobs_month": 3.272727272727273,
+  "associate_played": 1.0,
+  "associate_weekly": 17.98071595348756,
+  "associate_weekly_q": [
+   14.068722345132743,
+   20.97665115248227
+  ],
+  "attention": 0.0,
+  "auto_share_time": 0.0,
+  "capo": 1934.5705485479557,
+  "capo_h": 8.478291316526615,
+  "capo_q": [
+   1934.3765154521716,
+   1934.8839841480683
+  ],
+  "capo_share": 1.0,
+  "contracts": 36.0,
+  "grade": 3.0,
+  "made_share": 1.0,
+  "orders": 32.0,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": 1932.4069930230787,
+  "soldier_h": 4.077801120448179,
+  "soldier_jobs_month": 1.5925925925925926,
+  "soldier_played": 1.0,
+  "soldier_q": [
+   1932.2322123099723,
+   1932.6238860225778
+  ],
+  "soldier_weekly": 64.95691048543392,
+  "soldier_weekly_q": [
+   59.55024566252112,
+   70.07777777777778
+  ]
+ },
+ "climber": {
+  "arrests": 3.0,
+  "associate_jobs_month": 3.4285714285714284,
+  "associate_played": 1.0,
+  "associate_weekly": 19.386757671984647,
+  "associate_weekly_q": [
+   16.146105584334034,
+   21.777981683445184
+  ],
+  "attention": 0.0,
+  "auto_share_time": 0.0,
+  "capo": 1935.0659845046778,
+  "capo_h": 9.939075630252105,
+  "capo_q": [
+   1934.8340724380034,
+   1935.4261752339467
+  ],
+  "capo_share": 1.0,
+  "contracts": 38.0,
+  "grade": 3.0,
+  "made_share": 1.0,
+  "orders": 39.0,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": 1932.8707113235396,
+  "soldier_h": 5.495448179271712,
+  "soldier_jobs_month": 1.6035714285714286,
+  "soldier_played": 1.0,
+  "soldier_q": [
+   1932.6815603448736,
+   1933.1359607497984
+  ],
+  "soldier_weekly": 64.38100184342737,
+  "soldier_weekly_q": [
+   59.815174491067744,
+   69.04586956521739
+  ]
+ },
+ "earner": {
+  "arrests": 6.0,
+  "associate_jobs_month": 3.1584158415841586,
+  "associate_played": 1.0,
+  "associate_weekly": 44.76648047729716,
+  "associate_weekly_q": [
+   42.88474930362094,
+   46.42464587042317
+  ],
+  "attention": 0.0,
+  "auto_share_time": 0.0,
+  "capo": null,
+  "capo_h": null,
+  "capo_q": [
+   null,
+   null
+  ],
+  "capo_share": 0.0,
+  "contracts": null,
+  "grade": null,
+  "made_share": 0.0,
+  "orders": null,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": null,
+  "soldier_h": null,
+  "soldier_jobs_month": 0.0,
+  "soldier_played": 0.0,
+  "soldier_q": [
+   null,
+   null
+  ],
+  "soldier_weekly": null,
+  "soldier_weekly_q": [
+   null,
+   null
+  ]
+ },
+ "typical": {
+  "arrests": 3.0,
+  "associate_jobs_month": 2.206896551724138,
+  "associate_played": 0.711864406779661,
+  "associate_weekly": 13.994813100313678,
+  "associate_weekly_q": [
+   12.206201768724355,
+   15.68943379722568
+  ],
+  "attention": 0.0,
+  "auto_share_time": 0.4097429644135828,
+  "capo": 1936.3942212901743,
+  "capo_h": 13.769054744424013,
+  "capo_q": [
+   1935.981943829043,
+   1936.8769544450722
+  ],
+  "capo_share": 1.0,
+  "contracts": 26.0,
+  "grade": 2.0,
+  "made_share": 1.0,
+  "orders": 38.0,
+  "prologue_h": 1.9047619047619058,
+  "repeats": 0.0,
+  "soldier": 1933.9178149754737,
+  "soldier_h": 8.682194048722316,
+  "soldier_jobs_month": 1.2666666666666666,
+  "soldier_played": 0.7,
+  "soldier_q": [
+   1933.5912529100585,
+   1934.2951233344138
+  ],
+  "soldier_weekly": 50.16681653478953,
+  "soldier_weekly_q": [
+   45.975015138158085,
+   54.820309937325355
+  ]
+ }
+}

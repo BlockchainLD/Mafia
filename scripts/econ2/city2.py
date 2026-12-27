@@ -121,6 +121,8 @@ class Fam:
         self.dirty_in13 = []
 
 class City2(V1.City):
+    SPH = 0     # the 13-week cycle's phase: 0 starts it on 6 July 1931; city4's New York seasons set 5 (1 September)
+
     def __init__(self, seed=1, imports=None, coalition=True, expansion=None, pv=None, force=None):
         self.pv = dict(PV2); self.pv.update(pv or {})
         if expansion is not None: self.pv['expansion'] = expansion
@@ -209,6 +211,13 @@ class City2(V1.City):
 
     def citizens_n(self, n, y):
         return self.citizens(BOROUGH_OF[n], y)
+
+    # hooks for city4's rules for jobs (§6.1, §8.1): the share of a job's volume the men have time for, the share of its
+    # take that reaches the family, its heat's repeat factor, and a note of what was done; here they change nothing
+    def _jk(self, f, j): return 1.0
+    def _jtake(self, j): return 1.0
+    def _jheat(self, f, j): return 1.0
+    def _jnote(self, f, n, j, vol0, vol, v): pass
 
     def eff_n(self, f, n):
         return 1.0 if BOROUGH_OF[n] == f else AWAY_EFFICIENCY
@@ -309,7 +318,7 @@ class City2(V1.City):
                     self.plots[n].append(dict(owner=None, bld=None, opens=y, market=y + self.pv['land_offer_weeks'] / 52))
                     self.stats['market_plots'] = self.stats.get('market_plots', 0) + 1
                 self.plots[n] = [p for p in self.plots[n] if not (p.get('market') and p['owner'] is None and y > p['market'])]
-        if self.week % 13 == 0:
+        if (self.week + self.SPH) % 13 == 0:
             self._nb_counts()
             for n in NB:
                 for key in [key for key, s in self.shops[n].items() if s.idle >= self.pv['idle_sell']]:
@@ -462,15 +471,17 @@ class City2(V1.City):
             present = self._present(n); tw = sum(present.values())
             for f, wt in present.items():
                 tot = slope = heat = 0.0
-                vol_car = opps['car_theft_family'] * t * wt / tw * cover[f] * self.eff_n(f, n)
+                vol_car = opps['car_theft_family'] * t * wt / tw * cover[f] * self.eff_n(f, n) * self._jk(f, 'car_theft_family')
                 for j, o in opps.items():
                     v = self.ev_at(j, H)
                     if j == 'car_theft_family' and not chop[f]: v *= 0.5
                     if v <= 0: continue
-                    vol = o * t * wt / tw * cover[f] * self.eff_n(f, n)
-                    tot += vol * v
+                    vol0 = o * t * wt / tw * cover[f] * self.eff_n(f, n)
+                    vol = vol0 * self._jk(f, j)
+                    tot += vol * v * self._jtake(j)
                     slope += vol * max(0.0, self.ev_at(j, H) - self.ev_at(j, H + 5)) / 5 * (0.5 if j == 'car_theft_family' and not chop[f] else 1.0)
-                    heat += vol * JOBS.BYID[j]['heat']
+                    heat += vol * JOBS.BYID[j]['heat'] * self._jheat(f, j)
+                    self._jnote(f, n, j, vol0, vol, v)
                 inc = tot * P ** 0.6
                 add(f, 'crews: jobs', inc); add(f, '_n:' + n, inc); add(f, '_dock_trade', 0.3 * inc)
                 add(f, '_car_half', vol_car * max(0.0, self.ev_at('car_theft_family', H)) * 0.5 * P ** 0.6)
@@ -824,7 +835,7 @@ class City2(V1.City):
         self.recruit(y, rec)
         for f, F in self.f.items():
             self.invest(f, F, y, rec, P)
-        q = self.week % 13
+        q = (self.week + self.SPH) % 13
         for i, f in enumerate(FAM):
             if q == 2 * i + 1:
                 self._review_modes(f, y, P, rec)

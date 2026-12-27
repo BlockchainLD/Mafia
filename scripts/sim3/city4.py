@@ -50,6 +50,33 @@ TRAITS = ('Greedy', 'Ambitious', 'Smart', 'Steady')
 TIER = ('I', 'II', 'III', 'IV', 'V')
 assert all(abs(RULES13['levels']['compound'][k]['share'] - COMPOUND_BUILDINGS[k]) < 1e-9 for k in RULES13['levels']['compound'])
 
+JOBS13 = dict(             # the rules for jobs, the design's values (27 December 2026)
+    repeat='to5',          # scores' repeat rule (§8.1), counted per doer and kind each month: 'to5', the AI goes on to
+                           # the fifth of a kind, as you can, and draws attention; 'stop3', a test, it stops at the
+                           # third; None, no rule
+    skim=dict(cash=0.039, goods=0.017, spent=0.5, goods_heat=0.10),   # the men's skim (§5.5), with the traits' mix:
+                           # most men 3% of cash and 1% of goods, a Greedy man 10% and 5%, a Steady man none; half of
+                           # the skimmed cash is spent where the IRS can see it, and skimmed goods add a tenth to the
+                           # job's heat
+    stipend=5.0,           # a made soldier's weekly stipend off standing duty, 1931 dollars (§7.9)
+    pair=True,             # every soldier assignment takes a pair at least: a one-man contract gets a lookout (§5.4)
+    time_cap=False,        # a test: the crews' jobs fit the men's time, run automated, the best value a day first
+    ny_seasons=True,       # the 13-week cycle starts on 1 September, 1 December, 1 March and 1 June (§4.1)
+    irs_own=True,          # the IRS opens its own case on tax heat alone (§8.4)
+    peace_tally=None,      # a test: a side sues once the war has cost it this many seasons of its pre-war net (§9.4)
+)
+SCORES13 = {'car_theft_family': 'local', 'jewelry_heist': 'local', 'safecracking': 'local', 'payroll_robbery': 'city',
+            'truck_hijack': 'city', 'truck_hijack_g': 'city', 'truck_hijack_e': 'city'}    # the scores, by attention
+SKIM_KIND = dict(car_theft_family='goods', truck_hijack='goods', truck_hijack_g='goods', truck_hijack_e='goods',
+                 jewelry_heist='goods', forge_stamps='goods', collections='cash', big_collections='cash',
+                 racketeering='cash', safecracking='cash', payroll_robbery='cash', card_game='cash', bookmaking='cash',
+                 ration_stamps='cash')
+REPEAT_T = (0.0, 1.0, 2.5, 4.5, 6.5, 8.5)    # the heat of k scores of a kind in a month, in single jobs' heat (§8.1)
+def repeat_total(k):
+    k = min(5.0, max(0.0, k)); i = min(4, int(k))
+    return REPEAT_T[i] + (REPEAT_T[i + 1] - REPEAT_T[i]) * (k - i)
+ATTENTION13 = dict(local=5.0, city=3.0, federal=2.0)    # heat a month at the level a pattern of scores draws (§8.1)
+
 def p_case(h):
     """v2's federal case curve: the weekly odds of a case at federal heat h."""
     T = RULES13['taxes']
@@ -90,6 +117,8 @@ V4 = dict(
                            # and underboss's share of his week's take, after his kick-up, spent keeping up what he runs;
                            # with stakes=dict(...): Lansky's stakes by rank (§3.12), the Don taking the family's seat and
                            # posting its crew, his capos and underbosses buying its parts with their own money
+    jobs=None,             # None, or the rules for jobs (§5.6, §6.1, §7.9, §8.1, §8.4): JOBS13 below, or a dict laid
+                           # over it
 )
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
@@ -101,6 +130,10 @@ class City4(City3):
     def __init__(self, seed=1, pv=None, v3=None, v4=None, replay=None, **kw):
         self.R13 = RULES13
         self.v4 = dict(V4); self.v4.update(v4 or {})
+        if self.v4['jobs'] is not None:
+            self.v4['jobs'] = dict(JOBS13, **(self.v4['jobs'] if isinstance(self.v4['jobs'], dict) else {}))
+            if self.v4['jobs']['ny_seasons']: self.SPH = 5
+        self.j4 = dict(lam={}, keep={}, note={}, skim={}, stip={})   # the rules for jobs' weekly state
         if self.v4['war_rules']:
             self.R13 = copy.deepcopy(RULES13); self.R13['war'].update(self.v4['war_rules'])
         self.wars = []
@@ -161,6 +194,11 @@ class City4(City3):
                 for X in ('C', 'U'):
                     w = self._share(f, X); self.purse[f][X] = [w * F.clean, w * F.dirty]
                 w = self._share(f, 'D'); F.clean *= w; F.dirty *= w
+        self.w4j = dict(attention=dict(local=0.0, city=0.0, federal=0.0), skim_cash=0.0, skim_goods=0.0,
+                        stipends=0.0, cut_orders=0.0, cut_contracts=0.0, orders=0.0, contracts=0.0, irs_own=0,
+                        repeat_heat=0.0, score_heat=0.0, tally_suits=0,
+                        acts=[dict(orders=0.0, contracts=0.0, cut_orders=0.0, cut_contracts=0.0, skim=0.0, stipends=0.0,
+                                   lam_car=0.0, lam_truck=0.0, weeks=0) for _ in range(6)])
         self.w4 = dict(wars=0, raids=0, raids_won=0, peace_paid=0, peace_ceded=0, peace_forced=0, irs_cases=0,
                        irs_joined=0, seized=0, citizens_sold=0, boycott_weeks=0, campaigns=0, bonds=0, bonds_broken=0,
                        upgrades=0, wings=0, unguarded_weeks=0, hungry_weeks=0, choke_weeks=0, delay_weeks=0,
@@ -195,6 +233,7 @@ class City4(City3):
         v = self.v4
         self._posts(y)
         self._wages(y, P, rec)
+        self._jobs_week(y, P, rec)
         if v['grades']: self._grades(y, P, rec)
         if v['slots']: self._unguarded(rec)
         if v['war']: self._war_week(y, P, rec)
@@ -205,7 +244,7 @@ class City4(City3):
         if v['campaigns']: self._politics(y, rec)
         if v['ac']: self._ac_week(y, rec)
         if v['taxes']: self._taxes(y, P, rec)
-        if v['citizens_sell'] and self.week % 13 == 0: self._citizens(y, P, rec)
+        if v['citizens_sell'] and (self.week + self.SPH) % 13 == 0: self._citizens(y, P, rec)
         if v['antiques']: self._antiques(y)
         if v['respect13']: self._respect(y, rec)
         for f in FAM:
@@ -284,6 +323,137 @@ class City4(City3):
             if extra: self._adj(f, rec, 'costs: guards', -extra * WAGE_GUARD * P ** 0.8, 'cost')
             posted = sum(self.crew_out[f].values())
             if posted: self._adj(f, rec, 'costs: posted crews', -posted * WAGE_GUARD * P ** 0.8, 'cost')
+            J4 = self.v4['jobs']
+            if J4 and J4['stipend']:            # every made soldier off standing duty draws the weekly stipend
+                n = max(0.0, F.soldiers - (GUARDS + extra) - posted)
+                st = n * J4['stipend'] * P ** 0.8; self.j4['stip'][f] = st; self.w4j['stipends'] += st / P
+                if st: self._adj(f, rec, 'costs: stipends', -st, 'cost')
+
+    # ================================================================== the rules for jobs (§5.6, §6.1, §8.1)
+    def _ev_table(self):
+        """A one-man contract gets a lookout under the pair rule: +5 to the odds, and both men paid and at risk."""
+        tab = super()._ev_table()
+        J4 = self.v4['jobs']
+        if J4 and J4['pair']:
+            import jobs as JOBS
+            for j in tab:
+                J = JOBS.BYID[j]
+                if J['kind'] != 'contract' or len(J['slots']) != 1: continue
+                skill, exp = JOBS.TYPICAL[min(J['tier'], 5)]; row = []
+                for h in range(0, 101, 5):
+                    pw = JOBS.power_of([(J['slots'][0], skill, 1.0, 1.0, 0.0)], J['slots'], [exp],
+                                       intel=8 if J['target'] else 0, plan=5 if J['target'] else 0,
+                                       heat_pen=max(0, (h - 30) / 4)) + 5
+                    ps = JOBS.success(pw, J['base']); fl = JOBS.split_failure(1 - ps, J['violence'], h)
+                    loss = 2 * (fl['arrest'] * JOBS.arrest_cost(J) + fl['injury'] * JOBS.COST['injury'] +
+                                fl['death'] * JOBS.COST['death'])
+                    row.append(ps * J['value'] - 2 * J['pay'] - loss)
+                tab[j] = row
+        return tab
+
+    def _jk(self, f, j):
+        return self.j4['keep'].get((f, j), 1.0) if self.v4['jobs'] else 1.0
+
+    def _jtake(self, j):
+        J4 = self.v4['jobs']
+        if not (J4 and J4['skim']): return 1.0
+        return 1.0 - J4['skim'][SKIM_KIND.get(j, 'cash')]
+
+    def _jrep(self, f, j):
+        """A score's heat factor from its doers' count of the kind last month (§8.1), the work spread evenly."""
+        J4 = self.v4['jobs']
+        if not (J4 and J4['repeat'] and j in SCORES13): return 1.0
+        k = min(self.j4['lam'].get((f, j), 0.0), 3.0 if J4['repeat'] == 'stop3' else 5.0)
+        return repeat_total(k) / k if k > 1.0 else 1.0
+
+    def _jheat(self, f, j):
+        J4 = self.v4['jobs']
+        if not J4: return 1.0
+        m = self._jrep(f, j)
+        if J4['skim'] and SKIM_KIND.get(j) == 'goods': m *= 1.0 + J4['skim']['goods_heat']
+        return m
+
+    def _jnote(self, f, n, j, vol0, vol, v):
+        J4 = self.v4['jobs']
+        if not J4: return
+        N = self.j4['note']; N[(f, j)] = N.get((f, j), 0.0) + vol0
+        if J4['repeat'] and j in SCORES13 and vol > 0:
+            self.j4.setdefault('where', {}).setdefault((f, j), set()).add(n)
+            import jobs as JOBS
+            h = vol * JOBS.BYID[j]['heat']
+            self.w4j['score_heat'] += h; self.w4j['repeat_heat'] += h * (self._jrep(f, j) - 1.0)
+        if J4['skim']:
+            kind = SKIM_KIND.get(j, 'cash'); amt = vol * v * J4['skim'][kind]
+            self.j4['skim'][(f, kind)] = self.j4['skim'].get((f, kind), 0.0) + amt
+
+    def _pairs(self, f):
+        F = self.f[f]
+        free = F.soldiers + F.hired - (GUARDS + self.extra_guards(f)) - sum(self.crew_out[f].values())
+        return max(1.0, free / 2.0)
+
+    def _jobs_week(self, y, P, rec):
+        """After the week's crews: the skim's heat, the repeat counts for next week, attention, and the time cap."""
+        J4 = self.v4['jobs']
+        if not J4: return
+        import jobs as JOBS
+        if not hasattr(self, '_jdays'):              # each crew job's automated length in game days, at standing heat 30
+            self._jdays = {}
+            for j in self.ev_table:
+                J = JOBS.BYID[j]; ps = JOBS.typical_odds(J, 'typical', J['target'], False, heat=30)[0]
+                self._jdays[j] = JOBS.PLAY_MIN[j] * JOBS.auto_factor(ps) * JOBS.PACE_DAYS
+        # the skim: the men's cash, half of it spent where the IRS can see it; goods' heat is in _jheat
+        if J4['skim']:
+            for f in FAM:
+                c = self.j4['skim'].pop((f, 'cash'), 0.0) * P ** 0.6; g = self.j4['skim'].pop((f, 'goods'), 0.0) * P ** 0.6
+                self.w4j['skim_cash'] += c / P; self.w4j['skim_goods'] += g / P
+                self.j4.setdefault('_last_skim', {})[(f, 'all')] = (c + g) / P
+                if self.v4['taxes'] and c: self.tax[f]['dvis'] += J4['skim']['spent'] * c
+        note = self.j4['note']; self.j4['note'] = {}
+        where = self.j4.pop('where', {})
+        keep = {}
+        Ac = self.w4j['acts'][act_index(y)]; Ac['weeks'] += 1
+        Ac['skim'] += sum(v for (g, kind), v in self.j4.get('_last_skim', {}).items())
+        Ac['stipends'] += sum(self.j4['stip'].values()) / P
+        for f in FAM:
+            F = self.f[f]; A = max(1.0, F.associates); Pp = self._pairs(f)
+            for j in self.ev_table:
+                V = note.get((f, j), 0.0)
+                if V <= 0: continue
+                order = JOBS.BYID[j]['kind'] == 'order'
+                if order: self.w4j['orders'] += V; Ac['orders'] += V
+                else: self.w4j['contracts'] += V; Ac['contracts'] += V
+                if J4['repeat'] and j in SCORES13:      # each doer's count of this kind in a month, the work spread evenly
+                    lam = 4.33 * V / (A if order else Pp)
+                    self.j4['lam'][(f, j)] = lam
+                    if j == 'car_theft_family': Ac['lam_car'] += lam / 5
+                    if j == 'truck_hijack': Ac['lam_truck'] += lam / 5
+                    cap = 3.0 if J4['repeat'] == 'stop3' else 5.0
+                    if lam > cap: keep[(f, j)] = cap / lam
+                    if J4['repeat'] == 'to5' and lam > 3.0:     # a pattern in each neighborhood it worked: attention
+                        for n in where.get((f, j), ()):
+                            lvl = SCORES13[j]
+                            if lvl == 'local' and self.H[n] >= 50: lvl = 'city'
+                            if lvl == 'city' and F.heat_city >= 40: lvl = 'federal'
+                            a = ATTENTION13[lvl] / 4.33 * min(1.0, (lam - 3.0) / 2.0)
+                            if lvl == 'local': self.H[n] = min(100.0, self.H[n] + a)
+                            elif lvl == 'city': F.heat_city += a
+                            else: F.heat_fed += a
+                            self.w4j['attention'][lvl] += a
+            if J4['time_cap']:                     # the men's time: orders on the associates, contracts on the pairs
+                for order in (True, False):
+                    cap = 7.0 * (A if order else Pp)
+                    jobs_ = [j for j in self.ev_table if (JOBS.BYID[j]['kind'] == 'order') == order and note.get((f, j), 0) > 0]
+                    unit = {j: (1.0 if order else max(1.0, len(JOBS.BYID[j]['slots']) / 2.0)) * self._jdays[j] for j in jobs_}
+                    jobs_.sort(key=lambda j: (-self.ev_at(j, 30) / unit[j], j))
+                    for j in jobs_:
+                        V = note[(f, j)] * keep.get((f, j), 1.0); need = V * unit[j]
+                        k = min(1.0, cap / need) if need > 0 else 1.0
+                        cap = max(0.0, cap - need * k)
+                        if k < 1.0:
+                            keep[(f, j)] = keep.get((f, j), 1.0) * k
+                            self.w4j['cut_orders' if order else 'cut_contracts'] += V * (1 - k)
+                            Ac['cut_orders' if order else 'cut_contracts'] += V * (1 - k)
+        self.j4['keep'] = keep
 
     def _unguarded(self, rec):
         pay = self.R13['slots']['unguarded_pay']
@@ -398,6 +568,7 @@ class City4(City3):
             if self.v4['grade_pay']:
                 ms, mh = self.mean_grade(f, 's'), self.mean_grade(f, 'h')
                 wages = ((GUARDS + self.extra_guards(f)) + sum(self.crew_out[f].values())) * WAGE_GUARD * P ** 0.8
+                wages += self.j4['stip'].get(f, 0.0)
                 crew_pay = G['pay_share'] * max(0.0, r.get('crews: jobs', 0.0))
                 hired = F.hired * interp(HIRED_WAGE, y) * P ** 0.8
                 prem = G['pay_step'] * ((ms - 1) * (wages + crew_pay) + (mh - 1) * hired)
@@ -426,7 +597,7 @@ class City4(City3):
             fr['s'] *= 1 - 1 / max(1.0, weeks)
             fr['c'] *= 1 - 1 / Rs['capo_weeks_under_line']
             fr['u'] *= 1 - 1 / Rs['underboss_weeks_under_line']
-        if self.week % 13 == 0 and self.week > 0:
+        if (self.week + self.SPH) % 13 == 0 and self.week > 0:
             avg = {f: sum(F.inc13) / max(1, len(F.inc13)) for f, F in self.f.items()}
             for f in FAM:
                 d = A['out_earn'] * sum(1 for g in FAM if g != f and avg[f] > avg[g])
@@ -697,6 +868,10 @@ class City4(City3):
         W = self.R13['war']; o = w['d'] if s == w['a'] else w['a']
         lost = self._taken(w, o, s)[0]
         avg = sum(self.f[s].inc13) / max(1, len(self.f[s].inc13))
+        J4 = self.v4['jobs']
+        if J4 and J4['peace_tally'] and w['cost'][s] >= J4['peace_tally'] * 13 * max(500.0, w['base'][s]['inc']):
+            self.w4j['tally_suits'] += 1
+            return True
         return (len(lost) >= W['sue_nbhd'] or (len(lost) >= 1 and self._key_point(s) in lost) or
                 avg < W['sue_earnings'] * w['base'][s]['inc'] or
                 self.last_power.get(s, 0.2) < W['sue_power'] * w['base'][s]['share'])
@@ -820,7 +995,7 @@ class City4(City3):
                 self.trade[f][g] += ((spend[f][g] / tot if tot > 0 else 0.0) - self.trade[f][g]) / 13
         if v['food']:
             fg = 0.5 ** (1 / Fd['fade_half_life_weeks']); fh = 0.5 ** (1 / Fd['harm_half_life_weeks'])
-            season = self.week % 13 == 0
+            season = (self.week + self.SPH) % 13 == 0
             for f in FAM:
                 for b, pc in self.perc[f].items():
                     active = b == f or self._active(f, b)
@@ -944,7 +1119,7 @@ class City4(City3):
                 if res in RESOURCES and not F.idle[k]:
                     e += Lv['output_per_level'] * sum(L - 1 for L in lv) * S['out'][1] * self.prices[res]
             if e: self._adj(f, rec, 'production: levels', e, 'clean')
-        if self.week % 13 == 0:
+        if (self.week + self.SPH) % 13 == 0:
             self.lvl_shop = {key: L for key, L in self.lvl_shop.items() if (key[1], key[2]) in self.shops[key[0]]}
 
     # ================================================================== politics (§8.6)
@@ -959,7 +1134,7 @@ class City4(City3):
                     self.bond[f] = dict(gift=self.gave[(f, self.elect_i)], denied=False, wants=0.0)
                     self.w4['bonds'] += 1
             self.elect_i += 1
-        if self.pol is None or self.week % 13 != 0: return self._favors(rec)
+        if self.pol is None or (self.week + self.SPH) % 13 != 0: return self._favors(rec)
         served = [f for f in FAM if self.bond[f]]
         if not served:
             self.pol = None; return self._favors(rec)
@@ -1068,7 +1243,7 @@ class City4(City3):
 
     def _taxes(self, y, P, rec):
         Tx = self.R13['taxes']
-        season = self.week % 13 == 0 and self.week > 0
+        season = (self.week + self.SPH) % 13 == 0 and self.week > 0
         for f, F in self.f.items():
             t = self.tax[f]; s = self._snap[f]
             t['heat'] *= 1 - Tx['decay']
@@ -1089,16 +1264,23 @@ class City4(City3):
                 t['due_p'] += Tx['property'] / 4 * self._property_value(f, y, P)
                 t['decl'] = t['vis'] = t['dvis'] = 0.0
             if t['frozen'] > 0: t['frozen'] -= 1
+            own = bool(self.v4['jobs'] and self.v4['jobs']['irs_own'])
+            if own and t['heat'] >= Tx['irs_join_at'] and self.rs['irs'].random() < p_case(t['heat']):
+                self._irs(f, y, P, rec, t['heat'], force='own')     # a case of the tax heat alone
             if rec[f].get('federal case'):
-                self._irs(f, y, P, rec, s['fed'] / 0.7)
+                self._irs(f, y, P, rec, s['fed'] / 0.7, force='join' if own else None)
             rec[f]['tax due'] = t['due_p'] + t['due_i']
 
-    def _irs(self, f, y, P, rec, heat):
+    def _irs(self, f, y, P, rec, heat, force=None):
         """v2's federal case has fired at the federal heat `heat`. When tax heat is the largest part of it, the case is
         the IRS's own as often as a case of the tax heat alone would come; otherwise the IRS joins with a tax count."""
         Tx = self.R13['taxes']; t = self.tax[f]; F = self.f[f]
         if t['heat'] < Tx['irs_join_at']: return
-        own = t['heat'] >= Tx['irs_own_share'] * heat and self.rs['irs'].random() < p_case(t['heat']) / max(1e-9, p_case(heat))
+        if force is None:
+            own = t['heat'] >= Tx['irs_own_share'] * heat and self.rs['irs'].random() < p_case(t['heat']) / max(1e-9, p_case(heat))
+        else:
+            own = force == 'own'
+            if own: self.w4j['irs_own'] += 1
         back = t['due_i'] + Tx['income'] * sum(t['excess'])
         fine = max(Tx['irs_fine_min'] * P ** 0.8, Tx['irs_fine_share'] * back)
         self._spend(f, rec, 'spend: IRS', back + fine, clean_first=True)
@@ -1233,12 +1415,12 @@ class City4(City3):
         if v['grades']:
             want = v['raise_policy'].get(f, 'all') if isinstance(v['raise_policy'], dict) else v['raise_policy']
             if self.policy[f] != want: self.issue(Cmd(wk, f, 'RAISE', (want,)), y, P, rec)
-        if v['taxes'] and wk % 13 == 0 and wk > 0:
+        if v['taxes'] and (wk + self.SPH) % 13 == 0 and wk > 0:
             t = self.tax[f]
             pay_i = 0.0 if f in v['tax_dodge'] else t['due_i']
             if t['due_p'] + pay_i > 0.5 and F.clean + F.dirty >= (1 - self._mt(f)) * (t['due_p'] + pay_i):
                 self.issue(Cmd(wk, f, 'PAYTAX', (round(t['due_p'], 2), round(pay_i, 2))), y, P, rec)
-        if v['food'] and wk % 13 == (9 + i) % 13:
+        if v['food'] and (wk + self.SPH) % 13 == (9 + i) % 13:
             Fd = R['food']; price = self.prices['food']
             for n in NB:
                 if self.holder[n] != f: continue
@@ -1250,7 +1432,7 @@ class City4(City3):
                 room = Fd['soup_cap_per_season'] - self.soup.get((f, n), 0)
                 if room > 0 and worth >= price and self._funds(f, self._via('soup', 'U')) > 13 * room * price:
                     self.issue(Cmd(wk, f, 'SOUP', (n, room)), y, P, rec)
-        if v['boycott'] and wk % 13 == (11 + i) % 13 and self.boycotted(f, y):
+        if v['boycott'] and (wk + self.SPH) % 13 == (11 + i) % 13 and self.boycotted(f, y):
             B = R['boycott']; unit = B['gift'] * P ** 0.5
             gifts = math.ceil((B['friendship'] - self.foreman[f]) / B['gift_influence'])
             cost = round(gifts * unit, 2)
@@ -1259,14 +1441,14 @@ class City4(City3):
         if v['campaigns']:
             self._ai_campaign(wk, f, y, P, rec)
         S4 = self._parts()
-        if S4 and wk % 13 == (5 + i) % 13:
+        if S4 and (wk + self.SPH) % 13 == (5 + i) % 13:
             self._ai_part(wk, f, y, P, rec, S4)
-        if v['levels'] and wk % 13 == (7 + i) % 13:
+        if v['levels'] and (wk + self.SPH) % 13 == (7 + i) % 13:
             for _ in range(R['levels']['upgrades_per_quarter']):
                 c = self._upgrade_choice(f, y, P, rec)
                 if c is None: break
                 self.issue(Cmd(wk, f, 'UPGRADE', c), y, P, rec)
-        if v['wings'] and v['slots'] and wk % 13 == (8 + i) % 13 and F.compound >= R['slots']['wings_from_tier'] \
+        if v['wings'] and v['slots'] and (wk + self.SPH) % 13 == (8 + i) % 13 and F.compound >= R['slots']['wings_from_tier'] \
                 and self.posts[f]['needed'] + self._want_slot.get(f, 0) > self.posts[f]['slots']:
             home = BY_BOROUGH[f]
             price = round(sum(self.plot_price(n, y) for n in home) / len(home) +
@@ -1912,4 +2094,5 @@ class City4(City3):
                        self.pol and sorted(self.pol.items()), sorted(self.ac.items()), sorted(self.neg.items()),
                        self.don_i, self.act_seen)).encode())
         if self._rank(): h.update(repr(sorted((f, p['C'], p['U']) for f, p in self.purse.items())).encode())
+        if self.v4['jobs']: h.update(repr((sorted(self.j4['lam'].items()), sorted(self.j4['keep'].items()))).encode())
         return h.hexdigest()[:16]

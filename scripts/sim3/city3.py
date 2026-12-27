@@ -272,14 +272,14 @@ class City3(City2):
 
     def _ai(self, wk, f, y, P, rec):
         v = self.v3; F = self.f[f]; i = FAM.index(f)
-        if v['gear'] and wk % 13 == (3 + i) % 13:
+        if v['gear'] and (wk + self.SPH) % 13 == (3 + i) % 13:
             K = self.kit[f]; need = self.kit_need(f)
             buy = {key: max(0.0, need[key] - K[key]) for key in need}
             buy = {key: round(q, 6) for key, q in buy.items() if q >= 0.5}
             if buy: self.issue(Cmd(wk, f, 'KIT', tuple(sorted(buy.items()))), y, P, rec)
         if v['runaway'] == f and F.hired < RULES['runaway']['hired']:
             self.issue(Cmd(wk, f, 'HIRE', (RULES['runaway']['hired'],)), y, P, rec)
-        if v['stakes'] is not None and wk % 13 == (5 + i) % 13:
+        if v['stakes'] is not None and (wk + self.SPH) % 13 == (5 + i) % 13:
             S = RULES['stakes']
             if v['stakes'] >= S['hurdle'] or v['stakes_force']:
                 avg = sum(F.inc13) / len(F.inc13)

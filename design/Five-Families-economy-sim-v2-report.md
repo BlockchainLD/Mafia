@@ -1,12 +1,12 @@
 # Five Families of New York: economy simulation report
 
-**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank, and on 27 December 2026 for running costs by rank and for the expansions by rank.** It records the second economy simulation (v2) and what the design took from it:
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank, and on 27 December 2026 for running costs by rank, for the expansions by rank and for the rules for jobs, time and pay.** It records the second economy simulation (v2) and what the design took from it:
 - tests each fix the economy review proposed;
 - describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
 - recommends Manhattan's arc from the design and the gameplay it serves;
-- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16), paying running costs (§17) and buying parts in the expansions (§18).
+- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16), paying running costs (§17), buying parts in the expansions (§18) and working under the rules for jobs, time and pay (§19).
 
-Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
+Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too, and the rules added to it since run in §16 to §19. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
 
 Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix yet are marked **design value** or **design curve**. §3–§5 describe v2 as first run, before the recommended changes, as means over 8 seeds unless stated; a seed changes the demand shocks and the AI's dice. §6, §7, §9 and §10 use 16 seeds. Whole section numbers (§3) are this report's; numbers with a dot (§8.1) are the design's.
 
@@ -25,6 +25,8 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 | Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40–49 times a run in two samples of 16 seeds, all bought back at the peace, and by the squeeze from a falling holder. With each rank's purse at §7.9's default rates, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken, with running costs and the expansions as without them | §14, §15, §16, §17, §18 |
 | Lansky's stakes as a sink? | Not as v4 had them: at 5% or 10% a year they return more than they cost ($71M in, $186M back at 10%). Bought by rank at a year to four years of the family's net a part, returning 2% a year, they take $31M a family net, the most after the running costs; at 4% they nearly pay for themselves | §14, §15, §18 |
 | A venue's crew in a capo slot? | No. It fills the family's barracks, and one family runs away with the map in 4 of 32 runs, against 1 with the crew living at the venue | §18 |
+| Played or automated? | Both pay the same. Up to soldier the clock runs at your rank's speed either way, and automated a job takes 2.1 to 3.9 times its minutes and as much more of the calendar. Planning the month and playing every job reaches capo in February 1935 after 10 hours, against May 1936 after 13.8 for a typical player, and January 1938, about 6 hours at ×4, for one who automates everything | §19 |
+| The rules for jobs? | They cost the families 3% of their net and leave the map as it was, with the AI held to your limit of five repeats of a score a month. Stopping at three does no better, and capping the crews by the men's time cuts their contracts by about half and unbalances the city | §19 |
 | Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
 | Draft 1.3's rules | Run in v4. The sinks take more of the money, not most; neighborhoods change hands only in a war, and the peace gives them back; Staten Island doesn't run away by sea; raising men holds the late odds; tax heat doesn't make laundering bind. The AI, blind to its pacts, fights a war a year, and in most both sides' morale collapses | §15 |
 | What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
@@ -32,9 +34,10 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 **Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
 1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15). With each rank keeping its share and buying what §7.1 gives it, the men's money piles up instead: $98–238M a family at 1999, 95% of it with the capos and underbosses, who spend 3–5% of what they keep after the bills (§16). Running costs that rise with the act, from Act III, take most of it: the capos and underbosses spend 64–69% of what they keep, and a family ends with $35–88M, about 18 years of its Act VI net, which is left for the expansions to take (§17). Lansky's parts, bought by the capos and underbosses from Act III, take 64% of it, and a family ends with $10–37M, about 7 years (§18).
 2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15). At §7.9's default rates, with each rank buying from its own purse, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken (§16). Running costs from Act III leave that as it is; charged from Act I, they starve the underbosses of the plots that keep rivals out, and more ground stays taken (§17). The expansions leave the map as it is while a venue's crew lives at the venue (§18).
-3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15). A venue's crew quartered in one of the family's capo slots sets one family running away in 4 of 32 runs, against 1 without the expansions, as its barracks fill and the AI builds wings (§18).
+3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15). A venue's crew quartered in one of the family's capo slots sets one family running away in 4 of 32 runs, against 1 without the expansions, as its barracks fill and the AI builds wings (§18). Under the rules for jobs, changing one rule at a time, such as the skim, the AI's repeats or the kick-up floors in a war, lets a family stay above a third for more than half a year in 1 to 3 runs of 16, in different runs, and the men's time, as a cap, for decades in 2 (§19).
 4. **Draft 1.3's rules,** run in v4 (§15), ask for an AI rule for weighing a pact, morale's values and whether a war should move the map; who pays the family's bills is settled (the design's §7.9). Draft 1.2's rulings, run in v3 (§14), were settled in draft 1.3.
 5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
+6. **The rules for jobs** (§19) ask whether the crews' time should cap their work, whether the IRS's own odds should start below heat 40, how a soldier's hustles weigh against his contracts, and what the price of peace weighs besides a war's spending, which comes to about a week of a family's net.
 
 ## 1. The review's fixes, one by one
 
@@ -1193,6 +1196,229 @@ The second sample:
 2. **Act V's gap.** A family can buy no part between its last in Las Vegas, about 1951, and its first in Atlantic City in 1978, and its capos' and underbosses' purses more than double. More parts in Las Vegas then, untested here, could take it.
 3. **The crew's men.** At the venue they cost the family its recruits and their wages, not its room: weigh in play whether that spreads a family thin enough, against the slot's runaway.
 
+## 19. The rules for jobs, time and pay
+
+**What it tests.** The design now sets how each job runs end to end and how long it takes, and how the men who do it are paid:
+- the tip and the capo's call, working a tip again, the take and its skim, and the sale (the design's §6.5);
+- each job's minutes played in person and automated, against your clock (§4.1, §6.1, §6.7);
+- soldiers in pairs, their weekly stipend and the associates' market (§5.4, §5.6, §7.9);
+- the same score repeated in a month (§8.1);
+- the IRS's own case on tax heat alone (§8.4).
+
+The career simulation tests your own time and the best case. The family simulation tests the AI families' money and the map.
+
+**How it is modeled:**
+- **The catalog** (scripts/econ/jobs.py) gives every job its played minutes (PLAY_MIN): at most 5 for a hustle or an order, and 10 for a contract. It also sets the street's pace, 0.6 game days a minute (PACE_DAYS), and the automated factor, 2 + 2 × the chance of failure.
+  - **Six new jobs:** servicing a coin-machine route, passing and printing counterfeit bills, placing coin machines in a shop, a bust-out and the gasoline-tax scheme.
+  - **The odds test.** The 56 rolled jobs still pass §14's test of the odds. Shown and seen agree within 3.7 points in every band of ten over 10,000 jobs, and within 1.5 over 40,000 (2.2 with another seed). The old 50 jobs gave 2.4 over 10,000, so the larger gap at 10,000 is sampling noise.
+  - **The roles.** Each role is the best choice for 14% to 19% of the jobs.
+- **The career** (scripts/sim3/career5.py) runs 400 players for each way of playing, on the Staten Island route, from the prologue to capo or 1940.
+  - **The clock.** Up to soldier it runs at your rank's speed whether you play or automate. A job covers its stretch of the calendar and pays the clock's step: 3.3 for an associate, 5 for a soldier.
+  - **Played and automated.** Played, a job takes its minutes; automated, 2.1 to 3.9 times as long, by its odds.
+  - **The ways of playing:**
+
+    | Player | How they play |
+    |---|---|
+    | Typical | Takes orders as they come, plays 70% of them and automates the rest; a fifth of them hustles |
+    | Best | Plans the month and plays every job, choosing the most money and respect a minute. A point of respect is valued at what it brings forward of the next rank's pay. Never repeats a score in a neighborhood in a month while another job is nearly as good |
+    | Climber | As the best case, choosing the most respect a minute |
+    | Earner | As the best case, choosing the most money a minute |
+    | Automated | Automates every job |
+    | Best with rep | The best case, with the full head start of street rep |
+
+  - **Pay and grades.** A grade takes 125 respect for each grade held. Associates ask the market's price, from ×0.75 for a green man to ×1.5 for the best. A made soldier draws $5 a week.
+- **The families** (scripts/sim3/city4.py, the jobs rules of V4 on §18's design values):
+  - **The repeat rule.** Each doer's count of a kind of score in a neighborhood in a month. The sim spreads the work evenly over the family's associates (orders) or pairs (contracts).
+    - The second score draws 1.5 times its heat and the third twice.
+    - The fourth and fifth draw twice too, and attention by the job's level: local, 5 precinct heat; city, 3 city heat; federal, 2 federal heat. It comes a level higher where the neighborhood's heat is 50 or the family's city heat 40.
+    - The AI goes on to the fifth, as you can, and never a sixth.
+  - **The skim:** 3.9% of the crews' cash and 1.7% of their goods. That is the traits' mix of most men (3% and 1%), Greedy men (10% and 5%) and Steady men (none). Half the skimmed cash is spent where the IRS sees it, and skimmed goods add a tenth to the job's heat.
+  - **The stipend:** $5 a week, in 1931 dollars and rising with prices, for each made soldier off standing duty.
+  - **The pair:** a one-man contract takes a lookout, +5 to the odds, with both men paid and at risk.
+  - **New York's seasons:** the 13-week cycle turns on 1 September, 1 December, 1 March and 1 June.
+  - **The IRS's own case:** each week, on tax heat alone, at the odds a federal case of that heat would have.
+- **The check.** With the rules unset, the code gives the same state as before in all 11 reference runs, from v3's base to §18's expansions. The design run and the stop-at-three test each replay their seed 1 exactly.
+
+**The career** (400 players for each way of playing; hours are real time at ×1 from the start of the prologue):
+
+| Player | Made | Hours | Capo | Hours | Orders / contracts a month | Played | Associate $/wk | Soldier $/wk | Repeats | Attention | Arrests |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Typical | December 1933 | 8.7 | May 1936 | 13.8 | 2.2 / 1.3 | 71% / 70% | 14 | 50 | 0.0 | 0.0 | 3 |
+| Climber | November 1932 | 5.5 | January 1935 | 9.9 | 3.4 / 1.6 | 100% / 100% | 19 | 64 | 0.0 | 0.0 | 3 |
+| Best | November 1932 | 5.6 | February 1935 | 10.0 | 3.4 / 1.6 | 100% / 100% | 19 | 67 | 0.0 | 0.0 | 3 |
+| Earner | never | none | never | none | 3.2 / 0.0 | 100% / 0% | 45 | none | 0.0 | 0.0 | 6 |
+| Automated | October 1934 | 11.3 | January 1938 | 18.1 | 1.6 / 1.1 | 0% / 0% | 10 | 38 | 0.0 | 0.0 | 3 |
+| Best with rep | May 1932 | 4.1 | July 1934 | 8.5 | 3.3 / 1.6 | 100% / 100% | 18 | 65 | 0.0 | 0.0 | 2 |
+
+Made and capo are medians. The 10th to 90th percentile:
+
+| Player | Made | Capo |
+|---|---|---|
+| Typical | August 1933 to April 1934 | December 1935 to November 1936 |
+| Best | September 1932 to February 1933 | November 1934 to June 1935 |
+| Automated | May 1934 to April 1935 | July 1937 to September 1938 |
+| Best with rep | March to August 1932 | May to November 1934 |
+
+**What the career shows:**
+1. **Planning saves more than a year.**
+   - The best case is made a year sooner than the typical player, in November 1932 after 5.6 hours. It reaches capo in February 1935 after 10.0 hours, against May 1936 after 13.8.
+   - With the full head start of street rep it reaches capo in July 1934, after 8.5 hours, which Manhattan's arc needs (the design's §3.6).
+   - Playing every job is most of the gain: the climber and the best case differ by a month.
+2. **Automating is slower in game time and faster in real time.**
+   - Automating every job reaches capo in January 1938, after 18.1 hours at ×1, or about 6 at ×4.
+   - It pays an associate $10 a game week and a soldier $38, against $19 and $67 for the best case.
+3. **The typical player meets the design's target** (its §14). Made in December 1933 after 8.7 hours, capo in May 1936 after 13.8: inside 12 to 15 hours.
+   - The design's §4.1 table now gives the soldier's span to the spring of 1936 (5 hours) and the capo's from 1936 (3 to 4 hours).
+   - The campaign now runs about 29 hours to 1970.
+4. **Hustles out-earn contracts.**
+   - The earner hustles for money and makes $45 a week as an associate, more than any other player, but is never made, since hustles earn no respect.
+   - At the clock's step, a soldier's hustles pay about twice a contract's money a minute.
+5. **Repeats are rare.** The median player never repeats a score in a neighborhood in a month, and none draws attention. Arrests stay at about 3 a career, and 6 for the earner.
+
+**The runs** (27 December 2026), 16 seeds to 1999 each, on §18's design values:
+- the rules for jobs at the design values;
+- six tests, each changing one thing:
+  - the AI stops at the third repeat;
+  - the men's time caps their jobs: each job at its automated length, orders on the associates' days and contracts on the pairs', the best value a day first;
+  - no skim;
+  - the IRS opens its own case only when tax heat leads, as before;
+  - kick-up floors 5 points lighter in a war, +1 morale a week;
+  - a side sues for peace once the war has cost it two seasons of its pre-war net.
+
+A second sample, seeds 17 to 32, repeats §18's design values, the rules for jobs and the stop-at-three test.
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| The expansions, without the rules for jobs | 303/320 | 140/144 | 71 | 45.4 (26–80) | 1.1 (5) | 16 | 0 | 6.5 |
+| The rules for jobs at the design values | 301/320 | 141/144 | 71 | 53.3 (32–85) | 1.6 (5) | 40 | 0 | 9.1 |
+| Test: the AI stops at the third repeat | 299/320 | 135/144 | 71 | 52.8 (21–100) | 2.0 (10) | 623 | 450 | 7.3 |
+| Test: the men's time caps their jobs | 290/320 | 138/144 | 67 | 51.8 (24–82) | 3.6 (15) | 4166 | 4057 | 7.7 |
+| Test: no skim | 301/320 | 138/144 | 67 | 51.7 (31–82) | 2.1 (12) | 3912 | 3573 | 8.2 |
+| Test: the IRS's own case only when tax heat leads | 301/320 | 141/144 | 71 | 53.3 (32–85) | 1.6 (5) | 40 | 0 | 9.1 |
+| Test: kick-up floors 5 points lighter in a war | 293/320 | 134/144 | 70 | 57.0 (38–102) | 3.6 (8) | 950 | 635 | 8.4 |
+| Test: sue for peace at two seasons' cost | 301/320 | 141/144 | 71 | 53.3 (32–85) | 1.6 (5) | 40 | 0 | 9.1 |
+
+**A second sample, seeds 17 to 32:**
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| The expansions, without the rules for jobs | 302/320 | 138/144 | 70 | 54.2 (37–101) | 2.8 (10) | 193 | 91 | 8.0 |
+| The rules for jobs at the design values | 303/320 | 138/144 | 69 | 50.2 (24–78) | 2.6 (10) | 126 | 67 | 7.7 |
+| Test: the AI stops at the third repeat | 301/320 | 136/144 | 70 | 59.4 (25–90) | 3.4 (8) | 1154 | 912 | 9.1 |
+
+**The runs where a family stays above a third.** Over both samples:
+- the runs where a family passes a third of the city's power at all;
+- of those, the runs where it always falls back within 12 weeks;
+- each run where it stays above a third for more than 26 weeks running, with its seed, the family and the longest stretch in weeks.
+
+| Configuration | Runs past a third, of 32 | Back within 12 weeks | Seed, family, longest stretch |
+|---|---|---|---|
+| The expansions, without the rules for jobs | 7 | 6 | 29, Brooklyn, 77 |
+| The rules for jobs at the design values | 7 | 6 | 32, Queens, 52 |
+| Test: the AI stops at the third repeat | 13 | 7 | 12, Brooklyn, 135; 14, Manhattan, 188; 16, Queens, 101; 21, Brooklyn, 210; 32, Queens, 173 |
+
+**Money and heat,** paired by seed and family against §18's design values. Each figure is the median, with the 10th to 90th percentile in brackets. Heat is the change in points.
+
+| Configuration | Net over the game | Crews' income, Act I | Act II | Act III | Act VI | Precinct heat, Act I | Act VI | Federal heat, Act VI | Cash at 1999 |
+|---|---|---|---|---|---|---|---|---|---|
+| The rules for jobs at the design values | −3.0% (−11.6 to +4.5) | −2.5% | −3.5% | −4.7% | −10.8% | +0.16 | +4.14 | +5.58 | −12.0% |
+| Test: the AI stops at the third repeat | −4.0% (−12.9 to +6.1) | −2.5% | −3.5% | −4.7% | −8.8% | +0.16 | +1.42 | −0.26 | −8.3% |
+| Test: the men's time caps their jobs | −7.7% (−19.1 to −0.5) | −23.8% | −17.3% | −22.8% | −30.2% | −0.57 | +3.26 | +3.50 | −10.4% |
+| Test: no skim | −2.2% (−11.1 to +8.1) | −0.2% | −0.2% | −1.1% | −5.3% | −0.01 | +3.69 | +6.04 | −3.4% |
+| Test: the IRS's own case only when tax heat leads | −3.0% (−11.6 to +4.5) | −2.5% | −3.5% | −4.7% | −10.8% | +0.16 | +4.14 | +5.58 | −12.0% |
+| Test: kick-up floors 5 points lighter in a war | −2.5% (−11.4 to +3.7) | −2.5% | −3.7% | −1.8% | −6.9% | +0.16 | +3.15 | +6.36 | −4.4% |
+| Test: sue for peace at two seasons' cost | −3.0% (−11.6 to +4.5) | −2.5% | −3.5% | −4.7% | −10.8% | +0.16 | +4.14 | +5.58 | −12.0% |
+
+**The jobs' own numbers,** a run, all five families. Money is in millions of 1931 dollars over the game. Repeat heat is the extra heat that repeats add, as a share of all the heat the families' scores draw. Attention is in points, summed.
+
+| Configuration | Skimmed cash, $M | Skimmed goods, $M | Stipends, $M | Repeat heat, share of score heat | Attention: local, city, federal | Federal cases | IRS cases | Its own, on tax heat alone | Cases it joined | Runs with an IRS case | Suits on the tally |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| The expansions, without the rules for jobs | — | — | — | — | — | 28.8 | 0.0 | — | 7.9 | 0 | — |
+| The rules for jobs at the design values | 1.73 | 0.94 | 3.63 | 23.6% | 2430, 1904, 2088 | 46.1 | 0.0 | 0.0 | 14.1 | 0 | 0.0 |
+| Test: the AI stops at the third repeat | 1.76 | 0.93 | 3.70 | 21.8% | 0, 0, 0 | 29.7 | 0.0 | 0.0 | 11.2 | 0 | 0.0 |
+| Test: the men's time caps their jobs | 0.94 | 0.89 | 3.78 | 24.2% | 2871, 1915, 1679 | 44.5 | 0.0 | 0.0 | 15.3 | 0 | 0.0 |
+| Test: no skim | 0.00 | 0.00 | 3.67 | 23.7% | 2692, 1948, 2731 | 54.7 | 0.0 | 0.0 | 15.2 | 0 | 0.0 |
+| Test: the IRS's own case only when tax heat leads | 1.73 | 0.94 | 3.63 | 23.6% | 2430, 1904, 2088 | 46.1 | 0.0 | 0.0 | 14.1 | 0 | 0.0 |
+| Test: kick-up floors 5 points lighter in a war | 1.73 | 0.93 | 3.76 | 23.6% | 2483, 1915, 2112 | 46.8 | 0.0 | 0.0 | 15.8 | 0 | 0.0 |
+| Test: sue for peace at two seasons' cost | 1.73 | 0.94 | 3.63 | 23.6% | 2430, 1904, 2088 | 46.1 | 0.0 | 0.0 | 14.1 | 0 | 0.0 |
+
+**By act,** at the design values, with the men's time test's cuts:
+
+| Act | Car thefts a month, each associate | Unguarded truck hijacks a month, each pair | A family's stipends a week | A family's skim a week | Contracts cut by the men's time | Orders cut |
+|---|---|---|---|---|---|---|
+| I | 0.82 | 0.77 | $279 | $208 | 39% | 0% |
+| II | 0.89 | 0.67 | $316 | $193 | 31% | 0% |
+| III | 1.19 | 0.84 | $265 | $190 | 44% | 1% |
+| IV | 1.53 | 1.29 | $180 | $166 | 57% | 0% |
+| V | 2.22 | 1.09 | $204 | $137 | 43% | 2% |
+| VI | 2.56 | 1.22 | $172 | $125 | 46% | 4% |
+
+**Wars.** A side's spending on a war is what it spends on guns, armor, ammunition and cars, with the income it gives up at the mattresses, counted in weeks of its net for the act the war began in. Morale runs from 0 to 100.
+
+| Configuration | Wars a run | Median weeks | Median cost of a war, both sides, $k | A side's spending, weeks of its net: median (90th percentile, most) | Morale at the end, mean | Sides ending at 0 |
+|---|---|---|---|---|---|---|
+| The expansions, without the rules for jobs | 71.4 | 17 | 81 | 1.1 (2.4, 17) | 18.6 | 64% |
+| The rules for jobs at the design values | 71.1 | 17 | 77 | 1.1 (2.7, 18) | 20.2 | 61% |
+| Test: the AI stops at the third repeat | 71.1 | 17 | 74 | 1.1 (2.6, 20) | 20.3 | 62% |
+| Test: the men's time caps their jobs | 66.9 | 17 | 68 | 1.1 (2.5, 31) | 19.2 | 63% |
+| Test: no skim | 67.4 | 18 | 77 | 1.2 (2.7, 31) | 19.7 | 63% |
+| Test: the IRS's own case only when tax heat leads | 71.1 | 17 | 77 | 1.1 (2.7, 18) | 20.2 | 61% |
+| Test: kick-up floors 5 points lighter in a war | 70.1 | 17 | 74 | 1.1 (2.7, 18) | 24.8 | 56% |
+| Test: sue for peace at two seasons' cost | 71.1 | 17 | 77 | 1.1 (2.7, 18) | 20.2 | 61% |
+
+**What the runs show:**
+1. **The rules cost the families 3% of their net and leave the map where §18 had it.**
+   - Paired seed by seed, a family's net falls 3.0% (−11.6 to +4.5).
+   - 301 and 303 of 320 act checks pass in the two samples, against 303 and 302.
+   - 7 runs of 32 see a family pass a third of the city's power, as in §18, and in 6 it falls back within 12 weeks. In the seventh, seed 32, Queens stays above it for 52 weeks running, against Brooklyn's 77 in §18's seed 29.
+   - Staten Island's rise with Fresh Kills, more than 15%, clears in 25 of 32 runs, against 23.
+   - Force takes 53.3 and 50.2 neighborhoods a run, against 45.4 and 54.2. At 1999 another family holds 1.6 and 2.6 home neighborhoods a run, against 1.1 and 2.8.
+   - A family ends 1999 with $18.4M (7.4–34.0), 6.3 years of its net in Act VI, against $20.8M and 7.0 years, and spends 88% (85–94%) of what it keeps after its bills.
+2. **Repeats bite late.**
+   - A family's associates steal 0.8 cars a month each in Act I and 2.6 in Act VI. Its pairs take 0.7 to 1.3 unguarded truck hijacks a month each.
+   - In Acts I to III few doers pass three of a kind in a month. There the crews' income falls 2.5% to 4.7%, most of it the skim.
+   - By Act VI it falls 10.8%. Repeats add 24% to the heat of the families' scores, and the fourth and fifth add attention: precinct heat in Act VI is 4.1 points higher and federal heat 5.6, and the families face 46 federal cases a run, against 29.
+3. **Stopping at three does no better.**
+   - Stopping at its third repeat, the AI gives up its fourth and fifth scores of a kind in a month, and draws no attention.
+   - Over both samples its checks are the lowest of the three: 600 of 640 act checks and 271 of 288 others, against 604 and 279 at the design values and 605 and 278 without the rules.
+   - In 5 runs of 32 a family stays above a third of the city's power for 101 to 210 weeks running, coalitions and all: Brooklyn twice, Manhattan once and Queens twice. At the design values, and without the rules for jobs, 1 run of 32 does.
+   - The design holds the AI's capos to your limit and attention (its §8.1).
+4. **One change can move which runs see a runaway.**
+   - With no skim, 2 runs of 16 see a family stay above a third of the city's power for more than half a year: Brooklyn for 355 weeks in seed 5, and Manhattan for 854 in seed 15, though the skim is under 1% of the families' net. With the kick-up floors 5 points lighter in a war, 3 runs do: Manhattan for 292 weeks in seed 8, Brooklyn for 62 in seed 13 and Staten Island for 42 in seed 12. §18's tests gave 1 to 3 of 16 too.
+   - The design values' 1 run of 32 is at the low end of that range, and each change fails in different runs.
+   - The safeguards hold the city in most runs, not in all (the design's §15.3).
+5. **The men's time, as a cap, would unbalance the city.**
+   - With each job at its automated length, a family's pairs have days for only about half of the contracts the AI deals them: 31% to 57% are cut, by act. Its associates have days for nearly every order, 2% cut.
+   - The crews earn 17% to 33% less by act and the family 7.7% less over the game.
+   - The cap falls unevenly. In Acts I to III it cuts Manhattan's and Brooklyn's crews by about 27%, the Bronx's and Queens' by 16% to 18%, and Staten Island's by 1%. In 2 runs of 16 Brooklyn stays above a third of the city's power for 35 to 42 years (seed 2, 2,210 weeks; seed 6, 1,818), and 290 of 320 act checks pass.
+   - The design keeps your own time on the clock (the design's §4.1 and §6.1) and leaves the crews' time open (its §15.3).
+6. **The skim and the stipends are small sinks.**
+   - Over the game the skim keeps back $1.7M of the families' cash and $0.9M of their goods, and the stipends take $3.6M: about $0.7M a family, about 1% of its net.
+   - With no skim a family's net falls 2.2% against §18, where it falls 3.0% with it. The skim's share is about 0.8 points.
+7. **The IRS's own case never opens.**
+   - Tax heat alone can now bring it, but a case's odds start at heat 40, and no AI family comes near it: they launder and pay their taxes. At 1999 their tax heat is 0.3 at the median and 29 at the most.
+   - Tax heat fades 1.5% a week, so a family reaches 40 only if what it spends where it shows runs more than about 70% beyond what it declares, quarter after quarter. At twice what it declares it takes almost two years. The old reading, where the IRS opens its own case only when tax heat leads, gives the same runs.
+8. **Lighter kick-ups lift morale a little.**
+   - The AI keeps its floors at their defaults. With them 5 points lower in every war, a side's morale at the war's end averages 24.8, against 20.2, and 56% of the sides end at nil, against 61%.
+   - There are as many wars, and they last as long: 70 a run, 17 weeks at the median. But 293 of 320 act checks pass, and 3 runs of 16 see a runaway (point 4).
+9. **A war's spending is about a week of income.**
+   - A side's spending on guns, armor, ammunition and cars, with the income it gives up at the mattresses, comes to 1.1 weeks of its net at the median, 2.7 at the 90th percentile and 18 at the most.
+   - So a side that sues once the war has cost it two seasons of its net never sues on that count, and the test gives the same runs.
+   - What ends the families' wars is what they lose: neighborhoods, earnings and power (the design's §9.4).
+
+**What it means for the design:**
+- **The rules for jobs hold the city's balance** while they cost the families about 3% of their net. The design adopts them as the runs have them, with the AI's capos held to your limit of five repeats (its §8.1).
+- **Your own time is the clock.** Played or automated, a job pays the same, but automated it takes 2 to 4 times the minutes and as much more of the calendar. Automating costs game time and saves real time only at ×4, so planning the month and playing every job is the best case: capo in early 1935 after about 10 hours (the design's §4.1).
+- **The crews' time is not a cap yet.** As one, it would cut the families' contracts by about half and unbalance the city.
+- **The runaway safeguards still need their test** (the design's §15.3). A family stays above a third for more than half a year in 1 to 3 runs of 16 under most single changes, and in 1 run of 32 at the design values.
+
+**What the runs ask of the design** (recorded in its §15.3 and §15.4):
+1. **The crews' time.** Whether the men's days should cap a family's contracts, and if so, how the AI keeps enough pairs for its work.
+2. **The IRS's own odds.** Whether they should start below heat 40, so that spending that shows threatens a family before it spends 70% beyond what it declares.
+3. **Hustles against contracts.** At the clock's step a soldier's hustles pay twice what a contract pays a minute, and only contracts raise his grade.
+4. **The price of peace.** Spending is the smallest part of a war's cost, so the tally that makes peace worth buying is mostly the ground and the earnings the other side takes.
+
+
 ## Files
 
 Paths are from the repository's root.
@@ -1215,4 +1441,5 @@ Paths are from the repository's root.
 - **The sinks by rank:** scripts/sim3/city4.py (the purses, with by_rank set), harness4.py (the configurations in RANK, and run17 for the second sample) and analyze_rank.py (the tables); econ_out/v4/rank_results.md and rank_summary.json (the tables)
 - **Running costs by rank:** scripts/sim3/city4.py (the running costs, with keep set in by_rank), harness4.py (the configurations in KEEP) and analyze_keep.py (the tables); econ_out/v4/keep_results.md and keep_summary.json (the tables)
 - **The expansions by rank:** scripts/sim3/city4.py (Lansky's stakes, with stakes set in by_rank), harness4.py (the configurations in EXP) and analyze_exp.py (the tables); econ_out/v4/exp_results.md and exp_summary.json (the tables)
+- **The rules for jobs, time and pay:** scripts/econ/jobs.py (the catalog's minutes and the six new jobs), scripts/sim3/career5.py (the career, played and automated), city4.py (the rules for jobs, with jobs set in V4), harness4.py (the configurations in JOBS) and analyze_jobs.py (the tables); econ_out/v4/career5.md and career5_summary.json, jobs_results.md and jobs_summary.json (the tables)
 - **Not in the repository:** the raw results of the runs, v4's included (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.

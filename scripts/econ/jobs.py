@@ -54,6 +54,10 @@ JOBS = [
  J('buy_guns', 'Buying guns for the family at a gun shop', 1, 'order', [F], 18, 2, 1, 15, pay=5,
    outputs='Guns at the counter price; from 1938 a record that can be traced'),
  J('ration_stamps', 'Selling ration stamps', 1, 'order', [E], 37, 3, 2, 60, pay=10, fed=1, era=(1942.0, 1945.67), outputs='$60'),
+ J('coin_route', 'Service a coin-machine route', 1, 'order', [W], 18, 3, 1, 40, pay=8,
+   outputs="A route's vending machines, jukeboxes and pinball machines stocked and emptied: $40 to the family"),
+ J('pass_bills', 'Pass counterfeit bills', 1, 'order', [E], 37, 3, 2, 70, pay=10, fed=1, inputs='$100 in bills from a batch',
+   outputs="$100 in goods and change at the shops: $70 after the batch's price"),
  J('toll_collector', 'Impersonating a toll collector', 1, 'hustle', [E], 37, 4, 0, 30, city=3, era=(1931.82, 2000),
    outputs="60 cars' tolls at 50 cents: $30"),
  # ---- tier 2: soldier contracts
@@ -71,6 +75,8 @@ JOBS = [
    outputs='A stolen car papered: $60 more at the dealership'),
  J('forge_stamps', 'Forge ration stamps', 2, 'contract', [Sp], 45, 6, 2, 120, pay=25, fed=1, era=(1942.0, 1945.67),
    outputs='A batch of books: $120'),
+ J('print_bills', 'Print counterfeit bills', 2, 'contract', [Sp, Sp], 96, 8, 2, 330, pay=40, fed=2,
+   inputs='Paper, ink and plates, $40', outputs='A batch of $1,000 in bills, sold to passers at a third'),
  J('truck_hijack', 'Cargo hijack: an unguarded truck', 2, 'contract', [W, Sh, M], 90, 8, 6, 300, pay=25, violence=2,
    target=True, outputs='A load: $1,000 at retail, $300 fenced', opp=1.0),
  J('truck_hijack_g', 'Cargo hijack: a guarded truck', 2, 'contract', [W, Sh, M], 150, 8, 8, 750, pay=60, violence=2,
@@ -106,6 +112,10 @@ JOBS = [
    outputs="Damage, robbery (a week's take and its goods, about $500) or the manager seized; defenders add to the difficulty"),
  J('shakedown', 'Racketeer an independent shop', 3, 'operation', [M, M], 104, 4, 3, 200, violence=1,
    outputs='A payer: 10% of its earnings, about $8 a week; a seller is difficulty 118'),
+ J('place_machines', 'Place coin machines in a shop', 3, 'operation', [M, E], 104, 4, 2, 150, violence=1,
+   outputs="The shop takes the family's machines: about $6 a week"),
+ J('bust_out', "Bust out a debtor's business", 3, 'operation', [E, F], 112, 672, 3, 1200, fed=1,
+   inputs="A business whose owner owes the family's book", outputs='Its credit run up and its goods sold off: about $1,200, and then it fails'),
  J('bug_sweep', 'Sweep a front, club or home for bugs', 3, 'operation', [Sp], 58, 6, 0, 0, era=(1968.5, 2000),
    outputs='Finds a planted bug or wire'),
  J('recruiting_drive', 'A recruiting drive at a hub', 3, 'operation', [F, F], 104, 72, 0, 160, inputs='$50',
@@ -113,6 +123,8 @@ JOBS = [
  # ---- tiers 4 and 5: rolled projects and strategies (skill 58-60, experience 5-6)
  J('strike', 'Call a strike at a union local', 4, 'project', [F, M], 112, 168, 0, 0, city=6,
    outputs='The trade, dock or route shut until settled'),
+ J('gas_tax', 'Run a gasoline-tax scheme', 4, 'project', [F, E], 120, 2160, 0, 0, fed=3, era=(1983.17, 2000),
+   outputs="A wholesaler's gasoline sold without the taxes owed on it: about $400 a week kept, while it lasts"),
  J('sabotage', 'Sabotage a rival front, truck or boat', 5, 'strategy', [Sp, W], 126, 8, 6, 0, violence=1,
    outputs='Its output stopped for 2 to 4 weeks'),
  J('plant_informant', 'Plant an informant in a rival family', 5, 'strategy', [F, F], 126, 672, 0, 0, inputs='$300',
@@ -122,6 +134,25 @@ BYID = {j['id']: j for j in JOBS}
 
 # typical men by tier: (skill in the slot's own skill, experience level)
 TYPICAL = {0: (35, 0), 1: (42, 2), 2: (52, 3), 3: (55, 4), 4: (58, 5), 5: (60, 6)}
+
+# Played time (§6.7, design values, 27 December 2026): each job's real minutes at x1 when you play it in person, at
+# most 5 for a hustle or an order and 10 for a contract or a raid. A job's own length is its played minutes on the
+# citizen's clock (§4.1), five minutes to three game days; run automated, it takes 2 + 2 x (its chance of failing)
+# times as long (§6.1). Jobs that run on the calendar alone (a drive, a strike, an informant) are not listed.
+PLAY_MIN = dict(
+    steal_car=4, liquor_driver=5, liquor_own=5, numbers_slips=2, burglary=4, recruit_contact=3, sell_weed=3,
+    recruit_nightworkers=3, collect_debt=3,
+    car_theft_family=5, collections=4, deliveries=3, numbers_running=4, street_dealing=4, recruiting=4, lookout=3,
+    scouting=5, buy_guns=2, ration_stamps=4, toll_collector=4,
+    big_collections=4, racketeering=5, card_game=6, bookmaking=5, cut_parcel=5, escort=6, forge_papers=4,
+    forge_stamps=5, truck_hijack=5, truck_hijack_g=8, truck_hijack_e=10, dock_hijack=10, air_hijack=10,
+    jewelry_heist=8, safecracking=6, payroll_robbery=9, rob_game=6, bribe_delivery=3, intimidation=5, arson=6,
+    hit=10, hit_associate=8, raid=10, shakedown=5, bug_sweep=4,
+    coin_route=4, pass_bills=3, print_bills=6, place_machines=5)
+PACE_DAYS = 0.6                      # game days a minute of play covers on the citizen's clock (100 s a day)
+def auto_factor(p):
+    """How many times its played time a job takes automated, by its chance of success p."""
+    return 2.0 + 2.0 * (1.0 - p)
 
 def logistic(x):
     return 1 / (1 + math.exp(-x))

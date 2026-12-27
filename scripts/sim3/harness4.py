@@ -116,6 +116,21 @@ EXP = {                                         # the expansions sized (27 Decem
     'exp_slot_recall': _exp(slot=True, recall=True),    # with the slot, the crew comes home for a war
 }
 RANK.update(EXP)
+def _jobs(kw=None, **v4):
+    v3, x = EXP['exp']
+    return (dict(v3), dict(x, jobs=dict(kw or {}), **v4))
+JOBS = {                                        # the rules for jobs (27 December 2026) on 'exp': the scores' repeat rule,
+    # the men's skim by take, the soldiers' stipend, the pair rule, New York's seasons and the IRS's own case.
+    # 'jobs' is the design's values (§4.1, §5.5, §6.1, §7.9, §8.1, §8.4); the tests change one thing each
+    'jobs': _jobs(),                            # the AI goes on to the fifth score of a kind in a month, drawing attention
+    'jobs_stop3': _jobs(dict(repeat='stop3')),  # the AI stops at the third score of a kind in a month
+    'jobs_time': _jobs(dict(time_cap=True)),    # the crews' jobs fit the men's time, run automated
+    'jobs_noskim': _jobs(dict(skim=None)),      # no skim
+    'jobs_noirs': _jobs(dict(irs_own=False)),   # the IRS only joins a federal case, as before
+    'jobs_morale': _jobs(kickup_war=-5),        # in a war the Don lowers the floors 5 points: +1 morale a week
+    'jobs_tally': _jobs(dict(peace_tally=2)),   # a side sues once the war has cost it two seasons of its pre-war net
+}
+RANK.update(JOBS)
 CONFIGS.update(RANK)
 
 def make(name, seed, **over):
@@ -151,6 +166,8 @@ def one(args):
                    don=c.don, wings=c.wings, deco=c.deco, antiques={f: len(c.antiques[f]) for f in FAM},
                    grades={f: dict(s=c.mean_grade(f, 's'), c=c.mean_grade(f, 'c'), u=c.mean_grade(f, 'u')) for f in FAM},
                    perception={f: {b: c.perception(f, b) for b in c.perc[f]} for f in FAM})
+    if getattr(c, 'w4j', None) is not None and c.v4.get('jobs') is not None:
+        res['jobs'] = dict(w4j=c.w4j, lam={'%s|%s' % k: v for k, v in c.j4['lam'].items()})
     if hasattr(c, 'purse') and c.v4.get('by_rank'):
         res['rank'] = dict(end={f: dict(C=sum(c.purse[f]['C']), U=sum(c.purse[f]['U']), D=c.f[f].clean + c.f[f].dirty,
                                     C_clean=c.purse[f]['C'][0], U_clean=c.purse[f]['U'][0]) for f in FAM},

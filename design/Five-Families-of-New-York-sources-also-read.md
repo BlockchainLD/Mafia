@@ -1,6 +1,6 @@
 # Five Families of New York: sources also read
 
-The 283 saved sources read to cross-check the design's citations and not cited in its text, listed with the date of the revision read. The 360 cited are listed in the design's Appendix B.
+The 284 saved sources read to cross-check the design's citations and not cited in its text, listed with the date of the revision read. The 365 cited are listed in the design's Appendix B.
 
 - [145th Street Bridge](https://en.wikipedia.org/wiki/145th_Street_Bridge), revision of 2026-09-27
 - [21 Club](https://en.wikipedia.org/wiki/21_Club), revision of 2026-10-18
@@ -66,6 +66,7 @@ The 283 saved sources read to cross-check the design's citations and not cited i
 - [Continental Mark II](https://en.wikipedia.org/wiki/Continental_Mark_II), revision of 2026-05-22
 - [Corona, Queens](https://en.wikipedia.org/wiki/Corona%2C_Queens), revision of 2026-11-30
 - [Cotroni crime family](https://en.wikipedia.org/wiki/Cotroni_crime_family), revision of 2026-12-11
+- [Counterfeit money](https://en.wikipedia.org/wiki/Counterfeit_money), revision of 2026-12-10
 - [Cross Bronx Expressway](https://en.wikipedia.org/wiki/Cross_Bronx_Expressway), revision of 2026-10-06
 - [Cross-Harbor Rail Tunnel](https://en.wikipedia.org/wiki/Cross-Harbor_Rail_Tunnel), revision of 2026-11-23
 - [Cuban Revolution](https://en.wikipedia.org/wiki/Cuban_Revolution), revision of 2026-12-13
@@ -137,13 +138,13 @@ The 283 saved sources read to cross-check the design's citations and not cited i
 - [Jack Dragna](https://en.wikipedia.org/wiki/Jack_Dragna), revision of 2026-11-08
 - [Jamaica Race Course](https://en.wikipedia.org/wiki/Jamaica_Race_Course), revision of 2026-11-27
 - [Jewish-American organized crime](https://en.wikipedia.org/wiki/Jewish-American_organized_crime), revision of 2026-12-10
-- [Joe Adonis](https://en.wikipedia.org/wiki/Joe_Adonis), revision of 2026-10-05
 - [Joe Aiello](https://en.wikipedia.org/wiki/Joe_Aiello), revision of 2026-11-03
 - [John Jovino, oldest gun shop in New York City, closes permanently](https://untappedcities.com/2020/05/20/john-jovino-oldest-gun-shop-in-new-york-city-closes-permanently/), revision of 2026-12-13
 - [John Roselli](https://en.wikipedia.org/wiki/John_Roselli), revision of 2026-11-25
 - [Joseph Barbara](https://en.wikipedia.org/wiki/Joseph_Barbara), revision of 2025-12-31
 - [Joseph Biondo](https://en.wikipedia.org/wiki/Joseph_Biondo), revision of 2026-10-05
 - [Joseph P. Ryan](https://en.wikipedia.org/wiki/Joseph_P._Ryan), revision of 2026-10-26
+- [Jukebox](https://en.wikipedia.org/wiki/Jukebox), revision of 2026-11-30
 - [Kevlar](https://en.wikipedia.org/wiki/Kevlar), revision of 2026-12-13
 - [Kill Van Kull](https://en.wikipedia.org/wiki/Kill_Van_Kull), revision of 2026-11-20
 - [Killmeyer's, Charleston](https://forgotten-ny.com/2024/07/killmeyers-charleston/), revision of 2026-12-13
@@ -159,6 +160,7 @@ The 283 saved sources read to cross-check the design's citations and not cited i
 - [List of mayors of Newark, New Jersey](https://en.wikipedia.org/wiki/List_of_mayors_of_Newark,_New_Jersey), revision of 2026-09-07
 - [List of past Lucchese crime family mobsters](https://en.wikipedia.org/wiki/List_of_past_Lucchese_crime_family_mobsters), revision of 2026-12-08
 - [Little Italy, Manhattan](https://en.wikipedia.org/wiki/Little_Italy%2C_Manhattan), revision of 2026-12-07
+- [Loan shark](https://en.wikipedia.org/wiki/Loan_shark), revision of 2026-11-16
 - [Loehmann's](https://en.wikipedia.org/wiki/Loehmann%27s), revision of 2026-12-10
 - [Lombardi's Pizza](https://en.wikipedia.org/wiki/Lombardi%27s_Pizza), revision of 2026-10-24
 - [Long Island City](https://en.wikipedia.org/wiki/Long_Island_City), revision of 2026-12-04
@@ -186,7 +188,6 @@ The 283 saved sources read to cross-check the design's citations and not cited i
 - [Morrisania, Bronx](https://en.wikipedia.org/wiki/Morrisania%2C_Bronx), revision of 2026-12-05
 - [Moses Annenberg](https://en.wikipedia.org/wiki/Moses_Annenberg), revision of 2026-11-23
 - [Nevada](https://en.wikipedia.org/wiki/Nevada), revision of 2026-12-14
-- [New Jersey Casino Control Commission](https://en.wikipedia.org/wiki/New_Jersey_Casino_Control_Commission), revision of 2026-11-08
 - [New York City Department of Housing Preservation and Development](https://en.wikipedia.org/wiki/New_York_City_Department_of_Housing_Preservation_and_Development), revision of 2026-11-30
 - [New York City Department of Sanitation](https://en.wikipedia.org/wiki/New_York_City_Department_of_Sanitation), revision of 2026-11-23
 - [New York metropolitan area](https://en.wikipedia.org/wiki/New_York_metropolitan_area), revision of 2026-12-12
