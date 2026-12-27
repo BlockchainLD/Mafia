@@ -85,7 +85,9 @@ V4 = dict(
     war_rules=None,        # a diagnostic: values laid over rules_v13.json's war values
     treasury_pays=(),      # a diagnostic: cost lines the treasury pays alone, not shared with the men as v2's are
     by_rank=None,          # None; dict(capo=, underboss=): §7.9's kick-up rates, with each rank's purse buying what
-                           # §7.1 and §10.1 give it; or 'collapse', a check that must give v4's results exactly
+                           # §7.1 and §10.1 give it; or 'collapse', a check that must give v4's results exactly. With
+                           # keep=dict(C=(share in Act I, rise an act) or six shares by act, U=..., cap=): each capo's
+                           # and underboss's share of his week's take, after his kick-up, spent keeping up what he runs
 )
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
@@ -142,6 +144,10 @@ class City4(City3):
         self.ai_book = dict(forced=[])                 # the AI's own bookkeeping: not part of the state
         self.purse = {f: dict(C=[0.0, 0.0], U=[0.0, 0.0]) for f in FAM}   # the capos' and underbosses' (clean, dirty)
         self.p4 = {f: {} for f in FAM}                 # each purse's inflow, bills and purchases, by line
+        self._wk = {f: dict(C=0.0, U=0.0) for f in FAM}  # each purse's take this week: its inflow less its bills
+        self._wb = {f: dict(C=0.0, U=0.0) for f in FAM}  # and what it bought this week
+        self._wc = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}  # a losing week's loss, carried into the next weeks' take
+        self.act4 = {f: {X: dict(take=[0.0] * 6, keep=[0.0] * 6, buy=[0.0] * 6) for X in 'CU'} for f in FAM}   # by act
         self.p4_year = {f: [] for f in FAM}; self.p4_min = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}
         self._cw = {f: 0.6 for f in FAM}               # the crews' share of the week's income
         self._ctx = None                               # the purse a build() is paid from
@@ -166,7 +172,9 @@ class City4(City3):
         self._hide0 = {n: list(self.hideout[n]) for n in NB}
         self._cut = self._cuts(yfrac(self.week)) if self.v4['routes'] else {f: None for f in FAM}
         row = super().step()
-        if self.v4['by_rank'] and self.week % 52 == 0: self._rank_snapshot()
+        if self.v4['by_rank']:
+            self._keep_week()
+            if self.week % 52 == 0: self._rank_snapshot()
         return row
 
     def _rules_12(self, y, P, rec):
@@ -1479,6 +1487,39 @@ class City4(City3):
 
     def _p4(self, f, X, key, amount):
         d = self.p4[f]; k = X + ': ' + key; d[k] = d.get(k, 0.0) + amount
+        if X != 'D':
+            if key.startswith(('in: ', 'bills: ')): self._wk[f][X] += amount
+            elif key.startswith(('buy: ', 'spend: ')): self._wb[f][X] += amount
+
+    def _keep_week(self):
+        """§7.9's keep: out of the week's take, after his kick-up, each capo keeps up his crew's kit and his fronts, and
+        each underboss his neighborhood's buildings, at a share that rises each act (§7.14). It leaves the economy. A
+        losing week costs nothing, and its loss comes off the next weeks' take first, so that a bill paid once a season,
+        such as the taxes, counts against the share as a weekly one would."""
+        R = self._rank(); K = R.get('keep') if R else None
+        i = act_index(yfrac(self.week - 1))
+        for f in FAM:
+            if K and K.get('before'):            # a test: the same costs before the kick-up, the Don's take cut alike
+                men = self._wk[f]['C'] + self._wk[f]['U'] + self._wc[f]['D']
+                k = K['U']
+                self._wc[f]['D'] = min(0.0, men)
+                if men > 0:
+                    amt = min(K.get('cap', 1.0), k[i] if len(k) == 6 else k[0] + k[1] * i) * R['underboss'] / (1 - R['underboss']) * men
+                    F = self.f[f]; F.dirty -= amt
+                    if F.dirty < 0: F.clean += F.dirty; F.dirty = 0.0
+                    self._p4(f, 'D', 'keep: the family', amt)
+            for X in ('C', 'U'):
+                take = self._wk[f][X]; self._wk[f][X] = 0.0
+                A = self.act4[f][X]; A['take'][i] += take; A['buy'][i] += self._wb[f][X]; self._wb[f][X] = 0.0
+                if not K: continue
+                take += self._wc[f][X]; self._wc[f][X] = min(0.0, take)
+                if take <= 0: continue
+                k = K[X]
+                amt = min(K.get('cap', 1.0), k[i] if len(k) == 6 else k[0] + k[1] * i) * take
+                p = self.purse[f][X]
+                if X == 'C': p[1] -= amt; self._norm(p)                    # guns and ammunition: dirty cash first
+                else: p[0] -= amt; self._norm(p, clean_first=True)         # repairs and renewal: clean cash first
+                self._p4(f, X, 'keep: ' + ('kit and fronts' if X == 'C' else 'buildings'), amt); A['keep'][i] += amt
 
     def _norm(self, p, clean_first=False):
         if clean_first:

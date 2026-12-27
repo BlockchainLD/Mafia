@@ -1,10 +1,10 @@
 # Five Families of New York: economy simulation report
 
-**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, and on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank.** It records the second economy simulation (v2) and what the design took from it:
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank, and on 27 December 2026 for running costs by rank.** It records the second economy simulation (v2) and what the design took from it:
 - tests each fix the economy review proposed;
 - describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
 - recommends Manhattan's arc from the design and the gameplay it serves;
-- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16).
+- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16) and paying running costs (§17).
 
 Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
 
@@ -20,17 +20,17 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 | Does laundering bind? | Only in Act I and on Staten Island, which stays short until 1958. From Act II, cheap capacity covers 1.8–10 times what the other families need washed in the recommended run, and fees take 2.8–5.5% of dirty income. As first run it still covered 2.0 times in Act VI with all three capacity levers, because clean income grows with the white market | §5, §10 |
 | Is there a reason to expand early? | Yes, and it is land. Entering a rival's neighborhood in 1932 is worth 1.2–1.5 times entering at the 1946 plot release and 1.5–2.5 times entering in 1958, compared at a common date. But 22 of the 25 first plots sell in Act I, and with only the city's releases the map then freezes until 1946. Citizens selling plots keep it open | §6 |
 | Manhattan's arc | High in Act I, lowest in II, still down in III, then rising to a peak in VI. Slot machines, Dewey and the 1936–38 leadership gap, and the war's steel make the shape. Daytime trade and Wall Street set the level. Two changes make all of Manhattan's checks clear 1.5 points in all 16 seeds. First, the war takes four fifths of its steel rather than three fifths. Second, citizens sell plots, and in Manhattan those plots carry towers from 1946, so its late golden age is built | §7 |
-| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash. With v4's taxes, food, trucking and grade pay it ends with $10–34M, but the men pay four fifths of those bills. With each rank keeping its share and buying what §7.1 gives it, a family ends with $98–238M, 95% of it with its capos and underbosses, who spend 3–5% of what they keep | §8, §10, §15, §16 |
+| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash. With v4's taxes, food, trucking and grade pay it ends with $10–34M, but the men pay four fifths of those bills. With each rank keeping its share and buying what §7.1 gives it, a family ends with $98–238M, 95% of it with its capos and underbosses, who spend 3–5% of what they keep. With running costs at the design values from Act III, they spend 64–69% of it, and a family ends with $35–88M, about 18 years of its late net | §8, §10, §15, §16, §17 |
 | Draft 1.2's rules | Run in v3. Protection falls late against the ruling (Act VI's take 0.38 of v2's), the tighter hoard line never binds, family respect doesn't separate the families, and weapons, armor and cars take 0.25% of net | §14 |
-| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40–49 times a run in two samples of 16 seeds, all bought back at the peace, and by the squeeze from a falling holder. With each rank's purse at §7.9's default rates, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken | §14, §15, §16 |
+| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40–49 times a run in two samples of 16 seeds, all bought back at the peace, and by the squeeze from a falling holder. With each rank's purse at §7.9's default rates, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken, with running costs as without them | §14, §15, §16, §17 |
 | Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost, in v4 too ($71M in, $186M back at 10%) | §14, §15 |
 | Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
 | Draft 1.3's rules | Run in v4. The sinks take more of the money, not most; neighborhoods change hands only in a war, and the peace gives them back; Staten Island doesn't run away by sea; raising men holds the late odds; tax heat doesn't make laundering bind. The AI, blind to its pacts, fights a war a year, and in most both sides' morale collapses | §15 |
 | What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
 
 **Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
-1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15). With each rank keeping its share and buying what §7.1 gives it, the men's money piles up instead: $98–238M a family at 1999, 95% of it with the capos and underbosses, who spend 3–5% of what they keep after the bills (§16).
-2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15). At §7.9's default rates, with each rank buying from its own purse, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken (§16).
+1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15). With each rank keeping its share and buying what §7.1 gives it, the men's money piles up instead: $98–238M a family at 1999, 95% of it with the capos and underbosses, who spend 3–5% of what they keep after the bills (§16). Running costs that rise with the act, from Act III, take most of it: the capos and underbosses spend 64–69% of what they keep, and a family ends with $35–88M, about 18 years of its Act VI net, which is left for the expansions to take (§17).
+2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15). At §7.9's default rates, with each rank buying from its own purse, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken (§16). Running costs from Act III leave that as it is; charged from Act I, they starve the underbosses of the plots that keep rivals out, and more ground stays taken (§17).
 3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15).
 4. **Draft 1.3's rules,** run in v4 (§15), ask for an AI rule for weighing a pact, morale's values and whether a war should move the map; who pays the family's bills is settled (the design's §7.9). Draft 1.2's rulings, run in v3 (§14), were settled in draft 1.3.
 5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
@@ -869,7 +869,7 @@ The second sample:
 1. **The ranks' own purchases don't take their money.**
    - At the default rates a family ends 1999 with $147.5M (97.5–237.6) across its purses, against v4's treasury's $17.7M: $75.5M with its capos, $66.5M with its underbosses and $6.8M with its Don. The five families hold $771M.
    - The capos spend 3% of what they keep after their bills, the underbosses 4% and the Don 59%. Yet the family buys what v4's treasury bought, kind for kind ($68.7M a run against $68.3M). Payback and room limit the buying, not money: storefronts, housing, production and building levels are bought only where they pay back, and guns, armor, ammunition and cars cost the five families $3.4M a run over the whole game.
-   - The pile-up starts early. The five families' capos hold $9.9M at the end of Act I, $105M at the end of Act IV and $380M at 1999.
+   - The pile-up starts early. The five families' capos hold $9.9M in July 1934, early in Act II, $105M in June 1958 and $380M in April 1999.
    - Clean money doesn't bind: 71% of the capos' cash and 75% of the underbosses' is clean at 1999, and no purse ends a year in debt.
    - With the Don's take at a fifth, the underbosses end with $18M less and the Don with $15M more, but he spends 31% of his take, so the family still ends with $144.9M. Moving money up the chain doesn't spend it either.
 2. **At the default rates, more ground changes hands for good.** The Don's tenth is half what v4's treasury kept. He still buys most peaces (68.5 a run, against 71.1), but more wars end without one: 1.1 wars a run reach the two-year limit (0.06 in v4) and 0.25 end with a neighborhood ceded (none in v4). The squeeze opens 3.6 times a run (0.06 in v4). At 1999 another family holds 1.3 of the 25 home neighborhoods a run, and 5 at most, against 0.1. The second sample gives 2.1 against 0.1, with 1.75 wars a run at the limit and 6 squeezes. With the Don's take at a fifth, all of it falls back near v4's: 0.19 wars at the limit, no cession, 0.19 squeezes and 0.3 neighborhoods held.
@@ -889,6 +889,134 @@ The second sample:
 1. **Sinks for the capos and underbosses.** §7.1 means security, resources, property and the compound to take most of a family's money, but the purses that hold 95% of it spend 3–5%. Either their costs grow with what each rank earns and runs, or they get purchases that don't pay back.
 2. **The Don's share and the price of peace.** At the default rates the Don takes a tenth, and ground taken in a war sometimes stays taken; at a fifth almost every peace buys it back. Which the design wants bears on whether a war should move the map.
 3. **Act I's pace.** Buying from each rank's purse speeds the families' growth in Act I, and Staten Island's Act I check fails more often. To be retuned with the sinks.
+
+## 17. Running costs by rank
+
+**What it tests.** In §16 a family's capos and underbosses held 95% of its cash at 1999 and spent 3–5% of what they kept. The design now has each of them pay running costs out of what he keeps after his kick-up: a share of his week's take that rises with the act, none in Acts I and II, then 20%, 40%, 60% and 80% (the design's §7.9 and §7.14). Here those costs are added to §16's runs at the default rates, to see whether they take up the money, and from when they can be charged without moving the map.
+
+**How it is modeled** (city4.py, by_rank with keep set):
+- **The take** is what reaches a purse in the week, its share of the family's net and of the lines changed after v2's week, less its share of the bills (§16). Each week the capos' purse pays the act's share of its take for its crews' kit and fronts, dirty cash first, and the underbosses' purse for its neighborhoods' buildings and supply chains, clean cash first.
+- **The money leaves the economy.** In the model it buys nothing, so the crews' odds and the buildings' earnings stay as in §16.
+- **A losing week** costs nothing, and its loss comes off the next weeks' take first. The taxes fall due once a season, and without the carry the rest of the season would pay on its take before the tax: the design values would then come to 89% of the capos' take in Act VI and 91% of the underbosses', not 80%.
+- **The Don pays none,** and every capo and underboss pays in full: the design's slip, for a man who pays less, isn't modeled.
+- **The check.** With no running costs set, the code gives the same state as before: the same in five reference configurations of v3, v4 and §16, to 1937 in seed 3, and in §16's run to 1999 in seed 1.
+
+**The runs** (27 December 2026), 16 seeds to 1999 each: §16's at the default rates, with no running costs; the design values; a tenth in Acts I and II, then the design values; and 50% from Act I, rising 4 points an act to 70%. Three tests change one thing each: the capos alone pay, or the underbosses alone, as in the run from Act I; and the design values are paid before the kick-up, so that the Don's take pays the same share. A second sample, seeds 17 to 32, repeats §16's run and the design values. Ranges are the 10th to 90th percentile over families and seeds, except that the range of what force takes is the fewest and the most in a run.
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| By rank, no running costs | 309/320 | 140/144 | 70 | 49.1 (29–90) | 1.3 (5) | 16 | 0 | 6.6 |
+| Running costs at the design values | 308/320 | 139/144 | 70 | 49.3 (25–85) | 1.6 (5) | 75 | 52 | 7.0 |
+| A tenth in Acts I and II, then the design values | 309/320 | 135/144 | 72 | 50.2 (34–71) | 1.0 (5) | 96 | 26 | 8.1 |
+| From Act I: 50%, rising 4 points an act to 70% | 293/320 | 111/144 | 81 | 70.2 (53–105) | 5.9 (12) | 3467 | 3078 | 12.6 |
+| Test: as the row above, the capos alone paying | 309/320 | 140/144 | 70 | 49.1 (29–90) | 1.3 (5) | 16 | 0 | 6.6 |
+| Test: as above, the underbosses alone paying | 293/320 | 111/144 | 81 | 70.2 (53–105) | 5.9 (12) | 3467 | 3078 | 12.6 |
+| Test: the design values paid before the kick-up, so that the Don's take pays them too | 266/320 | 124/144 | 49 | 47.5 (35–60) | 14.3 (20) | 19648 | 18894 | 3.2 |
+
+How the wars end (a run, means):
+
+| Configuration | Peaces paid | Wars at the two-year limit | Ended by a cession | Squeezes |
+|---|---|---|---|---|
+| By rank, no running costs | 68.5 | 1.12 | 0.25 | 3.88 |
+| Running costs at the design values | 68.1 | 1.25 | 0.00 | 4.31 |
+| A tenth in Acts I and II, then the design values | 70.6 | 0.88 | 0.25 | 3.50 |
+| From Act I: 50%, rising 4 points an act to 70% | 79.6 | 0.88 | 0.00 | 5.75 |
+| Test: as the row above, the capos alone paying | 68.5 | 1.12 | 0.25 | 3.88 |
+| Test: as above, the underbosses alone paying | 79.6 | 0.88 | 0.00 | 5.75 |
+| Test: the design values paid before the kick-up, so that the Don's take pays them too | 39.6 | 6.56 | 2.44 | 18.75 |
+
+The second sample:
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| By rank, no running costs | 302/320 | 142/144 | 70 | 59.1 (37–83) | 2.1 (6) | 48 | 0 | 9.2 |
+| Running costs at the design values | 303/320 | 142/144 | 70 | 56.2 (34–85) | 1.8 (6) | 10 | 0 | 8.7 |
+
+| Configuration | Peaces paid | Wars at the two-year limit | Ended by a cession | Squeezes | Cash at 1999, $M a family | Years of net |
+|---|---|---|---|---|---|---|
+| By rank, no running costs | 67.8 | 1.75 | 0.19 | 6.19 | 147.7 | 47.9 |
+| Running costs at the design values | 67.9 | 1.44 | 0.00 | 5.75 | 54.2 | 17.9 |
+
+**Cash at 1999** ($M a family). Years of net: the family's cash over a year of its weekly net in Act VI. Deepest debt: the furthest any one purse fell below nothing at the end of a year, over the families and seeds.
+
+| Configuration | Capos' purses | Underbosses' purses | The Don's treasury | All three | Years of net | All five families, median | Deepest debt |
+|---|---|---|---|---|---|---|---|
+| By rank, no running costs | 75.5 (43.2–111.4) | 66.5 (47.0–108.0) | 6.8 (2.4–18.0) | 147.5 (97.5–237.6) | 47.8 (45.5–50.8) | 771 | none |
+| Running costs at the design values | 26.6 (14.6–40.5) | 20.8 (15.5–30.4) | 7.0 (2.0–16.9) | 54.5 (34.7–87.9) | 17.7 (16.4–20.6) | 292 | none |
+| A tenth in Acts I and II, then the design values | 26.3 (15.4–39.3) | 20.3 (15.0–30.5) | 6.8 (2.0–16.8) | 53.5 (35.8–86.3) | 17.4 (16.1–20.5) | 290 | none |
+| From Act I: 50%, rising 4 points an act to 70% | 24.2 (13.1–34.0) | 22.1 (14.2–27.9) | 5.6 (0.6–15.0) | 51.8 (28.0–75.1) | 16.7 (14.9–19.2) | 260 | none |
+| Test: as the row above, the capos alone paying | 23.9 (13.3–36.2) | 66.5 (47.0–108.0) | 6.8 (2.4–18.0) | 95.8 (67.8–163.9) | 31.7 (29.9–33.6) | 511 | none |
+| Test: as above, the underbosses alone paying | 76.1 (40.9–105.6) | 22.1 (14.2–27.9) | 5.6 (0.6–15.0) | 103.3 (55.6–146.3) | 33.2 (29.3–37.0) | 516 | none |
+| Test: the design values paid before the kick-up, so that the Don's take pays them too | 28.3 (11.8–38.9) | 20.5 (15.4–32.5) | 0.0 (−10.8–1.6) | 45.2 (25.7–69.6) | 16.3 (10.8–23.6) | 235 | −29.4 |
+
+**The capos' and underbosses' purses** over the game, a family's medians ($M): the take, the share of the bills, what is kept after them, the running costs, the purchases, the running costs' share of what is kept, the share spent (running costs and purchases) and the cash at 1999.
+
+| Configuration | Purse | Take | Bills | Kept | Running costs | Purchases | Running costs, share | Share spent | Cash at 1999 |
+|---|---|---|---|---|---|---|---|---|---|
+| By rank, no running costs | Capos' purses | 97.2 | −19.4 | 77.8 | — | 1.9 | — | 3% (2–3%) | 75.5 |
+|  | Underbosses' purses | 88.2 | −19.1 | 68.9 | — | 2.7 | — | 4% (4–6%) | 66.5 |
+| Running costs at the design values | Capos' purses | 97.9 | −19.7 | 78.2 | 49.4 | 2.0 | 62% | 64% (62–67%) | 26.6 |
+|  | Underbosses' purses | 88.5 | −19.2 | 69.4 | 46.0 | 2.7 | 64% | 69% (67–73%) | 20.8 |
+| From Act I: 50%, rising 4 points an act to 70% | Capos' purses | 98.0 | −19.3 | 78.4 | 51.9 | 2.1 | 66% | 69% (68–70%) | 24.2 |
+|  | Underbosses' purses | 95.0 | −20.5 | 74.9 | 50.4 | 2.3 | 67% | 70% (66–74%) | 22.1 |
+
+**A purse's week, by act,** at the design values ($ a week, a family's purse, medians). Kept: the take after the bills. Left: what stays in the purse after the running costs and purchases.
+
+| Purse | Act I | Act II | Act III | Act IV | Act V | Act VI |
+|---|---|---|---|---|---|---|
+| Capos' purses, kept | 13,149 | 9,934 | 12,856 | 17,698 | 22,446 | 28,822 |
+| Capos' purses, running costs | 0 | 0 | 2,565 | 7,079 | 13,468 | 23,057 |
+| Capos' purses, left | 12,131 | 9,683 | 10,028 | 10,136 | 8,328 | 5,069 |
+| Capos' purses, running costs over kept | 0% | 0% | 20% | 40% | 60% | 80% |
+| Underbosses' purses, kept | 7,028 | 5,500 | 8,096 | 13,227 | 20,455 | 27,702 |
+| Underbosses' purses, running costs | 0 | 0 | 1,615 | 5,291 | 12,273 | 22,161 |
+| Underbosses' purses, left | 6,389 | 4,922 | 5,961 | 7,530 | 7,029 | 4,750 |
+| Underbosses' purses, running costs over kept | 0% | 0% | 20% | 40% | 60% | 80% |
+
+**Who buys the family's ground** ($M a run, all five families, medians): the underbosses buy the plots and housing on their own ground, among them the plots that keep a rival out, and the Don buys on another family's (§16).
+
+| Configuration | Underbosses' plots | Underbosses' housing | The Don's plots on another's ground | The Don's housing there | The price of peace paid | Brooklyn's wars won a run | Brooklyn's neighborhoods at 1999, median |
+|---|---|---|---|---|---|---|---|
+| By rank, no running costs | 5.6 | 7.2 | 0.8 | 1.4 | 6.6 | 15.3 | 5 |
+| From Act I: 50%, rising 4 points an act to 70% | 4.9 | 5.0 | 0.9 | 3.3 | 12.6 | 24.5 | 6 |
+| Test: as above, the underbosses alone paying | 4.9 | 5.0 | 0.9 | 3.3 | 12.6 | 24.5 | 6 |
+| Running costs at the design values | 5.3 | 6.9 | 0.8 | 1.4 | 7.0 | 16.2 | 5 |
+
+**What the runs show:**
+1. **The running costs take up most of what the capos and underbosses keep.** At the design values the capos pay 62% of what they keep after their bills and the underbosses 64%, and the share in each act is the design value. With their purchases they spend 64% and 69% of it, against 3% and 4% in §16. Counting the Don's take, the family spends 66% (63–68%) of what it keeps after its bills, against 9%.
+   - A family ends 1999 with $54.5M (34.7–87.9) across its purses, against $147.5M, and the five families with $292M, against $771M. That is 17.7 years of a family's net in Act VI, against 47.8, and 87% of it is with the capos and underbosses. No purse ends a year in debt.
+   - What the purses buy doesn't change: $70.4M a run against $68.7M, kind for kind. Payback and room limit it, not cash (§16), so the running costs come out of money that would have sat.
+   - The take grows, and the running costs take the growth. A family's capos keep $13,149 a week in Act I and $28,822 in Act VI, and have $12,131 and $5,069 left after their running costs and purchases. Its underbosses keep $7,028 and $27,702, and have $6,389 and $4,750 left.
+   - What is left still piles up, act by act. The five families' capos and underbosses hold $36M in June 1939, $123M in June 1958 and $248M in April 1999; without the running costs they hold $36M, $175M and $719M.
+2. **Charged from Act III, they leave the map where §16 had it.** The runs are §16's until 1939. Even so, an act check compares a family's share in its act with its share in the others, so Act I's checks can move too.
+   - 308 and 303 of 320 act checks pass in the two samples, against 309 and 302.
+   - Force takes 49.3 and 56.2 neighborhoods a run, against 49.1 and 59.1. Paired seed by seed over the 32 seeds, that is 1.4 fewer a run (standard error 1.5).
+   - At 1999 another family holds 1.6 and 1.8 home neighborhoods a run, against 1.3 and 2.1. No war ends with a neighborhood ceded, against 0.25 and 0.19 a run.
+   - In one run Manhattan is above a third of the city's power for 67 weeks, and that run fails the check that no family stays there long. In the other 31 runs no family is above a third for more than 9 weeks.
+3. **Charged from Act I, they move it.** At 50% from Act I, rising 4 points an act to 70%:
+   - 293 of 320 act checks pass, and 111 of 144 other checks.
+   - Force takes 70.2 neighborhoods a run, and at 1999 another family holds 5.9 home neighborhoods a run, 12 at most.
+   - A family is above a third of the city's power for 3,467 weeks over the 16 runs, 3,078 of them against a coalition.
+
+   The tests place the cause, and a cheaper start gains little:
+   - **The underbosses' cash.** With the capos alone paying from Act I, every seed ends in §16's state: the same map, the same treasuries and the same checks. The capos' cash never limits what they buy. With the underbosses alone paying, every seed ends in the state of both paying.
+   - **What it buys.** Paying from Act I, the underbosses buy $4.9M of plots and $5.0M of housing a run, against $5.6M and $7.2M. The Don then buys $3.3M of housing on other families' ground, against $1.4M, and pays $12.6M for peace, against $6.6M. Brooklyn wins 24.5 wars a run, against 15.3, and holds up to 15 neighborhoods at 1999.
+   - **A tenth in Acts I and II** leaves the act checks and the map as they are, with 309 of 320 act checks passing and 1.0 home neighborhoods held. But Staten Island's rise with Fresh Kills fails in 9 seeds of 16, against 4, and the tenth gains little: a family ends with $53.5M, against $54.5M, since the early acts' take is small.
+4. **The Don's take has to stay free of them.** Paid before the kick-up, so that the Don's take pays the same share, the design values leave him short of the price of peace:
+   - 39.6 peaces are paid a run, against 68.1. 6.56 wars reach the two-year limit and 2.44 end with a neighborhood ceded, and the squeeze opens 18.75 times a run.
+   - At 1999 another family holds 14.3 home neighborhoods a run, 20 at most, and 266 of 320 act checks pass.
+   - The median family's treasury ends 1999 with $0.0M, and one falls $29.4M into debt at a year's end.
+
+**What it means for the design:**
+- **Most of the capos' and underbosses' money now goes where §7.1 wants it:** keeping up their crews' guns, armor and cars and their neighborhoods' buildings and supply chains, more as each earns more. What they buy outright, they still buy for payback.
+- **Acts I and II stay free.** While the families build up their ground, the underbosses' cash buys the plots that keep rivals out. Charged then, rivals buy in and the wars run on. The capos' cash limits nothing then, so their costs could start in Act I without moving the map, though the early acts' take is small.
+- **The Don's take stays free,** so that he can pay the price of peace.
+- **What is left is for the expansions:** a family still ends with about 18 years of its Act VI net.
+
+**What the runs ask of the design** (recorded in its §15.3 and §15.4):
+1. **The expansions against what is left.** A family ends 1999 with $35–88M, about 18 years of its Act VI net. The expansions, the design's largest sink, are to be sized against it (§3.12). As simulated, Lansky's stakes return more than they cost (§14, §15).
+2. **What the running costs buy.** In the model the money leaves and buys nothing. In the game it is the crews' guns, armor and cars and the buildings' repairs: itemized, it should keep the gear and the buildings at par, as the model assumes.
+3. **The capos in Acts I and II.** Whether their running costs should start in Act I, since their cash limits nothing then.
 
 ## Files
 
@@ -910,4 +1038,5 @@ Paths are from the repository's root.
 - **Simulation v4:** scripts/sim3/ (city4.py the model, data/rules_v13.json the rules and their assumptions, harness4.py the build checks, the runs and the diagnostics, analyze4.py the tables, levels4.py what building levels cost, odds4.py the odds of draft 1.3 and its tables by act); v2's city2.py and v3's city3.py carry two hooks for the diagnostics, which change nothing with the diagnostics off
 - **v4 results:** econ_out/v4/ (results.md and results_summary.json, the tables; odds4_tables.json; smoke.json, determinism.json and odds4_check.json, the build checks)
 - **The sinks by rank:** scripts/sim3/city4.py (the purses, with by_rank set), harness4.py (the configurations in RANK, and run17 for the second sample) and analyze_rank.py (the tables); econ_out/v4/rank_results.md and rank_summary.json (the tables)
+- **Running costs by rank:** scripts/sim3/city4.py (the running costs, with keep set in by_rank), harness4.py (the configurations in KEEP) and analyze_keep.py (the tables); econ_out/v4/keep_results.md and keep_summary.json (the tables)
 - **Not in the repository:** the raw results of the runs, v4's included (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.

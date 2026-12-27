@@ -64,6 +64,22 @@ RANK = {                                        # the sinks by rank (run on 26 D
     'by_rank_reserve': ({}, dict(by_rank=dict(capo=0.20, underboss=0.10, start='split', reserve='share'))),   # the
                                                     # family's reserve as v2's in all, split by share
 }
+def _keep(c, u, cap=0.9, **kw):
+    return ({}, dict(by_rank=dict(capo=0.20, underboss=0.10, start='split', keep=dict(C=c, U=u, cap=cap), **kw)))
+KEEP = {                                        # running costs (27 December 2026): each capo's and underboss's share
+    # of his week's take, after his bills and kick-up, spent keeping up what he runs, a losing week's loss carried into
+    # the next weeks; (share in Act I, rise an act) or six shares by act. 'keep' is the design's values (§7.9, §7.14)
+    'keep': _keep([0, 0, 0.2, 0.4, 0.6, 0.8], [0, 0, 0.2, 0.4, 0.6, 0.8]),
+    'keep_early10': _keep([0.1, 0.1, 0.2, 0.4, 0.6, 0.8], [0.1, 0.1, 0.2, 0.4, 0.6, 0.8]),   # a tenth in Acts I and II
+    'keep_50_4': _keep((0.50, 0.04), (0.50, 0.04)),                            # from Act I, 50% rising to 70%
+    # what drives the takeovers: one thing changed from keep_50_4 in each
+    'keep_t_capos': _keep((0.50, 0.04), (0.0, 0.0)),                           # the capos alone pay
+    'keep_t_under': _keep((0.0, 0.0), (0.50, 0.04)),                           # the underbosses alone pay
+    # and one changed from keep: the same shares before the kick-up, so that the Don's take pays them too
+    'keep_before': ({}, dict(by_rank=dict(capo=0.20, underboss=0.10, start='split', keep=dict(
+        C=[0, 0, 0.2, 0.4, 0.6, 0.8], U=[0, 0, 0.2, 0.4, 0.6, 0.8], cap=0.9, before=True)))),
+}
+RANK.update(KEEP)
 CONFIGS.update(RANK)
 
 def make(name, seed, **over):
@@ -102,7 +118,7 @@ def one(args):
     if hasattr(c, 'purse') and c.v4.get('by_rank'):
         res['rank'] = dict(end={f: dict(C=sum(c.purse[f]['C']), U=sum(c.purse[f]['U']), D=c.f[f].clean + c.f[f].dirty,
                                     C_clean=c.purse[f]['C'][0], U_clean=c.purse[f]['U'][0]) for f in FAM},
-                           lines=c.p4, year=c.p4_year, low=c.p4_min, crew_share=c._cw)
+                           lines=c.p4, year=c.p4_year, low=c.p4_min, crew_share=c._cw, acts=c.act4)
     return res
 
 def run(names, end=1999.99, seeds=SEEDS, suffix=''):
