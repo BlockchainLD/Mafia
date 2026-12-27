@@ -1,10 +1,10 @@
 # Five Families of New York: economy simulation report
 
-**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank, and on 27 December 2026 for running costs by rank.** It records the second economy simulation (v2) and what the design took from it:
+**Report of 15 December 2026, revised for draft 1.2 and simulation v3, on 22 December 2026 for draft 1.3 and simulation v4, on 23 December 2026 for draft 1.4, on 24 December 2026 for simulation v4's runs, on 26 December 2026 for the decision on who pays the family's bills and for the sinks by rank, and on 27 December 2026 for running costs by rank and for the expansions by rank.** It records the second economy simulation (v2) and what the design took from it:
 - tests each fix the economy review proposed;
 - describes and runs a fuller simulation of the city's economy, with heat and its price, bribes, raids, the cost of laundering, storefront modes, staples, land, hideouts and expansion from 1931;
 - recommends Manhattan's arc from the design and the gameplay it serves;
-- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16) and paying running costs (§17).
+- records the recommended run (§10), what draft 1.1 adopted (§11), the first simulation's results (§12), simulation v3, which runs draft 1.2's rulings (§14), and simulation v4, which runs draft 1.3's rules (§15), also with each rank buying from its own purse (§16), paying running costs (§17) and buying parts in the expansions (§18).
 
 Draft 1.4 consolidates draft 1.3 without changing its rules, so v4 carries 1.4's rules too. The design keeps the starting numbers and a short summary of what the simulations show (its §7.14); the runs and their results are here.
 
@@ -20,18 +20,19 @@ Money is in 1931 dollars a week unless stated. Numbers the design doesn't fix ye
 | Does laundering bind? | Only in Act I and on Staten Island, which stays short until 1958. From Act II, cheap capacity covers 1.8–10 times what the other families need washed in the recommended run, and fees take 2.8–5.5% of dirty income. As first run it still covered 2.0 times in Act VI with all three capacity levers, because clean income grows with the white market | §5, §10 |
 | Is there a reason to expand early? | Yes, and it is land. Entering a rival's neighborhood in 1932 is worth 1.2–1.5 times entering at the 1946 plot release and 1.5–2.5 times entering in 1958, compared at a common date. But 22 of the 25 first plots sell in Act I, and with only the city's releases the map then freezes until 1946. Citizens selling plots keep it open | §6 |
 | Manhattan's arc | High in Act I, lowest in II, still down in III, then rising to a peak in VI. Slot machines, Dewey and the 1936–38 leadership gap, and the war's steel make the shape. Daytime trade and Wall Street set the level. Two changes make all of Manhattan's checks clear 1.5 points in all 16 seeds. First, the war takes four fifths of its steel rather than three fifths. Second, citizens sell plots, and in Manhattan those plots carry towers from 1946, so its late golden age is built | §7 |
-| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash. With v4's taxes, food, trucking and grade pay it ends with $10–34M, but the men pay four fifths of those bills. With each rank keeping its share and buying what §7.1 gives it, a family ends with $98–238M, 95% of it with its capos and underbosses, who spend 3–5% of what they keep. With running costs at the design values from Act III, they spend 64–69% of it, and a family ends with $35–88M, about 18 years of its late net | §8, §10, §15, §16, §17 |
+| Money | Still piles up. With citizens' plots each family invests $7.8–11.9M over the game, 3.7–5.8% of its net, and ends 1999 with $19–47M in cash. With v4's taxes, food, trucking and grade pay it ends with $10–34M, but the men pay four fifths of those bills. With each rank keeping its share and buying what §7.1 gives it, a family ends with $98–238M, 95% of it with its capos and underbosses, who spend 3–5% of what they keep. With running costs at the design values from Act III, they spend 64–69% of it, and a family ends with $35–88M, about 18 years of its late net. With Lansky's parts bought by the capos and underbosses as well, the family spends 84–92% of what it keeps and ends with $10–37M, about 7 years | §8, §10, §15, §16, §17, §18 |
 | Draft 1.2's rules | Run in v3. Protection falls late against the ruling (Act VI's take 0.38 of v2's), the tighter hoard line never binds, family respect doesn't separate the families, and weapons, armor and cars take 0.25% of net | §14 |
-| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40–49 times a run in two samples of 16 seeds, all bought back at the peace, and by the squeeze from a falling holder. With each rank's purse at §7.9's default rates, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken, with running costs as without them | §14, §15, §16, §17 |
-| Lansky's stakes as a sink? | No. At 5% or 10% a year they return more than they cost, in v4 too ($71M in, $186M back at 10%) | §14, §15 |
+| Can a neighborhood change hands? | Not by earnings alone: a rival reaches at most 0.95 of the holder's take. With sabotage by every family, 15 times a run, too freely for history's shape. In v4, by force in a war, 40–49 times a run in two samples of 16 seeds, all bought back at the peace, and by the squeeze from a falling holder. With each rank's purse at §7.9's default rates, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken, with running costs and the expansions as without them | §14, §15, §16, §17, §18 |
+| Lansky's stakes as a sink? | Not as v4 had them: at 5% or 10% a year they return more than they cost ($71M in, $186M back at 10%). Bought by rank at a year to four years of the family's net a part, returning 2% a year, they take $31M a family net, the most after the running costs; at 4% they nearly pay for themselves | §14, §15, §18 |
+| A venue's crew in a capo slot? | No. It fills the family's barracks, and one family runs away with the map in 4 of 32 runs, against 1 with the crew living at the venue | §18 |
 | Is the simulation deterministic? | v2 is not, across processes; v3 is, and replays its commands exactly | §14 |
 | Draft 1.3's rules | Run in v4. The sinks take more of the money, not most; neighborhoods change hands only in a war, and the peace gives them back; Staten Island doesn't run away by sea; raising men holds the late odds; tax heat doesn't make laundering bind. The AI, blind to its pacts, fights a war a year, and in most both sides' morale collapses | §15 |
 | What still fails? | In the recommended run, 2 of 320 seed-checks, each in one seed: Queens holding in Act III, where the margin is thin, and Staten Island squeezed after 1996. Staten Island's share rises with Fresh Kills in every seed, but by less than the check's 15% in 2 | §9 |
 
 **Where it stands.** Draft 1.1 adopts every recommended change (§11). Still open:
-1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15). With each rank keeping its share and buying what §7.1 gives it, the men's money piles up instead: $98–238M a family at 1999, 95% of it with the capos and underbosses, who spend 3–5% of what they keep after the bills (§16). Running costs that rise with the act, from Act III, take most of it: the capos and underbosses spend 64–69% of what they keep, and a family ends with $35–88M, about 18 years of its Act VI net, which is left for the expansions to take (§17).
-2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15). At §7.9's default rates, with each rank buying from its own purse, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken (§16). Running costs from Act III leave that as it is; charged from Act I, they starve the underbosses of the plots that keep rivals out, and more ground stays taken (§17).
-3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15).
+1. **Sinks at family scale.** The largest open problem: even with citizens' plots, a family invests only 4–6% of its net (§8). Weapons, armor and cars add 0.25%, and Lansky's stakes, if they pay, add cash (§14). v4's bills and wars cut the families' cash at 1999 by a third, but the men pay four fifths of the bills, and building levels return ten times their cost; charged to the treasury alone, they put four of five families in debt by Act V (§15). With each rank keeping its share and buying what §7.1 gives it, the men's money piles up instead: $98–238M a family at 1999, 95% of it with the capos and underbosses, who spend 3–5% of what they keep after the bills (§16). Running costs that rise with the act, from Act III, take most of it: the capos and underbosses spend 64–69% of what they keep, and a family ends with $35–88M, about 18 years of its Act VI net, which is left for the expansions to take (§17). Lansky's parts, bought by the capos and underbosses from Act III, take 64% of it, and a family ends with $10–37M, about 7 years (§18).
+2. **Ground doesn't change hands for good** (§13). Earnings alone don't open the overthrow, and sabotage opens it too freely (§14). In v4 the squeeze opens against a falling holder, and force takes ground the peace gives back (§15). At §7.9's default rates, with each rank buying from its own purse, the Don can't always buy peace, and 1–2 home neighborhoods a run stay taken (§16). Running costs from Act III leave that as it is; charged from Act I, they starve the underbosses of the plots that keep rivals out, and more ground stays taken (§17). The expansions leave the map as it is while a venue's crew lives at the venue (§18).
+3. **A runaway test** against a family that tries, AI or player (§13). One AI family can't conquer alone with v3's tools (§14), nor Staten Island by sea in v4; but when Manhattan dodges its taxes and falls, Brooklyn or Queens stays above a third of the city's power for years in most runs, coalitions and all (§15). A venue's crew quartered in one of the family's capo slots sets one family running away in 4 of 32 runs, against 1 without the expansions, as its barracks fill and the AI builds wings (§18).
 4. **Draft 1.3's rules,** run in v4 (§15), ask for an AI rule for weighing a pact, morale's values and whether a war should move the map; who pays the family's bills is settled (the design's §7.9). Draft 1.2's rulings, run in v3 (§14), were settled in draft 1.3.
 5. **Daytime trade and Wall Street,** the design curves that set Manhattan's level, to be tuned last against the act checks (§7).
 
@@ -1018,6 +1019,180 @@ The second sample:
 2. **What the running costs buy.** In the model the money leaves and buys nothing. In the game it is the crews' guns, armor and cars and the buildings' repairs: itemized, it should keep the gear and the buildings at par, as the model assumes.
 3. **The capos in Acts I and II.** Whether their running costs should start in Act I, since their cash limits nothing then.
 
+## 18. The expansions by rank
+
+**What it tests.** In §17 a family ended 1999 with $54.5M (34.7–87.9) across its purses, 17.7 years of its net in Act VI, 87% of it with the capos and underbosses. The design makes the expansions the largest sink after the running costs: from Act III a family's capos and underbosses buy parts in Lansky's venues with their own money, and each venue takes a crew out of the city (the design's §3.12 and §7.14). Here the parts are added to §17's runs at the design values, to see whether they take most of what is left without moving the map.
+
+**How it is modeled** (city4.py, by_rank with stakes set):
+- **The venues.** Parts are sold from Act III: in Havana until 1959, in Las Vegas from December 1946 to mid-1979, and in Atlantic City from May 1978, up to four a venue for each family. A family's first part in Atlantic City needs the Atlantic City family's permission, a season of the family's net, which the Don pays from his clean cash.
+- **A part** costs seasons of the family's net at its last season's rate: 4 in Havana, 8 in Las Vegas and 16 in Atlantic City. It returns 2% of its price a year while its venue lasts, shared among its buyers by what each paid. Havana's parts are lost in 1959, and Las Vegas's in 1979, when Operation Strawman exposes the skim. Atlantic City's are kept.
+- **The buyers.** The capos' and underbosses' purses pay, each with what it holds above a year of its share of the family's bills. A family buys at most one part a season, in the oldest venue open to it where it holds fewer than four.
+- **The crew.** A venue where a family holds a part takes a capo and 12 soldiers out of the city, paid a guard's wage among the family's bills, and a family posts one only if it keeps 36 soldiers at home. The crew lives at the venue: it takes none of the family's capo slots, and the family recruits to fill its crews at home again. A quarter of Havana's crew is lost in 1959.
+- **The check.** With no stakes set, the code gives the same state as before: §17's run to 1999 in seed 1, and to 1940 in seed 3.
+
+**The runs** (27 December 2026), 16 seeds to 1999 each: §17's at the design values, with no stakes; the expansions at the design values; and six tests, each changing one thing: a part returns 4% a year; Las Vegas's parts are never lost; three seasons a part and three a venue; the Don's take alone buys the parts; the men buy in from Act I; no crew is posted at a venue. Six more put a venue's crew in one of the family's capo slots, as the design first had it (its §5.4): alone; with no men leaving; and with four AI habits tried against what the slot did to the map. With the slot, the AI builds a wing for the crew, buys in only at peace, posts a new crew only with 24 men to spare beyond the 48 it needs, or brings the crew home for a war. A second sample, seeds 17 to 32, repeats §17's run, the design values, the slot, the slot with no men leaving, and no crew. Ranges are the 10th to 90th percentile over families and seeds, except that the range of what force takes is the fewest and the most in a run.
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | 308/320 | 139/144 | 70 | 49.3 (25–85) | 1.6 (5) | 75 | 52 | 7.0 |
+| The expansions at the design values | 303/320 | 140/144 | 71 | 45.4 (26–80) | 1.1 (5) | 16 | 0 | 6.5 |
+| Test: the venue's crew in a capo slot | 304/320 | 139/144 | 70 | 57.1 (28–94) | 2.1 (10) | 249 | 105 | 8.7 |
+| Test: a part returns 4% a year | 306/320 | 139/144 | 70 | 49.6 (27–82) | 2.6 (10) | 1107 | 838 | 6.9 |
+| Test: Las Vegas's parts are never lost | 305/320 | 140/144 | 72 | 47.2 (29–87) | 1.7 (5) | 19 | 0 | 6.6 |
+| Test: three seasons a part, three a venue | 307/320 | 135/144 | 71 | 51.0 (37–80) | 1.9 (8) | 254 | 145 | 7.7 |
+| Test: the Don's take alone buys the parts | 310/320 | 140/144 | 69 | 52.1 (26–94) | 1.9 (7) | 375 | 293 | 8.1 |
+| Test: the men buy in from Act I | 304/320 | 139/144 | 72 | 46.4 (25–74) | 1.6 (8) | 125 | 60 | 7.2 |
+| Test: no crew posted at a venue | 311/320 | 141/144 | 71 | 43.3 (25–72) | 0.7 (5) | 298 | 214 | 7.2 |
+
+**The venue's crew in a capo slot.** With the slot, a family's six home crews, its Newark crew and its venue's crew fill its four barracks, so the first neighborhood it takes outside its home borough has no capo unless it builds a wing. Wings: built a family over the game, mean. Unguarded weeks: the weeks a neighborhood held outside the home borough had no capo, summed over the neighborhoods, a run.
+
+| Configuration | Act checks | Taken by force a run | Held by another family at 1999, a run | Wings a family | Unguarded weeks | Weeks above a third | Runs that fail |
+|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | 308/320 | 49.3 | 1.6 | 0.42 | 22.0 | 75 | 1 |
+| The expansions at the design values | 303/320 | 45.4 | 1.1 | 0.41 | 27.2 | 16 | 0 |
+| The crew in a capo slot | 304/320 | 57.1 | 2.1 | 0.88 | 63.3 | 249 | 1 |
+| The slot, but no men leave | 301/320 | 76.6 | 5.6 | 1.32 | 95.9 | 5268 | 6 |
+| The slot, and the AI builds a wing for the crew | 291/320 | 65.3 | 2.8 | 1.45 | 39.6 | 1592 | 2 |
+| The slot, and the AI buys in only at peace | 301/320 | 57.2 | 2.8 | 1.04 | 64.8 | 596 | 2 |
+| The slot, and a new crew only with two crews to spare | 293/320 | 67.8 | 3.2 | 1.00 | 68.6 | 889 | 3 |
+| The slot, and the crew comes home for a war | 298/320 | 65.8 | 3.4 | 1.19 | 18.1 | 1856 | 2 |
+
+**How wars end** (a run, means):
+
+| Configuration | Peaces paid | Wars at the two-year limit | Ended by a cession | Squeezes | Unguarded weeks |
+|---|---|---|---|---|---|
+| Running costs, no stakes | 68.1 | 1.25 | 0.00 | 4.31 | 22.0 |
+| The expansions at the design values | 69.8 | 0.62 | 0.38 | 3.56 | 27.2 |
+| Test: the venue's crew in a capo slot | 68.4 | 1.31 | 0.06 | 2.38 | 63.3 |
+| Test: a part returns 4% a year | 67.4 | 1.62 | 0.50 | 5.81 | 28.9 |
+| Test: Las Vegas's parts are never lost | 69.5 | 0.94 | 0.19 | 3.75 | 27.4 |
+| Test: three seasons a part, three a venue | 68.4 | 1.56 | 0.06 | 4.75 | 29.1 |
+| Test: the Don's take alone buys the parts | 66.1 | 1.75 | 0.44 | 4.94 | 28.4 |
+| Test: the men buy in from Act I | 70.0 | 0.94 | 0.25 | 3.19 | 25.5 |
+| Test: no crew posted at a venue | 69.9 | 0.44 | 0.12 | 2.00 | 21.6 |
+
+**A second sample, seeds 17 to 32:**
+
+| Configuration | Act checks | Other checks | Wars a run | Taken by force a run (range) | Held by another family at 1999, a run (most) | Weeks above a third, 16 runs | Coalition weeks | The price of peace paid, $M a run |
+|---|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | 303/320 | 142/144 | 70 | 56.2 (34–85) | 1.8 (6) | 10 | 0 | 8.7 |
+| The expansions at the design values | 302/320 | 138/144 | 70 | 54.2 (37–101) | 2.8 (10) | 193 | 91 | 8.0 |
+| Test: the venue's crew in a capo slot | 304/320 | 135/144 | 70 | 69.8 (39–113) | 3.8 (12) | 3358 | 2981 | 9.6 |
+| Test: the capo slot, but no men leave | 301/320 | 138/144 | 70 | 65.3 (33–97) | 3.3 (10) | 437 | 234 | 10.8 |
+| Test: no crew posted at a venue | 305/320 | 138/144 | 70 | 47.2 (32–76) | 1.3 (5) | 63 | 0 | 7.8 |
+
+| Configuration | Peaces paid | Wars at the two-year limit | Ended by a cession | Squeezes | Cash at 1999, $M a family | Years of net | Taken | Runs that fail the runaway check |
+|---|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | 67.9 | 1.44 | 0.00 | 5.75 | 54.2 | 17.9 | — | 0 |
+| The expansions at the design values | 67.1 | 2.12 | 0.19 | 6.38 | 22.1 | 6.9 | 63% | 1 |
+| Test: the venue's crew in a capo slot | 66.7 | 2.44 | 0.00 | 8.00 | 17.5 | 6.1 | 69% | 3 |
+| Test: the capo slot, but no men leave | 67.8 | 1.50 | 0.12 | 4.69 | 17.9 | 6.1 | 68% | 1 |
+| Test: no crew posted at a venue | 68.7 | 0.44 | 0.12 | 2.62 | 18.0 | 6.8 | 63% | 0 |
+
+**Paired, seed by seed, over both samples,** against §17's run without stakes: the change in neighborhoods taken by force a run, and in home neighborhoods another family holds at 1999.
+
+| Configuration | Seeds | Taken by force (standard error) | More, fewer | Home neighborhoods held at 1999 (standard error) | Runs that fail the runaway check |
+|---|---|---|---|---|---|
+| The expansions at the design values | 32 | −2.9 (4.4) | 11, 18 | +0.2 (0.6) | 1 of 32 |
+| Test: the venue's crew in a capo slot | 32 | +10.7 (5.5) | 22, 10 | +1.2 (0.8) | 4 of 32 |
+| Test: the capo slot, but no men leave | 32 | +18.2 (5.2) | 24, 8 | +2.8 (0.8) | 7 of 32 |
+| Test: no crew posted at a venue | 32 | −7.5 (3.5) | 11, 21 | −0.7 (0.5) | 1 of 32 |
+
+**Cash at 1999** ($M a family). Years of net: the family's cash over a year of its weekly net in Act VI. Taken: the share of the cash §17's run ends with, family by family and seed by seed, that this run doesn't. Deepest debt: the furthest any one purse fell below nothing at the end of a year.
+
+| Configuration | Capos' purses | Underbosses' purses | The Don's treasury | All three | Years of net | All five families, median | Taken | Deepest debt |
+|---|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | 26.6 (14.6–40.5) | 20.8 (15.5–30.4) | 7.0 (2.0–16.9) | 54.5 (34.7–87.9) | 17.7 (16.4–20.6) | 292 | — | none |
+| The expansions at the design values | 7.7 (3.0–11.7) | 6.5 (3.1–10.6) | 5.4 (1.1–16.6) | 20.8 (9.7–37.1) | 7.0 (4.1–8.4) | 105 | 64% (53–78%) | none |
+| Test: the venue's crew in a capo slot | 6.4 (2.4–10.7) | 5.5 (2.7–11.5) | 5.2 (1.1–15.5) | 18.7 (7.6–33.8) | 5.9 (3.7–8.6) | 97 | 69% (48–82%) | none |
+| Test: a part returns 4% a year | 20.6 (11.7–32.7) | 15.5 (12.4–22.7) | 5.5 (0.2–14.3) | 41.6 (25.7–68.1) | 15.6 (12.8–19.4) | 231 | 21% (6–33%) | none |
+| Test: Las Vegas's parts are never lost | 7.1 (3.2–14.8) | 6.2 (3.6–11.9) | 5.3 (0.5–15.8) | 20.1 (11.2–34.5) | 6.9 (4.4–10.5) | 112 | 63% (48–75%) | none |
+| Test: three seasons a part, three a venue | 22.7 (12.5–34.2) | 18.1 (13.4–26.2) | 6.3 (1.4–17.0) | 46.7 (28.9–77.9) | 15.6 (14.0–18.1) | 253 | 14% (4–25%) | none |
+| Test: the Don's take alone buys the parts | 27.2 (14.6–40.7) | 20.8 (15.1–30.2) | 6.7 (0.9–15.2) | 54.7 (34.2–85.5) | 17.4 (16.3–20.2) | 288 | 2% (−11–15%) | none |
+| Test: the men buy in from Act I | 6.7 (2.4–11.4) | 5.9 (3.0–10.8) | 5.9 (1.2–14.6) | 18.3 (8.8–34.3) | 6.6 (3.5–8.6) | 101 | 66% (54–80%) | none |
+| Test: no crew posted at a venue | 7.3 (2.8–11.8) | 6.1 (3.0–10.4) | 5.3 (1.7–16.3) | 19.7 (8.9–38.2) | 6.9 (3.9–8.3) | 106 | 64% (55–78%) | none |
+
+**The parts over the game** ($M a family, medians). Put in: the parts' prices. Returned: what the parts paid back. Net: put in less returned, the money that left the family. Held: the price of the parts still held at 1999. The men's share: of what was put in, the share the capos and underbosses paid.
+
+| Configuration | Parts a family, mean | Put in | Returned | Lost | Held at 1999 | Net | The men's share | Wings built a family, mean |
+|---|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | — | — | — | — | — | — | — | 0.42 |
+| The expansions at the design values | 11.5 | 52.5 | 21.0 | 15.2 | 36.9 | 31.4 (22.2–49.6) | 100% | 0.41 |
+| Test: the venue's crew in a capo slot | 10.8 | 51.0 | 18.6 | 23.0 | 32.1 | 32.8 (23.6–53.3) | 100% | 0.88 |
+| Test: a part returns 4% a year | 11.8 | 61.6 | 52.6 | 15.1 | 45.1 | 5.8 (2.7–13.7) | 100% | 0.49 |
+| Test: Las Vegas's parts are never lost | 11.8 | 62.7 | 26.7 | 4.2 | 58.7 | 33.7 (19.4–50.5) | 100% | 0.40 |
+| Test: three seasons a part, three a venue | 8.8 | 12.4 | 5.8 | 5.4 | 6.7 | 6.5 (3.6–9.2) | 100% | 0.45 |
+| Test: the Don's take alone buys the parts | 0.6 | 1.2 | 0.1 | 1.2 | 0.0 | 1.1 (0.0–2.7) | 0% | 0.46 |
+| Test: the men buy in from Act I | 11.7 | 58.6 | 21.0 | 14.6 | 43.5 | 36.2 (22.0–46.7) | 100% | 0.34 |
+| Test: no crew posted at a venue | 11.7 | 53.9 | 21.6 | 15.8 | 38.3 | 32.1 (23.5–49.6) | 100% | 0.34 |
+
+**The parts by venue,** at the design values (a family). A part's price is the median over all parts bought, in 1931 dollars and in dollars of the year it was bought.
+
+| Venue | Parts sold | Parts a family, mean | First part, median year | A part, $M | A part, $M of its day | Put in, $M | Lost, $M | Held at 1999, $M | Families without one |
+|---|---|---|---|---|---|---|---|---|---|
+| Havana | 1939–1959 | 4.0 | 1939 | 1.06 | 0.97 | 4.2 | 4.2 | 0.0 | 0 of 80 |
+| Las Vegas | 1947–1979 | 4.0 | 1947 | 2.81 | 4.37 | 11.1 | 11.1 | 0.0 | 0 of 80 |
+| Atlantic City | from 1978 | 3.5 | 1978 | 11.49 | 58.69 | 36.9 | 0.0 | 36.9 | 3 of 80 |
+
+**Where a family's money goes over the game** ($M a family, medians). Running costs: the capos' and underbosses'. The parts: put in less returned. Purchases: what the three purses buy outright, with the capos' and underbosses' spending on ammunition, gear, cars and soup kitchens. The Don's other spending: the IRS, campaigns and permissions. Parts first: the share of families and seeds where the parts come to more than the purchases.
+
+| Configuration | Running costs | The parts | Purchases | The price of peace | The Don's other spending | Parts first |
+|---|---|---|---|---|---|---|
+| Running costs, no stakes | 94.7 | — | 11.4 | 1.2 | 0.9 | — |
+| The expansions at the design values | 91.7 | 31.4 | 11.4 | 1.2 | 1.4 | 96% |
+| Test: the venue's crew in a capo slot | 93.3 | 32.8 | 11.6 | 1.6 | 1.6 | 96% |
+| Test: a part returns 4% a year | 89.0 | 5.8 | 11.5 | 1.3 | 1.5 | 9% |
+| Test: Las Vegas's parts are never lost | 90.6 | 33.7 | 11.4 | 1.3 | 1.5 | 95% |
+| Test: three seasons a part, three a venue | 96.0 | 6.5 | 11.6 | 1.3 | 1.5 | 0% |
+| Test: the Don's take alone buys the parts | 95.9 | 1.1 | 11.4 | 1.3 | 0.8 | 0% |
+| Test: the men buy in from Act I | 92.4 | 36.2 | 11.6 | 1.3 | 1.5 | 98% |
+| Test: no crew posted at a venue | 93.1 | 32.1 | 11.5 | 1.3 | 1.5 | 100% |
+
+**Cash after each act** ($M, all five families, medians), at the yearly snapshot that follows each act's end:
+
+| Configuration | Purse | July 1934 | June 1939 | June 1946 | June 1958 | May 1971 | April 1999 |
+|---|---|---|---|---|---|---|---|
+| Running costs, no stakes | Capos' purses | 9.9 | 23.3 | 42.8 | 75.4 | 104.4 | 140.7 |
+|  | Underbosses' purses | 5.0 | 12.5 | 23.8 | 47.4 | 72.3 | 107.4 |
+|  | The Don's treasury | 1.4 | 2.7 | 5.0 | 11.1 | 18.6 | 41.7 |
+| The expansions at the design values | Capos' purses | 9.9 | 15.9 | 29.6 | 32.9 | 72.2 | 34.4 |
+|  | Underbosses' purses | 5.0 | 8.7 | 16.9 | 22.0 | 52.3 | 31.4 |
+|  | The Don's treasury | 1.4 | 2.7 | 4.7 | 10.2 | 17.7 | 35.5 |
+
+**What the runs show:**
+1. **The parts take most of what the running costs leave.** At the design values a family ends 1999 with $20.8M (9.7–37.1) across its purses, against $54.5M, and the five families with $105M, against $292M. That is 7.0 years of a family's net in Act VI, against 17.7, and the parts take 64% (53–78%) of what §17's family ends with, family by family and seed by seed. No purse ends a year in debt. Counting the parts, the family spends 87% (84–92%) of what it keeps after its bills, against 66%.
+   - A family buys 11.5 parts over the game and puts $52.5M into them. They return $21.0M, $15.2M is lost with Havana and Las Vegas, and $36.9M is still held in Atlantic City at 1999. Net of the returns the parts take $31.4M (22.2–49.6): less than the running costs' $91.7M, more than the $11.4M of purchases in 96% of families and seeds. The capos and underbosses pay for all of them.
+   - Havana's four parts are bought in 1939 at $1.06M each. Las Vegas's four follow from 1947, at $2.81M ($4.37M of the day), the last by 1954 in every run. Atlantic City's come from 1978 at $11.49M ($58.69M of the day), 3.5 a family, and 3 families of 80 buy none there. 77 of 80 families pay Atlantic City's permission, $0.75M at the median.
+   - Between a family's last part in Las Vegas and its first in Atlantic City it can buy none, and the purses fill again. The five families' capos and underbosses hold $25M in June 1939, $55M in June 1958 and $125M in May 1971, until Atlantic City brings them down to $66M by April 1999. Without the parts they hold $36M, $123M, $177M and $248M.
+   - The crews take 11.8 men a family out of the city in Act III, 23.0 in Act IV, when Havana and Las Vegas each have one, then 13.0 and 12.0.
+2. **The map stays where §17 had it.** The runs are §17's until 1939; an act check compares a family's share in its act with its share in the others, so Act I's checks can move too.
+   - 303 and 302 of 320 act checks pass in the two samples, against 308 and 303. The same checks miss as in §17, mostly Queens holding in Act III and Staten Island squeezed in Act I.
+   - Force takes 45.4 and 54.2 neighborhoods a run, against 49.3 and 56.2. Paired seed by seed over the 32 seeds, that is 2.9 fewer a run (standard error 4.4).
+   - At 1999 another family holds 1.1 and 2.8 home neighborhoods a run, against 1.6 and 1.8: 0.2 more (standard error 0.6). 6 and 3 wars over the two samples end with a neighborhood ceded, against none, all from 1980 and 6 of the 9 by Staten Island.
+   - One run of 32 fails the check that no family stays above a third of the city's power for long: in seed 29 Brooklyn is above it for 77 weeks running. Without the parts one run fails too, seed 15, where Manhattan is above it for 64 weeks running. In the other 31 runs no family stays above a third for more than 12 weeks running.
+3. **In one of the family's capo slots, a venue's crew sets one family running away with the map.** The slot fills the barracks: the first neighborhood a family takes outside its home borough has no capo, so it pays half and rivals squeeze it twice as fast, unless the family builds a wing. The AI builds them, and the wings give the winner room to hold more.
+   - Over the 32 seeds 4 runs fail the runaway check, against 1, and force takes 10.7 more neighborhoods a run (standard error 5.5). The families build 0.88 wings each, against 0.42, and their neighborhoods outside the home borough go 63.3 weeks a run without a capo, against 22.0.
+   - It is the slot, not the men. With the slot and no men leaving, 7 runs of 32 fail and force takes 18.2 more (standard error 5.2). With the men leaving and no slot, as at the design values, 1 fails.
+   - No AI habit undoes it. With the slot, a wing built for the crew, buying in only at peace, a new crew only with 24 men to spare, or the crew home for a war, 2 or 3 of 16 runs fail, against 1 with the slot alone. With the wing, 291 of 320 act checks pass.
+   - With no crew posted at all, 1 run of 32 fails and force takes 7.5 fewer (standard error 3.5).
+4. **The tests:**
+   - **The return.** At 4% a year the parts nearly pay for themselves: $52.6M comes back on $61.6M, a family ends with $41.6M, 15.6 years of its late net, and 2 of 16 runs fail the runaway check.
+   - **Las Vegas kept.** Never losing Las Vegas's parts changes little: a family ends with $20.1M, and the parts take $33.7M net. Lost in 1979, they cost only what they would have returned after it.
+   - **The size.** At three seasons a part and three a venue, the parts take $6.5M net, and a family ends with $46.7M, 15.6 years of its late net.
+   - **The Don.** With his take alone to buy them, a family buys 0.6 parts over the game, $1.2M, and ends with $54.7M, about what it has without them: a tenth of the family's net is far from a part's price.
+   - **From Act I.** The men then buy Havana's parts from 1937, when its venue opens, at $0.87M. A family ends with $18.3M, and the map moves little: 304 of 320 act checks pass, though one run of 16 fails the runaway check.
+
+**What it means for the design:**
+- **The expansions are the largest sink after the running costs,** and take most of what the running costs leave: a family ends with about 7 years of its late net, against 18.
+- **A venue's crew lives at the venue** (the design's §3.12 and §5.4), out of the family's capo slots, while the family makes or hires men to fill its crews at home. In a capo slot at home it fills the barracks, and the AI's wings feed a runaway.
+- **The parts' size, a year to four years of the family's net, and their return of 2% a year** are what make them a sink. Smaller, or at 4%, they leave a family with about 16 years of its late net.
+- **The capos and underbosses buy them.** The Don's take alone buys almost none. Whether they start in 1937 or in Act III changes little.
+
+**What the runs ask of the design** (recorded in its §15.3 and §15.4):
+1. **Atlantic City's price.** Most of what goes into the parts goes into Atlantic City's, $36.9M of $52.5M, bought from 1978 at four years of a family's net apiece: tune that price first, against how much a Don should hold at the end.
+2. **Act V's gap.** A family can buy no part between its last in Las Vegas, about 1951, and its first in Atlantic City in 1978, and its capos' and underbosses' purses more than double. More parts in Las Vegas then, untested here, could take it.
+3. **The crew's men.** At the venue they cost the family its recruits and their wages, not its room: weigh in play whether that spreads a family thin enough, against the slot's runaway.
+
 ## Files
 
 Paths are from the repository's root.
@@ -1039,4 +1214,5 @@ Paths are from the repository's root.
 - **v4 results:** econ_out/v4/ (results.md and results_summary.json, the tables; odds4_tables.json; smoke.json, determinism.json and odds4_check.json, the build checks)
 - **The sinks by rank:** scripts/sim3/city4.py (the purses, with by_rank set), harness4.py (the configurations in RANK, and run17 for the second sample) and analyze_rank.py (the tables); econ_out/v4/rank_results.md and rank_summary.json (the tables)
 - **Running costs by rank:** scripts/sim3/city4.py (the running costs, with keep set in by_rank), harness4.py (the configurations in KEEP) and analyze_keep.py (the tables); econ_out/v4/keep_results.md and keep_summary.json (the tables)
+- **The expansions by rank:** scripts/sim3/city4.py (Lansky's stakes, with stakes set in by_rank), harness4.py (the configurations in EXP) and analyze_exp.py (the tables); econ_out/v4/exp_results.md and exp_summary.json (the tables)
 - **Not in the repository:** the raw results of the runs, v4's included (the scripts above write them to econ_out/ when run), the earlier drafts, and the scripts that built each draft from the one before.

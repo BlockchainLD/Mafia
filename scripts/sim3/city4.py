@@ -61,7 +61,7 @@ V4 = dict(
     grade_pay=True,        # a twentieth more pay a grade
     slots=True,            # capo slots, crews, the made cap and unguarded neighborhoods
     wings=True,            # the AI builds new wings from tier IV when it needs capo slots
-    venue_crews=True,      # a crew posted at each venue; a stake needs a free capo slot
+    venue_crews=True,      # a crew posted at each venue; a stake needs a free capo slot (by rank: none, stakes' slot)
     respect13=True,        # family respect set by the Don
     war=True,              # wars on a repeated breach; morale, attrition, peace
     war_force=(),          # forced wars: ((year, attacker, defender), ...)
@@ -87,7 +87,9 @@ V4 = dict(
     by_rank=None,          # None; dict(capo=, underboss=): §7.9's kick-up rates, with each rank's purse buying what
                            # §7.1 and §10.1 give it; or 'collapse', a check that must give v4's results exactly. With
                            # keep=dict(C=(share in Act I, rise an act) or six shares by act, U=..., cap=): each capo's
-                           # and underboss's share of his week's take, after his kick-up, spent keeping up what he runs
+                           # and underboss's share of his week's take, after his kick-up, spent keeping up what he runs;
+                           # with stakes=dict(...): Lansky's stakes by rank (§3.12), the Don taking the family's seat and
+                           # posting its crew, his capos and underbosses buying its parts with their own money
 )
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
@@ -148,6 +150,8 @@ class City4(City3):
         self._wb = {f: dict(C=0.0, U=0.0) for f in FAM}  # and what it bought this week
         self._wc = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}  # a losing week's loss, carried into the next weeks' take
         self.act4 = {f: {X: dict(take=[0.0] * 6, keep=[0.0] * 6, buy=[0.0] * 6) for X in 'CU'} for f in FAM}   # by act
+        self.act_posted = {f: [0.0] * 6 for f in FAM}           # the men posted at the venues, men-weeks by act
+        self._want_slot = {}                                    # a venue waiting for room to quarter its crew
         self.p4_year = {f: [] for f in FAM}; self.p4_min = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}
         self._cw = {f: 0.6 for f in FAM}               # the crews' share of the week's income
         self._ctx = None                               # the purse a build() is paid from
@@ -232,6 +236,8 @@ class City4(City3):
 
     def _posts(self, y):
         S = self.R13['slots']; VC = self.R13['venue_crews']; v = self.v4
+        P4 = self._parts() or {}          # by rank, a venue's crew lives at the venue, in no capo slot (stakes: slot False)
+        slot_ok, men_n = P4.get('slot', True), P4.get('men', VC['men'])
         newark = v['slots'] and y >= S['newark_from'] and not (v['ac'] and 'Newark' in self.ac['held'])
         for f, F in self.f.items():
             whole = [b for b in BY_BOROUGH if b != f and all(self.holder[n] == f for n in BY_BOROUGH[b])]
@@ -246,12 +252,15 @@ class City4(City3):
             if v['venue_crews']:
                 for s in self.stake[f]:
                     if not s.get('lost') and s['venue'] not in venues: venues.append(s['venue'])
+            held = list(venues)
+            if P4.get('recall') and venues and self.at_war(f, y): venues = []   # test: the crews come home for a war
             for x in [x for x in self.crew_out[f] if x not in venues]:     # a post given up: the crew comes home
                 men = self.crew_out[f].pop(x)
-                F.posted -= men; F.soldiers += men * (1 - (VC['lost_with_havana'] if x == 'Havana' else 0.0))
+                F.posted -= men
+                F.soldiers += men * (1 - (VC['lost_with_havana'] if x == 'Havana' and x not in held else 0.0))
             for x in venues:
                 if x not in self.crew_out[f]:
-                    men = min(VC['men'], max(0.0, F.soldiers - S['venue_min_home']))
+                    men = min(men_n, max(0.0, F.soldiers - S['venue_min_home']))
                     F.soldiers -= men; F.posted += men; self.crew_out[f][x] = men
             if not v['slots']:
                 self.posts[f] = dict(needed=6, slots=8, staffed=6, unguarded=[], newark=False)
@@ -263,7 +272,7 @@ class City4(City3):
                 units += [n for n in BY_BOROUGH[b] if self.holder[n] == f]
             units.sort(key=lambda u: (0, 0.0, 0) if u.startswith('garrison:') else
                        (1, -self.inc_n[u].get(f, 0.0), NB.index(u)))
-            fixed = S['home_crews'] + len(venues) + (1 if newark else 0)
+            fixed = S['home_crews'] + (len(venues) if slot_ok else 0) + (1 if newark else 0)
             slots = self.capo_slots(f)
             room = max(0, slots - fixed)
             self.posts[f] = dict(needed=fixed + len(units), slots=slots, staffed=min(fixed + len(units), slots),
@@ -883,7 +892,13 @@ class City4(City3):
                 self._adj(n, rec, 'costs: recruiting', -cost, 'cost')
             F.associates *= 1 - 0.12 / 52
             F.soldiers *= 1 - 0.05 / 52
-            cap = self.R13['slots']['men_per_crew'] * self.posts[n]['staffed'] - F.posted
+            P4 = self._parts() or {}
+            if not P4.get('slot', True):                       # the venue's crew lives there: its men are made again
+                cap = self.R13['slots']['men_per_crew'] * self.posts[n]['staffed']
+            elif P4.get('men') is not None:                    # test: the venue's slot, without its men
+                cap = self.R13['slots']['men_per_crew'] * (self.posts[n]['staffed'] - len(self.crew_out[n]))
+            else:
+                cap = self.R13['slots']['men_per_crew'] * self.posts[n]['staffed'] - F.posted
             if F.soldiers < cap and F.associates > 40:
                 made = min(cap - F.soldiers, 0.4 * (F.associates - 40) / 52)
                 F.soldiers += made; F.associates -= made
@@ -1192,7 +1207,22 @@ class City4(City3):
                 pr = round(self.R13['ac_family']['permission_weeks'] * max(0.0, sum(F.inc13) / max(1, len(F.inc13))), 2)
                 if F.clean < pr + price: return
                 super().issue(Cmd(c.week, f, 'PERMIT', (pr,)), y, P, rec)
+        elif c.kind == 'PART':
+            f = c.fam; venue = c.args[0]; F = self.f[f]
+            if not self._can_post(f, venue): return
+            if self.v4['ac'] and venue == 'Atlantic City' and not self.permit[f]:
+                pr = round(self.R13['ac_family']['permission_weeks'] * max(0.0, sum(F.inc13) / max(1, len(F.inc13))), 2)
+                if F.clean < pr: return
+                super().issue(Cmd(c.week, f, 'PERMIT', (pr,)), y, P, rec)
         super().issue(c, y, P, rec)
+
+    def _can_post(self, f, venue):
+        """A venue needs a capo and his crew posted there, with enough men left at home, and in v4 a capo slot for them;
+        by rank, with the stakes' slot False, they live at the venue (§3.12, §5.4)."""
+        if not self.v4['venue_crews'] or venue in self.crew_out[f]: return True
+        p = self.posts[f]; F = self.f[f]; P4 = self._parts() or {}
+        return not ((self.v4['slots'] and P4.get('slot', True) and p['staffed'] >= p['slots']) or
+                    F.soldiers < self.R13['slots']['venue_min_home'] + P4.get('men', self.R13['venue_crews']['men']))
 
     def _ai(self, wk, f, y, P, rec):
         super()._ai(wk, f, y, P, rec)
@@ -1228,13 +1258,16 @@ class City4(City3):
                 self.issue(Cmd(wk, f, 'GIFT', (cost,)), y, P, rec)
         if v['campaigns']:
             self._ai_campaign(wk, f, y, P, rec)
+        S4 = self._parts()
+        if S4 and wk % 13 == (5 + i) % 13:
+            self._ai_part(wk, f, y, P, rec, S4)
         if v['levels'] and wk % 13 == (7 + i) % 13:
             for _ in range(R['levels']['upgrades_per_quarter']):
                 c = self._upgrade_choice(f, y, P, rec)
                 if c is None: break
                 self.issue(Cmd(wk, f, 'UPGRADE', c), y, P, rec)
         if v['wings'] and v['slots'] and wk % 13 == (8 + i) % 13 and F.compound >= R['slots']['wings_from_tier'] \
-                and self.posts[f]['needed'] > self.posts[f]['slots']:
+                and self.posts[f]['needed'] + self._want_slot.get(f, 0) > self.posts[f]['slots']:
             home = BY_BOROUGH[f]
             price = round(sum(self.plot_price(n, y) for n in home) / len(home) +
                           R['slots']['barracks_share_of_tier_I'] * COMPOUND_TIERS['I']['price'], 2)
@@ -1384,6 +1417,18 @@ class City4(City3):
             if self.build(F, mats, c.args[0], rec, 'wings'): self.wings[f] += 1; self.w4['wings'] += 1
         elif k == 'PERMIT':
             self._spend(f, rec, 'spend: permissions', c.args[0], clean_first=True); self.permit[f] = True
+        elif k == 'PART':
+            venue, price, split = c.args; by = {}
+            for X, amt in split:
+                if X == 'D':
+                    self._spend(f, rec, 'spend: stakes', amt, clean_first=True)
+                else:
+                    p = self.purse[f][X]; take = min(amt, p[0]); p[0] -= take; p[1] -= amt - take
+                    rec[f]['spend: stakes'] = rec[f].get('spend: stakes', 0.0) + amt
+                    self.m3[f]['spend: stakes'] = self.m3[f].get('spend: stakes', 0.0) + amt
+                    self._p4(f, X, 'spend: stakes', amt)
+                by[X] = amt
+            self.stake[f].append(dict(venue=venue, price=price, y=y, by=by))
         elif k == 'DECLARE':
             g, why = c.args
             w = dict(a=f, d=g, start=round(y, 2), weeks=0, why=why, orig=dict(self.holder),
@@ -1429,6 +1474,67 @@ class City4(City3):
     def _rank(self):
         R = self.v4['by_rank']
         return R if isinstance(R, dict) else None
+
+    # by_rank with stakes: Lansky's stakes by rank (§3.12). The Don takes the family's seat in a venue and posts a capo
+    # and his crew there; from the act set, his capos and underbosses buy its parts with their own money, each in
+    # proportion to what he holds above his reserve, and each draws his part of what it returns. A part's price is
+    # seasons of the family's net; it returns a share of its price a year while its venue lasts, and is lost with it.
+    def _parts(self):
+        R = self._rank()
+        return R.get('stakes') if R else None
+
+    def _part_spare(self, f, X, rec, S4):
+        reserve = S4['reserve_weeks'] * max(500.0, -rec[f].get('costs: total', 0.0)) * self._scale(f, X)
+        return max(0.0, self._funds(f, X) - reserve)
+
+    def _ai_part(self, wk, f, y, P, rec, S4):
+        if act_index(y) < S4['from_act']: return
+        F = self.f[f]; avg = sum(F.inc13) / max(1, len(F.inc13))
+        if avg <= 0: return
+        self._want_slot.pop(f, None)
+        for venue, (a, b) in S4['venues'].items():
+            if not (a <= y < b): continue
+            if sum(1 for s in self.stake[f] if s['venue'] == venue) >= S4['max']: continue
+            price = round(S4['seasons'][venue] * 13 * avg, 2)
+            spare = {X: self._part_spare(f, X, rec, S4) for X in S4['who']}
+            tot = sum(spare.values())
+            if tot < price: continue
+            if S4.get('peace') and self.at_war(f, y): return                 # test: buys in only at peace
+            if S4.get('spare') is not None and venue not in self.crew_out[f] and \
+                    F.soldiers < self.R13['slots']['venue_min_home'] + self.R13['venue_crews']['men'] + S4['spare']:
+                continue                                                          # test: only with men to spare at home
+            if not self._can_post(f, venue):
+                if S4.get('wing') and self.f[f].soldiers >= self.R13['slots']['venue_min_home'] + self.R13['venue_crews']['men']:
+                    self._want_slot[f] = 1                     # room for its crew first: the AI's wing rule builds it
+                continue
+            split = tuple((X, round(price * spare[X] / tot, 2)) for X in S4['who'] if spare[X] > 0)
+            self.issue(Cmd(wk, f, 'PART', (venue, price, split)), y, P, rec)
+            return
+
+    def _world(self, y, P, rec):
+        super()._world(y, P, rec)
+        S4 = self._parts()
+        if S4: self._parts_week(y, rec, S4)
+
+    def _parts_week(self, y, rec, S4):
+        i = act_index(y)
+        for f in FAM:
+            self.act_posted[f][i] += self.f[f].posted
+            for s in self.stake[f]:
+                if s.get('lost'): continue
+                if S4.get('recall') and y < S4['venues'][s['venue']][1] and s['venue'] not in self.crew_out[f]:
+                    continue                                   # test: a part returns nothing while its crew is home
+                if y < S4['venues'][s['venue']][1]:
+                    ret = s['price'] * S4['ret'] / 52
+                    for X, amt in s['by'].items():
+                        self._credit(f, X, ret * amt / s['price'], 'stakes: returns')
+                    rec[f]['stakes: returns'] = rec[f].get('stakes: returns', 0.0) + ret
+                    self.m3[f]['stakes: returns'] = self.m3[f].get('stakes: returns', 0.0) + ret
+                elif s['venue'] in S4['lost']:
+                    s['lost'] = True
+                    self.m3[f]['stakes: lost'] = self.m3[f].get('stakes: lost', 0.0) + s['price']
+                    for X, amt in s['by'].items(): self._p4(f, X, 'stakes: lost', amt)
+                    if s['venue'] == 'Havana': self.w3['havana_lost'] += s['price']
 
     def _mt(self, f):
         R = self._rank()

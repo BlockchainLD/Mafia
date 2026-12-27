@@ -80,6 +80,42 @@ KEEP = {                                        # running costs (27 December 202
         C=[0, 0, 0.2, 0.4, 0.6, 0.8], U=[0, 0, 0.2, 0.4, 0.6, 0.8], cap=0.9, before=True)))),
 }
 RANK.update(KEEP)
+VENUES = {'Havana': (1937.0, 1959.0), 'Las Vegas': (1946.95, 1979.5), 'Atlantic City': (1978.4, 2100.0)}
+def _exp(seasons=(4, 8, 16), mx=4, ret=0.02, from_act=2, who=('C', 'U'), lv_end=1979.5, reserve_weeks=52, wing=False,
+         crews=True, slot=False, men=None, peace=False, spare=None, recall=False):
+    V = dict(VENUES); V['Las Vegas'] = (1946.95, lv_end)
+    S = dict(seasons=dict(zip(VENUES, seasons)), max=mx, ret=ret, from_act=from_act, who=tuple(who), venues=V,
+             lost=tuple(x for x in ('Havana', 'Las Vegas') if V[x][1] < 2100), reserve_weeks=reserve_weeks, wing=wing)
+    if not slot: S['slot'] = False              # the design: a venue's crew lives at the venue, in no capo slot at home,
+    #                                             and the family makes or hires its men again (§3.12, §5.4)
+    if men is not None: S['men'] = men          # test: the men a venue's crew takes from home
+    if peace: S['peace'] = True                 # test: the AI buys in only at peace
+    if spare is not None: S['spare'] = spare    # test: the AI posts a new crew only with this many men to spare
+    if recall: S['recall'] = True               # test: a venue's crew comes home for a war, its parts idle
+    v3, v4 = KEEP['keep']
+    return (dict(v3), dict(by_rank=dict(v4['by_rank'], stakes=S), **({} if crews else dict(venue_crews=False))))
+EXP = {                                         # the expansions sized (27 December 2026): Lansky's stakes by rank on
+    # 'keep'. The Don takes the family's seat in a venue and posts a capo and his crew there, who live at the venue;
+    # from Act III his capos and underbosses buy the parts with what they hold above a year of their bills. A part
+    # costs seasons of the family's net (Havana, Las Vegas, Atlantic City), up to four a venue, and returns a share of
+    # its price a year; Havana's are lost in 1959 and Las Vegas's in 1979. 'exp' is the design's values (§3.12, §5.4,
+    # §7.14, §11.5); the tests change one thing each. The exp_slot tests put the venue's crew in one of the family's
+    # capo slots, as the draft had it, and try the AI habits that did not undo what that slot did to the map.
+    'exp': _exp(),
+    'exp_r4': _exp(ret=0.04),                   # a part returns 4% a year
+    'exp_lv_kept': _exp(lv_end=2100.0),         # Las Vegas's parts are never lost
+    'exp_small': _exp(seasons=(3, 3, 3), mx=3), # the size the draft had: three seasons a part, three a venue
+    'exp_don': _exp(who=('D',)),                # the Don's take alone buys the parts
+    'exp_act1': _exp(from_act=0),               # the men buy in from Act I
+    'exp_nocrew': _exp(crews=False),            # no crew posted at a venue
+    'exp_slot': _exp(slot=True),                # the venue's crew in one of the family's capo slots
+    'exp_slot_nomen': _exp(slot=True, men=0),   # the capo slot, but no men from home
+    'exp_slot_wing': _exp(slot=True, wing=True),        # with the slot, the AI builds a wing to quarter the crew
+    'exp_slot_peace': _exp(slot=True, peace=True),      # with the slot, the AI buys in only at peace
+    'exp_slot_spare': _exp(slot=True, spare=24),        # with the slot, a new crew only with two crews to spare
+    'exp_slot_recall': _exp(slot=True, recall=True),    # with the slot, the crew comes home for a war
+}
+RANK.update(EXP)
 CONFIGS.update(RANK)
 
 def make(name, seed, **over):
@@ -119,6 +155,10 @@ def one(args):
         res['rank'] = dict(end={f: dict(C=sum(c.purse[f]['C']), U=sum(c.purse[f]['U']), D=c.f[f].clean + c.f[f].dirty,
                                     C_clean=c.purse[f]['C'][0], U_clean=c.purse[f]['U'][0]) for f in FAM},
                            lines=c.p4, year=c.p4_year, low=c.p4_min, crew_share=c._cw, acts=c.act4)
+        if c._parts():
+            res['rank']['parts'] = {f: [dict(venue=s['venue'], price=s['price'], y=round(s['y'], 2), lost=bool(s.get('lost')),
+                                              by=s.get('by', {})) for s in c.stake[f]] for f in FAM}
+            res['rank']['posted'] = c.act_posted
     return res
 
 def run(names, end=1999.99, seeds=SEEDS, suffix=''):
