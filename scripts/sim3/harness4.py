@@ -120,7 +120,8 @@ def _jobs(kw=None, **v4):
     v3, x = EXP['exp']
     return (dict(v3), dict(x, jobs=dict(kw or {}), **v4))
 JOBS = {                                        # the rules for jobs (27 December 2026) on 'exp': the scores' repeat rule,
-    # the men's skim by take, the soldiers' stipend, the pair rule, New York's seasons and the IRS's own case.
+    # the men's skim by take, the pair rule, New York's seasons and the IRS's own case. The runs of 27 December 2026 also
+    # paid the soldiers' stipend, which the design dropped on 28 December: to replay them, set jobs=dict(stipend=5.0).
     # 'jobs' is the design's values (§4.1, §5.5, §6.1, §7.9, §8.1, §8.4); the tests change one thing each
     'jobs': _jobs(),                            # the AI goes on to the fifth score of a kind in a month, drawing attention
     'jobs_stop3': _jobs(dict(repeat='stop3')),  # the AI stops at the third score of a kind in a month

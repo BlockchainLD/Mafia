@@ -1,6 +1,6 @@
 """Career simulation 5 (27 December 2026): the player's months on the clock, with each job's played and
 automated time (§4.1, §6.1, §6.7), the repeat rule for scores (§8.1), associates' market pay (§5.6) and the
-soldier's weekly stipend (§7.9). Money in 1931 dollars.
+soldier's pay by the job (§7.9; runs before 28 December 2026 also paid a weekly stipend). Money in 1931 dollars.
 
 Six ways of playing, each run 400 times on the Staten Island route, from the prologue to capo or 1940:
   typical    v1's habits: takes orders as they come, plays 70% and automates the rest, a fifth hustles;
@@ -31,7 +31,8 @@ SCORES = {'steal_car', 'car_theft_family', 'burglary', 'truck_hijack', 'truck_hi
           'dock_hijack', 'air_hijack', 'jewelry_heist', 'safecracking', 'payroll_robbery', 'rob_game', 'arson', 'raid'}
 REPEAT_HEAT, REPEAT_CAP, ATTENTION_AT, ATTENTION_HEAT = 5.0, 5, (4, 5), 5.0
 LAYER = dict(payroll_robbery='city', arson='city', raid='city', dock_hijack='city', air_hijack='federal')
-STIPEND = 5.0            # a made soldier's weekly stipend, a twentieth more a grade (§7.9, design value)
+STIPEND = 0.0            # none: a made soldier is paid by the job (§7.9). Runs before 28 December 2026 paid
+                         # 5.0 a week, a twentieth more a grade
 GRADE_RESPECT = 125.0    # respect for each grade held to the next (§5.1)
 def market(skill):       # an associate's asking price on the market, x0.75 green to x1.5 the best (§5.6)
     return 0.75 + 0.75 * min(1.0, max(0.0, (skill - 35.0) / 30.0))

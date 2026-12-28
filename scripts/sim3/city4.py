@@ -58,7 +58,8 @@ JOBS13 = dict(             # the rules for jobs, the design's values (27 Decembe
                            # most men 3% of cash and 1% of goods, a Greedy man 10% and 5%, a Steady man none; half of
                            # the skimmed cash is spent where the IRS can see it, and skimmed goods add a tenth to the
                            # job's heat
-    stipend=5.0,           # a made soldier's weekly stipend off standing duty, 1931 dollars (§7.9)
+    stipend=0.0,           # none: a made soldier is paid by the job (§7.9). Runs before 28 December 2026 paid
+                           # 5.0 a week, in 1931 dollars, to each made soldier off standing duty
     pair=True,             # every soldier assignment takes a pair at least: a one-man contract gets a lookout (§5.4)
     time_cap=False,        # a test: the crews' jobs fit the men's time, run automated, the best value a day first
     ny_seasons=True,       # the 13-week cycle starts on 1 September, 1 December, 1 March and 1 June (§4.1)

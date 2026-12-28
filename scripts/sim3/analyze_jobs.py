@@ -5,7 +5,8 @@ The rules (city4.py, the jobs dict of V4): the scores' repeat rule (each doer's 
 neighborhood in a month: the second draws 1.5 times its heat, the third twice, the fourth and fifth twice and attention,
 by the job's level: local, city or federal; the AI goes on to the fifth, as the player can), the skim by take
 (cash 3.9%, goods 1.7%, the traits' mix; half the skimmed cash spent where the IRS sees it; skimmed goods add a tenth to
-the job's heat), the made soldiers' weekly stipend ($5 in 1931 money, a twentieth more a grade, off standing duty), the
+the job's heat), the made soldiers' weekly stipend in the runs of 27 December 2026 ($5 in 1931 money, a twentieth more a grade, off
+standing duty; none from 28 December 2026), the
 pair on a one-place contract (the partner as lookout), New York's seasons (the 13-week cycle from 1 September 1931) and
 the IRS's own case on tax heat alone. The tests: the AI stopping at the third repeat (jobs_stop3), the men's time (jobs_time:
 orders fill the associates' days and contracts the pairs', each job at its automated length), no skim, the IRS's old

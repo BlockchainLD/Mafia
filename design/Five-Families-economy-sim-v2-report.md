@@ -1202,7 +1202,7 @@ The second sample:
 **What it tests.** The design now sets how each job runs end to end and how long it takes, and how the men who do it are paid:
 - the tip and the capo's call, working a tip again, the take and its skim, and the sale (the design's §6.5);
 - each job's minutes played in person and automated, against your clock (§4.1, §6.1, §6.7);
-- soldiers in pairs, their weekly stipend and the associates' market (§5.4, §5.6, §7.9);
+- soldiers in pairs, their pay and the associates' market (§5.4, §5.6, §7.9);
 - the same score repeated in a month (§8.1);
 - the IRS's own case on tax heat alone (§8.4).
 
@@ -1227,29 +1227,29 @@ The career simulation tests your own time and the best case. The family simulati
     | Automated | Automates every job |
     | Best with rep | The best case, with the full head start of street rep |
 
-  - **Pay and grades.** A grade takes 125 respect for each grade held. Associates ask the market's price, from ×0.75 for a green man to ×1.5 for the best. A made soldier draws $5 a week.
+  - **Pay and grades.** A grade takes 125 respect for each grade held. Associates ask the market's price, from ×0.75 for a green man to ×1.5 for the best. A made soldier is paid by the job, with no stipend (the design's §7.9, 28 December 2026).
 - **The families** (scripts/sim3/city4.py, the jobs rules of V4 on §18's design values):
   - **The repeat rule.** Each doer's count of a kind of score in a neighborhood in a month. The sim spreads the work evenly over the family's associates (orders) or pairs (contracts).
     - The second score draws 1.5 times its heat and the third twice.
     - The fourth and fifth draw twice too, and attention by the job's level: local, 5 precinct heat; city, 3 city heat; federal, 2 federal heat. It comes a level higher where the neighborhood's heat is 50 or the family's city heat 40.
     - The AI goes on to the fifth, as you can, and never a sixth.
   - **The skim:** 3.9% of the crews' cash and 1.7% of their goods. That is the traits' mix of most men (3% and 1%), Greedy men (10% and 5%) and Steady men (none). Half the skimmed cash is spent where the IRS sees it, and skimmed goods add a tenth to the job's heat.
-  - **The stipend:** $5 a week, in 1931 dollars and rising with prices, for each made soldier off standing duty.
+  - **The stipend:** these runs paid $5 a week, in 1931 dollars and rising with prices, to each made soldier off standing duty. The design has since dropped it, and the simulations pay none from 28 December 2026 (item 6 below).
   - **The pair:** a one-man contract takes a lookout, +5 to the odds, with both men paid and at risk.
   - **New York's seasons:** the 13-week cycle turns on 1 September, 1 December, 1 March and 1 June.
   - **The IRS's own case:** each week, on tax heat alone, at the odds a federal case of that heat would have.
 - **The check.** With the rules unset, the code gives the same state as before in all 11 reference runs, from v3's base to §18's expansions. The design run and the stop-at-three test each replay their seed 1 exactly.
 
-**The career** (400 players for each way of playing; hours are real time at ×1 from the start of the prologue):
+**The career** (400 players for each way of playing; hours are real time at ×1 from the start of the prologue; rerun on 28 December 2026 without the stipend):
 
 | Player | Made | Hours | Capo | Hours | Orders / contracts a month | Played | Associate $/wk | Soldier $/wk | Repeats | Attention | Arrests |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Typical | December 1933 | 8.7 | May 1936 | 13.8 | 2.2 / 1.3 | 71% / 70% | 14 | 50 | 0.0 | 0.0 | 3 |
-| Climber | November 1932 | 5.5 | January 1935 | 9.9 | 3.4 / 1.6 | 100% / 100% | 19 | 64 | 0.0 | 0.0 | 3 |
-| Best | November 1932 | 5.6 | February 1935 | 10.0 | 3.4 / 1.6 | 100% / 100% | 19 | 67 | 0.0 | 0.0 | 3 |
+| Typical | December 1933 | 8.7 | May 1936 | 13.8 | 2.2 / 1.3 | 71% / 70% | 14 | 45 | 0.0 | 0.0 | 3 |
+| Climber | November 1932 | 5.5 | January 1935 | 9.9 | 3.4 / 1.6 | 100% / 100% | 19 | 59 | 0.0 | 0.0 | 3 |
+| Best | November 1932 | 5.6 | February 1935 | 10.0 | 3.4 / 1.6 | 100% / 100% | 19 | 62 | 0.0 | 0.0 | 3 |
 | Earner | never | none | never | none | 3.2 / 0.0 | 100% / 0% | 45 | none | 0.0 | 0.0 | 6 |
-| Automated | October 1934 | 11.3 | January 1938 | 18.1 | 1.6 / 1.1 | 0% / 0% | 10 | 38 | 0.0 | 0.0 | 3 |
-| Best with rep | May 1932 | 4.1 | July 1934 | 8.5 | 3.3 / 1.6 | 100% / 100% | 18 | 65 | 0.0 | 0.0 | 2 |
+| Automated | October 1934 | 11.3 | January 1938 | 18.1 | 1.6 / 1.1 | 0% / 0% | 10 | 33 | 0.0 | 0.0 | 3 |
+| Best with rep | May 1932 | 4.1 | July 1934 | 8.5 | 3.3 / 1.6 | 100% / 100% | 18 | 60 | 0.0 | 0.0 | 2 |
 
 Made and capo are medians. The 10th to 90th percentile:
 
@@ -1267,7 +1267,7 @@ Made and capo are medians. The 10th to 90th percentile:
    - Playing every job is most of the gain: the climber and the best case differ by a month.
 2. **Automating is slower in game time and faster in real time.**
    - Automating every job reaches capo in January 1938, after 18.1 hours at ×1, or about 6 at ×4.
-   - It pays an associate $10 a game week and a soldier $38, against $19 and $67 for the best case.
+   - It pays an associate $10 a game week and a soldier $33, against $19 and $62 for the best case.
 3. **The typical player meets the design's target** (its §14). Made in December 1933 after 8.7 hours, capo in May 1936 after 13.8: inside 12 to 15 hours.
    - The design's §4.1 table now gives the soldier's span to the spring of 1936 (5 hours) and the capo's from 1936 (3 to 4 hours).
    - The campaign now runs about 29 hours to 1970.
@@ -1395,6 +1395,7 @@ A second sample, seeds 17 to 32, repeats §18's design values, the rules for job
    - The design keeps your own time on the clock (the design's §4.1 and §6.1) and leaves the crews' time open (its §15.3).
 6. **The skim and the stipends are small sinks.**
    - Over the game the skim keeps back $1.7M of the families' cash and $0.9M of their goods, and the stipends take $3.6M: about $0.7M a family, about 1% of its net.
+   - **Without the stipend** (28 December 2026; seeds 1 to 16, the runaway test's rules, no family pushing): a family's net rises 0.9%, and the map is unchanged. 308 of 320 act checks pass, as with it, 1 run sees a family above a third of the city's power for more than half a year, as with it, and the top peak is 31.1% at the median, against 31.9%. The career pays a soldier $5 a week less and promotes on the same dates. The design drops it (its §7.9).
    - With no skim a family's net falls 2.2% against §18, where it falls 3.0% with it. The skim's share is about 0.8 points.
 7. **The IRS's own case never opens.**
    - Tax heat alone can now bring it, but a case's odds start at heat 40, and no AI family comes near it: they launder and pay their taxes. At 1999 their tax heat is 0.3 at the median and 29 at the most.
