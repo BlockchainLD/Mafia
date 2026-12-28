@@ -218,6 +218,9 @@ class City2(V1.City):
     def _jtake(self, j): return 1.0
     def _jheat(self, f, j): return 1.0
     def _jnote(self, f, n, j, vol0, vol, v): pass
+    # the runaway test's switches (sim3/city4.py, v4 'off'): here they change nothing
+    def _cover(self, f, c): return c
+    def _fed_size(self, f): return 1.0
 
     def eff_n(self, f, n):
         return 1.0 if BOROUGH_OF[n] == f else AWAY_EFFICIENCY
@@ -341,7 +344,7 @@ class City2(V1.City):
             held = [n for n in NB if self.holder[n] == f]
             cit = sum(self.citizens_n(n, y) for n in held)
             built = nshops * pv['shop_cover'] + len(held) * COVER['union']
-            cover[f] = min(1.0, max(0.05, (M - u + built) / max(1.0, cit)))
+            cover[f] = self._cover(f, min(1.0, max(0.05, (M - u + built) / max(1.0, cit))))
             rec[f]['coverage'] = cover[f]; rec[f]['men used'] = u; rec[f]['men units'] = M; rec[f]['citizens held'] = cit
 
         # ---- storefronts: legal trade by pull, mode, goodwill and staples; laundering capacity
@@ -808,7 +811,7 @@ class City2(V1.City):
             if len(ph) > 520: del ph[0]
             self.over_third[f] = self.over_third[f] + 1 if share > 1 / 3 else 0
             F.coalition = self.coalition_on and self.over_third[f] >= 13
-            F.heat_fed += 0.05 * max(0.0, share - 0.2) * 10 * (1.5 if F.coalition else 1.0)
+            F.heat_fed += 0.05 * max(0.0, share - 0.2) * 10 * (1.5 if F.coalition else 1.0) * self._fed_size(f)
             rec[f]['coalition'] = 1.0 if F.coalition else 0.0
         for f, F in self.f.items():
             if self.rng.random() < max(0.0, (F.heat_fed - 40) / 4000):

@@ -119,7 +119,41 @@ V4 = dict(
                            # posting its crew, his capos and underbosses buying its parts with their own money
     jobs=None,             # None, or the rules for jobs (§5.6, §6.1, §7.9, §8.1, §8.4): JOBS13 below, or a dict laid
                            # over it
+    push=None,             # the runaway test (§11.4): None, or the war a Don can make (§9.4) for the family v3's
+                           # 'runaway' names: dict(strength=, rest=, frm=): from year frm, after rest weeks at peace, it
+                           # declares on the family with the fewest men among those it outnumbers strength times, and
+                           # fights on instead of selling back what it takes, so the war ends at the Commission's limit
+    off=(),                # the runaway test: safeguards switched off (§11.4): 'federal' (federal heat by share),
+                           # 'coalition', 'span' (away efficiency and unguarded posts), 'men' (coverage), 'commission'
+                           # (the two-year end of a war)
+    coalition_war=None,    # the coalition as the design has it (§11.3, §9.4): None, or dict(lend=, weak=, friend=,
+                           # strength=). Against a family above a third for 13 weeks, or under the Commission's sanction,
+                           # each other family joins unless it is weak (power share under weak: it bandwagons) or the
+                           # leader's friend (relation at friend or more: it stays out). Members at peace lend lend of
+                           # their men to a member at war with the leader, sharing its losses; when the leader is at
+                           # peace, the member with the most men declares on it if its men and the loans reach strength
+                           # times the leader's
+    commission_rule=None,  # the Commission's ruling on an unprovoked war (§9.4): None, or dict(weeks=, weak=, friend=,
+                           # defy=, repeat=, years=). When a war declared without a grievance has lasted weeks, the Dons
+                           # vote on the dispute. Each votes to make the aggressor give back what it took, except its
+                           # friends and, when it holds a third of the city's power, the weak; the aggressor votes
+                           # against. With three votes of five it complies: the war ends with all taken given back, a war
+                           # lost; with defy it keeps fighting and stands sanctioned, the coalition's target, while it
+                           # holds any of that ground. The repeat-th ruling against it within years sanctions it for years
+                           # as the coalition's target, or with punish='bar' bars it from wars at will for bar_years.
+                           # all_wars: any other war that outlasts weeks goes to the vote too, a coalition's with
+                           # coalition_too, and with three votes ends on the price of peace (§9.4): the side that has
+                           # lost more ground buys it all back, or cedes a neighborhood for the rest. friend_big: the
+                           # friend line in a vote against a family holding a third, where fear outweighs a bloc's tie;
+                           # friend_will: the friend line in a ruling on a war without a grievance (60: above any
+                           # start, so no Don sides with the aggressor, its bloc included); repay: the ruling also
+                           # makes the aggressor pay the other side the price of peace for what it took (§9.4)
+    end_restore=False,     # the Commission's end at two years gives back what each side took, instead of leaving the
+                           # war where it stands (§9.4: it "can impose peace")
+    fed_mult=None,         # None, or the even share (0.2): a family's federal heat each week multiplied by its share of
+                           # the city's power against it, when above (§11.4, item 1)
 )
+OFF13 = ('federal', 'coalition', 'span', 'men', 'commission')
 OFF4 = {k: (False if isinstance(v, bool) else v) for k, v in V4.items()}
 OFF4['raise_policy'] = 'none'
 V3_FOR_V4 = dict(protection='none',     # 1.3's odds replace 1.2's protection readings (heat still steps by act)
@@ -188,7 +222,16 @@ class City4(City3):
         self.p4_year = {f: [] for f in FAM}; self.p4_min = {f: dict(C=0.0, U=0.0, D=0.0) for f in FAM}
         self._cw = {f: 0.6 for f in FAM}               # the crews' share of the week's income
         self._ctx = None                               # the purse a build() is paid from
-        assert not (self.v4['by_rank'] and self.v3['runaway']), 'purses by rank are not written for the runaway passes'
+        assert not (self.v4['push'] and not self.v3['runaway']), 'push needs the family v3 runaway names'
+        assert all(x in OFF13 for x in self.v4['off']), self.v4['off']
+        if 'coalition' in self.v4['off']: self.coalition_on = False
+        self.run3 = {f: 0 for f in FAM}; self.long3 = {f: 0 for f in FAM}   # the runaway test's trackers
+        self.share_y = {f: {} for f in FAM}
+        self._push_next = 0.0                          # the pusher's next war, after its rest at peace
+        self.sanction = {f: [] for f in FAM}           # the ground a family holds against the Commission's ruling
+        self.sanction_until = {f: 0.0 for f in FAM}    # a serial aggressor's sanction
+        self.ruled = {f: [] for f in FAM}              # the years of the rulings against each family
+        self.w4r = dict(coalition_wars=0, rulings=0, carried=0, defied=0, serial=0, fed_added=0.0)
         if self._rank() and self._rank().get('start') == 'split':      # the starting cash held as the week's net is
             for f, F in self.f.items():                                  # (a test of the purses' empty start)
                 for X in ('C', 'U'):
@@ -209,6 +252,7 @@ class City4(City3):
 
     # ================================================================== the week
     def step(self):
+        if self.v4['fed_mult']: self._fed0 = {f: self.f[f].heat_fed for f in FAM}
         self._H0 = dict(self.H)
         self._hold0 = dict(self.holder)
         self._hide0 = {n: list(self.hideout[n]) for n in NB}
@@ -316,6 +360,8 @@ class City4(City3):
             room = max(0, slots - fixed)
             self.posts[f] = dict(needed=fixed + len(units), slots=slots, staffed=min(fixed + len(units), slots),
                                  unguarded=[u for u in units[room:] if not u.startswith('garrison:')], newark=newark)
+            if 'span' in v['off']:                     # the runaway test: every post guarded and staffed
+                self.posts[f].update(staffed=fixed + len(units), unguarded=[])
 
     def _wages(self, y, P, rec):
         for f, F in self.f.items():
@@ -631,7 +677,11 @@ class City4(City3):
         mkt0 = {n: sum(1 for p in self.plots[n] if p['owner'] == f and p.get('market')) for n in NB}
         self._expanding = f if (self.v4['trade_target'] or self.v4['sea']) else None
         try:
-            (self._expand_rank if self.v4['by_rank'] else super()._expand)(f, y, P, rec)
+            if self.v4['by_rank']:
+                passes = RULES['runaway']['expand_passes'] if self.v3['runaway'] == f else 1
+                for _ in range(passes): self._expand_rank(f, y, P, rec)
+            else:
+                super()._expand(f, y, P, rec)
         finally:
             self._expanding = None
         W = self.R13['war']
@@ -709,9 +759,40 @@ class City4(City3):
         F.hired = max(0.0, F.hired - a * hs); F.soldiers = max(10.0, F.soldiers - a * (1 - hs))
         return a
 
+    def _leader_active(self, L):
+        """Whether a coalition stands against L (§11.3): 13 weeks above a third, or the Commission's sanction."""
+        return (self.f[L].coalition or yfrac(self.week) < self.sanction_until[L] or
+                any(self.holder[n] == L for n in self.sanction[L]))
+
+    def _members(self, L):
+        """The families in the coalition against L: all but the weak, who bandwagon, and its friends, who stay out."""
+        CW = self.v4['coalition_war']
+        if not CW or not self._leader_active(L): return []
+        return [g for g in FAM if g != L and self.last_power.get(g, 0.2) >= CW['weak'] and self.rel[g][L] < CW['friend']]
+
+    def _lenders(self, x, o):
+        """The coalition's members at peace, lending men to x, whoever it is, in a war against the leader o (§9.4):
+        the men a rival sees before it declares, and the men in the fight."""
+        return [g for g in self._members(o) if g != x and not self._war_of(g)]
+
+    def _lent(self, x, o):
+        CW = self.v4['coalition_war']
+        return sum(CW['lend'] * self._men(g) for g in self._lenders(x, o)) if CW else 0.0
+
+    def _lose_side(self, side, other, amount):
+        """A side's loss in a fight, shared with the men lent to it by their numbers."""
+        L = self._lenders(side, other) if self.v4['coalition_war'] else []
+        if not L: return self._lose(side, amount)
+        CW = self.v4['coalition_war']; own = self._men(side)
+        parts = [(g, CW['lend'] * self._men(g)) for g in L]
+        tot = own + sum(m for _, m in parts)
+        if tot <= 0: return 0.0
+        for g, m in parts: self._lose(g, amount * m / tot)
+        return self._lose(side, amount * own / tot)
+
     def _fight_margin(self, w, x, o, y):
         W = self.R13['war']
-        mx, mo = self._men(x), self._men(o)
+        mx, mo = self._men(x) + self._lent(x, o), self._men(o) + self._lent(o, x)
         sx = mx / max(1e-6, mx + mo)
         fx = W['power_low'] + (W['power_high'] - W['power_low']) * w['morale'][x] / 100
         fo = W['power_low'] + (W['power_high'] - W['power_low']) * w['morale'][o] / 100
@@ -770,7 +851,7 @@ class City4(City3):
             w['morale'][x] += W['raid_lost']
             if W.get('defend_won'): w['morale'][o] += W['defend_won']      # war_rules: a raid beaten off
         for side, loss in ((x, lx), (o, lo)):
-            a = self._lose(side, loss); w['lost'][side] += a; w['morale'][side] += W['man'] * a
+            a = self._lose_side(side, o if side == x else x, loss); w['lost'][side] += a; w['morale'][side] += W['man'] * a
 
     def _war_week(self, y, P, rec):
         W = self.R13['war']
@@ -799,9 +880,106 @@ class City4(City3):
                     self._adj(x, rec, 'costs: war (the mattresses)', -W['mattress_loss'] * gross, 'cost')
             for x in (a, d):
                 w['morale'][x] = min(100.0, max(0.0, w['morale'][x]))
-            if w['weeks'] >= W['max_weeks']:                 # the Commission's meetings, not modeled, end it here
+            CR, CW = self.v4['commission_rule'], self.v4['coalition_war']
+            if CR and w['why'] == 'will' and w['weeks'] == CR['weeks'] and self._ruling(w, y, P, rec):
+                continue
+            if CR and CR.get('all_wars') and w['why'] != 'will' and (w['why'] != 'coalition' or CR.get('coalition_too')) \
+                    and w['weeks'] == CR['weeks'] and self._impose(w, y, P, rec):
+                continue
+            if CW and CW.get('restore') and w['why'] == 'coalition' and not self._leader_active(d):
+                self._return(w, a, d, y); self._return(w, d, a, y); self._end_war(w, None, y)
+                self.w4r['coalition_ended'] = self.w4r.get('coalition_ended', 0) + 1
+                self.log.append((round(y, 2), a, 'ends its coalition war on %s, each side giving back what it took' % d))
+                continue
+            if w['weeks'] >= W['max_weeks'] and 'commission' not in self.v4['off']:   # the Commission ends it here
+                if self.v4['end_restore']:
+                    self._return(w, a, d, y); self._return(w, d, a, y)
                 self._end_war(w, None, y); self.w4['peace_forced'] += 1
-                self.log.append((round(y, 2), a, 'the war with %s ends where it stands' % d))
+                self.log.append((round(y, 2), a, 'the war with %s ends %s' % (
+                    d, 'with what each side took given back' if self.v4['end_restore'] else 'where it stands')))
+
+    def _bar(self, a, y):
+        """The Commission's sanction on a serial aggressor: no war without a grievance for the years the rule sets.
+        The AI complies; the pusher's next war at will waits for the bar's end."""
+        CR = self.v4['commission_rule']; R = self.w4r
+        R['barred'] = R.get('barred', 0) + 1
+        self.ruled[a] = []
+        if self.v4['push'] and a == self.v3['runaway']:
+            self._push_next = max(self._push_next, y + CR['bar_years'])
+        self.log.append((round(y, 2), a, 'is barred by the Commission from wars without a grievance'))
+
+    def _yes(self, x, o):
+        """Votes against x at the Commission in its war with o: o's, and every other Don's except x's friends and,
+        when x holds a third of the city's power, the weak."""
+        CR = self.v4['commission_rule']; big = self.last_power.get(x, 0.2) > 1 / 3
+        fr = CR['friend_big'] if big and CR.get('friend_big') is not None else CR['friend']
+        return 1 + sum(1 for g in FAM if g not in (x, o) and self.rel[g][x] < fr
+                       and not (big and self.last_power.get(g, 0.2) < CR['weak']))
+
+    def _impose(self, w, y, P, rec):
+        """§9.4: a war over a grievance that outlasts a season goes to the vote too, and with three votes the
+        Commission imposes peace on §9.4's terms: the side that has lost more ground buys it all back at the price of
+        peace, or, if it can't pay, cedes one of its neighborhoods for the rest. True when the war ends."""
+        a, d = w['a'], w['d']; R = self.w4r
+        la, ld = len(self._taken(w, d, a)[0]), len(self._taken(w, a, d)[0])
+        if la == ld == 0: return False
+        loser, winner = (a, d) if la > ld else (d, a)
+        R['imposed_votes'] = R.get('imposed_votes', 0) + 1
+        if self._yes(winner, loser) < 3:
+            self.log.append((round(y, 2), winner, 'the Commission does not impose peace in its war with %s' % loser))
+            return False
+        R['imposed'] = R.get('imposed', 0) + 1
+        price, took = self._war_price(w, loser, winner, y, P)
+        F = self.f[loser]; rest = [n for n in NB if self.holder[n] == loser]
+        if F.clean + F.dirty >= price:
+            self.issue(Cmd(self.week, loser, 'PEACE', (winner, 'pay', round(price, 2))), y, P, rec)
+        elif rest:
+            n = min(rest, key=lambda m: (self._nbhd_value(m, loser, y, P), NB.index(m)))
+            self.issue(Cmd(self.week, loser, 'PEACE', (winner, 'cede', n)), y, P, rec)
+        else:
+            self._return(w, winner, loser, y); self._end_war(w, winner, y)
+        self.log.append((round(y, 2), loser, 'makes peace with %s as the Commission imposes it' % winner))
+        return True
+
+    def _ruling(self, w, y, P=None, rec=None):
+        """§9.4: the chair calls a meeting when an unprovoked war outlasts a season, and the Dons vote on the dispute.
+        True when the war ends. With repay the aggressor also pays the other side the price of peace for what it took."""
+        CR = self.v4['commission_rule']; a, d = w['a'], w['d']; R = self.w4r
+        big = self.last_power.get(a, 0.2) > 1 / 3
+        fr = CR['friend_big'] if big and CR.get('friend_big') is not None else CR['friend']
+        if CR.get('friend_will') is not None: fr = max(fr, CR['friend_will'])
+        yes = 1 + sum(1 for g in FAM if g not in (a, d) and self.rel[g][a] < fr
+                      and not (big and self.last_power.get(g, 0.2) < CR['weak']))
+        R['rulings'] += 1
+        if yes < 3:
+            self.log.append((round(y, 2), a, 'the Commission does not rule against it in its war with %s' % d))
+            return False
+        R['carried'] += 1
+        self.ruled[a] = [t for t in self.ruled[a] if t > y - CR['years']] + [y]
+        bar = len(self.ruled[a]) >= CR['repeat'] and CR.get('punish', 'target') == 'bar'
+        if len(self.ruled[a]) >= CR['repeat'] and not bar:
+            if self.sanction_until[a] <= y: R['serial'] += 1
+            self.sanction_until[a] = y + CR['years']
+            self.log.append((round(y, 2), a, 'stands sanctioned by the Commission for its wars'))
+        if CR['defy']:
+            R['defied'] += 1
+            took = self._taken(w, a, d)[0]
+            self.sanction[a] = list(dict.fromkeys(self.sanction[a] + took))
+            self.log.append((round(y, 2), a, 'defies the Commission over its war with %s' % d))
+            if bar: self._bar(a, y)
+            return False
+        if CR.get('repay'):
+            price = self._war_price(w, d, a, y, P)[0]
+            self._return(w, a, d, y)
+            R['repaid'] = R.get('repaid', 0.0) + min(price, max(0.0, self.f[a].clean + self.f[a].dirty))
+            self.issue(Cmd(self.week, a, 'PEACE', (d, 'pay', round(price, 2))), y, P, rec)
+            if self._war_of(a) is w: self._return(w, d, a, y); self._end_war(w, d, y)
+        else:
+            self._return(w, a, d, y); self._return(w, d, a, y)
+            self._end_war(w, d, y)
+        self.log.append((round(y, 2), a, 'gives back what it took from %s, as the Commission rules' % d))
+        if bar: self._bar(a, y)
+        return True
 
     def _cuts(self, y):
         """§7.2: a family at war cuts its enemy's route where the route crosses its ground: a stop at a choke point,
@@ -898,6 +1076,8 @@ class City4(City3):
     def _end_war(self, w, winner, y):
         if w in self.wars: self.wars.remove(w)
         a, d = w['a'], w['d']
+        if self.v4['push'] and self.v3['runaway'] in (a, d):
+            self._push_next = y + self.v4['push']['rest'] / 52
         self.war_until[(a, d)] = self.war_until[(d, a)] = y + self.R13['war']['cooldown_years']
         w['end'] = round(y, 2); w['winner'] = winner
         if winner and self.v4['respect13']:
@@ -1024,12 +1204,19 @@ class City4(City3):
         return need
 
     def eff_n(self, f, n):
+        if 'span' in self.v4['off']: return 1.0
         e = super().eff_n(f, n)
         if self.v4['sea']:
             S = self.R13['runaway_si_sea']
             if f == S['family'] and BOROUGH_OF[n] == S['target'] and yfrac(self.week) < self.R13['sea']['verrazzano']:
                 e *= self.R13['sea']['ferry_efficiency']
         return e
+
+    def _cover(self, f, c):
+        return 1.0 if 'men' in self.v4['off'] else c
+
+    def _fed_size(self, f):
+        return 0.0 if 'federal' in self.v4['off'] else 1.0
 
     def dock_rate(self, n, y):
         r = super().dock_rate(n, y)
@@ -1360,6 +1547,18 @@ class City4(City3):
     # ================================================================== the week's tallies, after the commands
     def _watch(self, rec):
         super()._watch(rec)
+        if self.v4['fed_mult']:                     # the week's new federal heat, times its share against an even fifth
+            for f in FAM:
+                if rec[f].get('federal case'): continue
+                F = self.f[f]; gain = F.heat_fed - 0.985 * self._fed0[f]
+                m = max(1.0, self.last_power.get(f, 0.2) / self.v4['fed_mult'])
+                if gain > 0 and m > 1: F.heat_fed += (m - 1) * gain; self.w4r['fed_added'] += (m - 1) * gain
+        yr = int(yfrac(self.week - 1))
+        for f in FAM:
+            sh = rec[f].get('power share', 0.0)
+            self.run3[f] = self.run3[f] + 1 if sh > 1 / 3 else 0
+            self.long3[f] = max(self.long3[f], self.run3[f])
+            t = self.share_y[f].setdefault(yr, [0.0, 0]); t[0] += sh; t[1] += 1
         for w in self.wars:
             for x in (w['a'], w['d']):
                 r = rec[x]
@@ -1522,7 +1721,25 @@ class City4(City3):
         return None
 
     def _ai_war(self, wk, f, y, P, rec):
-        W = self.R13['war']; w = self._war_of(f)
+        W = self.R13['war']; w = self._war_of(f); Pu = self.v4['push']
+        if w is None and Pu and f == self.v3['runaway'] and y >= max(Pu['frm'], self._push_next):
+            cands = [g for g in FAM if g != f and not self._war_of(g) and
+                     self._men(f) >= Pu['strength'] * (self._men(g) + self._lent(g, f))]
+            if cands:
+                g = min(cands, key=lambda g: (self._men(g), FAM.index(g)))
+                self.issue(Cmd(wk, f, 'DECLARE', (g, 'will')), y, P, rec); return
+        if w is not None and Pu and f != self.v3['runaway'] and self.v3['runaway'] in (w['a'], w['d']):
+            return                                      # the pusher refuses every offer and fights on (§9.4)
+        CW = self.v4['coalition_war']
+        if CW and w is None:
+            for L in FAM:
+                if L == f or self._war_of(L): continue
+                M = self._members(L)
+                if f not in M: continue
+                free = [g for g in M if not self._war_of(g) and y >= self.war_until.get((g, L), 0.0)]
+                if not free or max(free, key=lambda g: (self._men(g), -FAM.index(g))) != f: continue
+                if self._men(f) + self._lent(f, L) >= CW['strength'] * self._men(L):
+                    self.issue(Cmd(wk, f, 'DECLARE', (L, 'coalition')), y, P, rec); return
         if w is None:
             for key in self.v4['war_force']:
                 yr, a, d = key
@@ -1625,6 +1842,12 @@ class City4(City3):
             self.rel[f][g] = self.rel[g][f] = min(self.rel[f][g], -60.0)
             if why == 'breach' and self.v4['respect13']:          # the Commission upholds the grievance
                 A = R['respect']['acts']; self.don[f] += A['grievance_for']; self.don[g] += A['grievance_against']
+            if why == 'will' and self.v4['respect13']:            # an unprovoked war: the grievance is the other side's
+                A = R['respect']['acts']; self.don[g] += A['grievance_for']; self.don[f] += A['grievance_against']
+            if why == 'coalition':                                 # the coalition's war on the leader
+                self.w4r['coalition_wars'] += 1
+                if self.v4['respect13']:
+                    A = R['respect']['acts']; self.don[f] += A['grievance_for']; self.don[g] += A['grievance_against']
             self.log.append((round(y, 2), f, 'goes to war with %s (%s)' % (g, why)))
         elif k == 'PEACE':
             o, terms, x = c.args; w = self._war_of(f)

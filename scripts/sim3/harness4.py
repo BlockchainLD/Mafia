@@ -131,6 +131,76 @@ JOBS = {                                        # the rules for jobs (27 Decembe
     'jobs_tally': _jobs(dict(peace_tally=2)),   # a side sues once the war has cost it two seasons of its pre-war net
 }
 RANK.update(JOBS)
+FAMS = (('mn', 'Manhattan'), ('bx', 'Bronx'), ('qn', 'Queens'), ('bk', 'Brooklyn'), ('si', 'Staten Island'))
+PUSH = dict(strength=1.2, rest=13, frm=1931.0)
+def _run(fam, war=False, frm=1931.0, off=()):
+    v3, x = JOBS['jobs']
+    return (dict(v3, runaway=fam), dict(x, push=dict(PUSH, frm=frm) if war else None, off=tuple(off)))
+RUN = {                                         # the runaway test (28 December 2026) on 'jobs': one family pushes.
+    # run_buy: v3's push, now on the purses: half again the top appetite for plots and hideouts, two buying passes, 24
+    # hired soldiers and sabotage where it earns half the holder's take. run_war: that, and the war a Don can make
+    # (§9.4): from 1931 (run_war39: from 1939, a player's earliest Don seat), after a season at peace, it declares on the
+    # family with the fewest men among those it outnumbers by a fifth, and fights on instead of selling back what it
+    # takes. The _no tests switch off one safeguard (§11.4) each; 'jobs_no' ones do it with no family pushing
+    'jobs_r': JOBS['jobs'],                     # the design run again, with the trackers the test reads
+}
+for k, fam in FAMS:
+    RUN['run_buy_' + k] = _run(fam)
+    RUN['run_war_' + k] = _run(fam, war=True)
+    RUN['run_war39_' + k] = _run(fam, war=True, frm=1939.0)
+    for sg in ('federal', 'coalition', 'span', 'men', 'commission'):
+        RUN['run_war_%s_no%s' % (k, sg)] = _run(fam, war=True, off=(sg,))
+for sg in ('federal', 'coalition', 'span', 'men', 'commission'):
+    v3, x = JOBS['jobs']
+    RUN['jobs_no' + sg] = (dict(v3), dict(x, off=(sg,)))
+# the safeguards as the design writes them, where the simulation had a stand-in (design values): the coalition fights
+# (§11.3, §9.4), the Commission rules on an unprovoked war a season in (§9.4), federal heat multiplied by share (§11.4)
+CW = dict(lend=1 / 3, weak=0.12, friend=30.0, strength=0.8)
+CR = dict(weeks=13, weak=0.12, friend=30.0, defy=False, repeat=2, years=5.0)
+BRAKES = dict(cw=dict(coalition_war=CW), cr=dict(commission_rule=CR), fm=dict(fed_mult=0.2),
+              both=dict(coalition_war=CW, commission_rule=CR),
+              all=dict(coalition_war=CW, commission_rule=CR, fed_mult=0.2),
+              defy=dict(coalition_war=CW, commission_rule=dict(CR, defy=True), fed_mult=0.2))
+# the rules as first set: every war that outlasts a season goes to the vote, and a war over a grievance, a
+# coalition's war among them, ends on the price of peace (§9.4); then each part off in turn (the parts off the report
+# gives are the fw_ ones below)
+CWR = CW
+CP = dict(CR, all_wars=True, coalition_too=True, repeat=1)
+BRAKES.update(rules=dict(coalition_war=CWR, commission_rule=CP, fed_mult=0.2),
+              rules_nocw=dict(commission_rule=CP, fed_mult=0.2),
+              rules_nofm=dict(coalition_war=CWR, commission_rule=CP),
+              rules_noserial=dict(coalition_war=CWR, commission_rule=dict(CP, repeat=99), fed_mult=0.2),
+              rules_noimpose=dict(coalition_war=CWR, commission_rule=dict(CP, all_wars=False, coalition_too=False),
+                                  fed_mult=0.2),
+              # the rules the test settles on: as rules, but the friend line in a ruling on a war without a grievance is
+              # 60, above any family's start, so no Don, its bloc included, sides with the aggressor (the push from 1939
+              # called for it)
+              rules_fw=dict(coalition_war=CWR, commission_rule=dict(CP, friend_will=60.0), fed_mult=0.2),
+              # and the ruling makes the aggressor pay the price of peace for what it took
+              rules_pay=dict(coalition_war=CWR, commission_rule=dict(CP, friend_will=60.0, repay=True), fed_mult=0.2))
+# the rules the test settles on, each part off in turn
+CPF = dict(CP, friend_will=60.0)
+BRAKES.update(fw_nocw=dict(commission_rule=CPF, fed_mult=0.2),
+              fw_nofm=dict(coalition_war=CWR, commission_rule=CPF),
+              fw_noserial=dict(coalition_war=CWR, commission_rule=dict(CPF, repeat=99), fed_mult=0.2),
+              fw_noimpose=dict(coalition_war=CWR, commission_rule=dict(CPF, all_wars=False, coalition_too=False),
+                               fed_mult=0.2))
+for b, kw in BRAKES.items():
+    v3, x = JOBS['jobs']
+    RUN['jobs_' + b] = (dict(v3), dict(x, **kw))              # no family pushing
+    for k, fam in FAMS:
+        v3, x = RUN['run_war_' + k]
+        RUN['%s_war_%s' % (b, k)] = (dict(v3), dict(x, **kw))  # the fighting push
+        v3, x = RUN['run_buy_' + k]
+        RUN['%s_buy_%s' % (b, k)] = (dict(v3), dict(x, **kw))  # the buying push
+        v3, x = RUN['run_war39_' + k]
+        RUN['%s_war39_%s' % (b, k)] = (dict(v3), dict(x, **kw))  # the fighting push from 1939
+# the worst case without a pusher: a rival's fall, when Manhattan dodges its income tax (§8.4), without and with the brakes
+v3, x = JOBS['jobs']
+RUN['jobs_dodge'] = (dict(v3), dict(x, tax_dodge=('Manhattan',)))
+for b, kw in BRAKES.items():
+    RUN[b + '_dodge'] = (dict(v3), dict(x, tax_dodge=('Manhattan',), **kw))
+RANK.update(RUN)
 CONFIGS.update(RANK)
 
 def make(name, seed, **over):
@@ -159,6 +229,10 @@ def one(args):
     res['secs'] = round(time.time() - t, 1)
     res['hash_end'] = hash_any(c)
     res.update(m3=c.m3, w3=c.w3, peak=c.peak, over3=c.over3, coal=c.coal, chairs=c.chairs)
+    if hasattr(c, 'long3'):                     # the runaway test's trackers
+        res.update(long3=c.long3, share_y={f: {str(k): round(t[0] / t[1], 5) for k, t in sorted(c.share_y[f].items())}
+                                           for f in FAM})
+    if hasattr(c, 'w4r'): res['w4r'] = c.w4r
     res['cmds'] = {}
     for x in c.cmds: res['cmds'][x.kind] = res['cmds'].get(x.kind, 0) + 1
     if hasattr(c, 'w4'):
@@ -399,3 +473,4 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'det': det()
     elif sys.argv[1] == 'run': run(sys.argv[2:] or [n for n in CONFIGS if n not in DIAGNOSTICS and n not in RANK])
     elif sys.argv[1] == 'run17': run(sys.argv[2:], seeds=list(range(17, 33)), suffix='_s17')
+    elif sys.argv[1] == 'run8': run(sys.argv[2:], seeds=list(range(1, 9)))      # half the seeds, for the parts off
